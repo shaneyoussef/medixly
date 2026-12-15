@@ -1,1 +1,0 @@
-{"name":"medixly-static-preview","private":true,"scripts":{"dev":"node scripts/preview.mjs"}}
