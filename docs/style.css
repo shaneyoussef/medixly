@@ -39,7 +39,7 @@ p{font-size:clamp(1rem,1.35vw,1.375rem);letter-spacing:-.017em;line-height:1.5;t
 .topbar>*{pointer-events:auto}
 .compact .topbar{background:#fffffff0;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);border-bottom-color:#101b3316;padding-block:.95rem;pointer-events:auto}
 .wordmark{justify-self:start;font-family:var(--face);font-size:clamp(2rem,2.85vw,3.15rem);font-weight:700;line-height:1;letter-spacing:-.07em;display:inline-block}
-.wordmark span,h2 em span{color:var(--gold);margin-left:.015em}
+.wordmark span,h2 em span{color:#f6b629;margin-left:.015em}
 .topbar nav,.tools,.cue,.options,.dialog-head{display:flex;align-items:center}
 .topbar nav{gap:clamp(1.5rem,2.55vw,3.5rem);justify-self:center;white-space:nowrap;letter-spacing:-.02em;font-size:clamp(.97rem,1.14vw,1.15rem)}
 .topbar nav a{position:relative;padding:.6em 0}
@@ -84,7 +84,7 @@ p{font-size:clamp(1rem,1.35vw,1.375rem);letter-spacing:-.017em;line-height:1.5;t
 .hold .copy p{margin:1.27em auto 0}
 .hold .go{margin-top:1.42em}
 .under{position:relative;white-space:nowrap}
-.under svg{position:absolute;bottom:-.02em;left:-2%;width:107%;height:.135em;color:var(--gold);transform:rotate(-2deg);z-index:-1}
+.under svg{position:absolute;bottom:-.02em;left:-2%;width:107%;height:.135em;color:#fbba30;transform:rotate(-2deg);z-index:-1}
 .call-status{display:flex;align-items:center;position:absolute;justify-content:center;gap:.6em;background:#ffffffed;color:var(--ink);padding:.82em 1.27em;border-radius:1.4em 1.4em 1.4em .22em;box-shadow:0 .7em 2em #12234b1f;left:calc(50% + var(--width)*.109);bottom:calc(var(--height)*.305 + var(--foot));font-size:.83em;letter-spacing:-.02em;white-space:nowrap;transform:translate3d(calc(var(--x)*1.2cqw + var(--p)*8cqw),calc(var(--y)*1.1cqh - var(--p)*22cqh),0);opacity:var(--fade);font-weight:700;line-height:1.25}
 .live .call-status{font-size:clamp(.875rem,.83em,1.25rem)}
 .timer{font:400 1em/1 Mono,monospace;font-variant-numeric:tabular-nums;color:#485269}
@@ -477,16 +477,11 @@ html.still #track{height:165vh;height:calc(100dvh + 65svh)}
   .feedback-copy p{font-size:clamp(1.1rem,4.8vw,1.4rem)}
 }
 
-/* The cord from the opening phone leads to the chat mark. */
-.profile img.avatar{border-radius:0;background:none}
 .why{scroll-margin-top:5rem;background:var(--ink);color:#faf7ef;overflow:hidden}
 .why .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:2.4rem 8vw;padding-block:clamp(4rem,8vw,10rem);align-items:start}
 .why h2{font-size:clamp(3rem,6.6vw,8rem)}
 .why h2 em{display:block}
 .why-intro p{margin-top:1.35rem;line-height:1.3;max-width:18em;font-size:clamp(1.15rem,1.7vw,1.9rem)}
-.cord{position:relative;width:115%;height:clamp(62px,7.2vw,115px);margin:2.3rem 0 0 -24%;transform:translateY(calc(var(--travel) * -17px))}
-.cord svg{stroke:var(--gold);stroke-linejoin:round;stroke-width:3.4;fill:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cord img{position:absolute;height:94%;width:auto;right:0;top:4%;transform:rotate(calc(-8deg + var(--travel) * 12deg))}
 .benefits{grid-area:1/2/3/3;align-self:center;list-style:none;padding:0;margin:0;counter-reset:reason}
 .benefits li{counter-increment:reason;padding:clamp(1.3rem,2.1vw,2.5rem) 0 clamp(1.3rem,2.1vw,2.5rem) clamp(2.4rem,4.1vw,4.8rem);position:relative;border-top:1px solid #faf7ef4d}
 .benefits li:last-child{border-bottom:1px solid #faf7ef4d}
@@ -504,7 +499,6 @@ html.still #track{height:165vh;height:calc(100dvh + 65svh)}
  .why h2{font-size:clamp(2.35rem,10.9vw,4.45rem)}
  .why h2 em{display:inline}
  .why-intro p{margin-top:.85rem;max-width:15em}
- .cord{width:min(112%,440px);margin:1.65rem 0 0 -12%;height:4.2rem}
  .topbar nav a{padding-inline:0}
  .topbar nav,.compact .topbar nav{font-size:clamp(.78rem,3.65vw,1rem)}
 }

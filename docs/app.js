@@ -241,7 +241,7 @@ let width=0, height=0, extent=1, frame=0, x=0, y=0, tx=0, ty=0;
 let sections=[], motionArt=[], lastNav='';
 const intro=$('.copy'), nav=$('.topbar nav');
 const links=$$('.topbar nav a');
-const art=$$('.services, .photo, .closing, .why');
+const art=$$('.services, .photo, .closing');
 const set=(key,n)=>stage.style.setProperty('--'+key,n.toFixed(4));
 function measure(){
   const scroll=window.scrollY;
