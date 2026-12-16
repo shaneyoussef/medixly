@@ -27,6 +27,7 @@
  <symbol id="burger" viewBox="0 0 24 24"><path d="M4 9h16M4 15h11"/></symbol>
  <symbol id="phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3A2.5 2.5 0 0 1 18.5 20 15.5 15.5 0 0 1 4 5.5 2.5 2.5 0 0 1 6.5 3Z"/></symbol>
  <symbol id="more" viewBox="0 0 24 24"><path fill="currentColor" d="M5.1 12a.9.9 0 1 0 1.8 0 .9.9 0 1 0-1.8 0ZM11.1 12a.9.9 0 1 0 1.8 0 .9.9 0 1 0-1.8 0ZM17.1 12a.9.9 0 1 0 1.8 0 .9.9 0 1 0-1.8 0Z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></symbol>
  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="send" viewBox="0 0 24 24"><path d="m4 12 16-7-7 16-2.5-6.5L4 12Z"/></symbol>
  <symbol id="chev-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -84,6 +85,7 @@
                 <button type="button" class="app-round" data-open-services aria-label="Open the services menu" aria-controls="service-menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#burger"/></svg></button>
                 <span class="app-logo" aria-hidden="true">Medixly<span>.</span></span>
                 <span class="app-capsule" aria-hidden="true"><svg class="icon"><use href="#phone"/></svg><svg class="icon"><use href="#more"/></svg></span>
+                <button type="button" class="app-round app-close" id="full-close" aria-label="Close full screen" hidden><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
               </div>
               <p class="demo-tag">Demo · nothing is sent</p>
               <div class="chat-log" aria-live="polite" role="log" aria-label="Example messages"></div>
@@ -111,6 +113,7 @@
         </div>
       </div>
       <div class="controls">
+        <button type="button" class="full-open" id="full-open"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Full screen</button>
         <button class="cue" id="cue"><span class="mouse" aria-hidden="true"></span><svg class="icon" aria-hidden="true"><use href="#replay"/></svg><span class="cue-label">Scroll to hang up</span></button>
         <button class="round motion" data-motion title="Pause motion" aria-label="Pause motion"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
       </div>
@@ -271,6 +274,7 @@
     <a href="#top">Back to top</a>
   </div>
 </footer>
+<div class="app-full" id="app-full" role="dialog" aria-modal="true" aria-label="Medixly app demo, full screen" hidden><div class="app-frame"></div></div>
 <audio id="trackSound" preload="none" loop src="/landing/assets/hold.mp3"></audio>
 </body>
 </html>

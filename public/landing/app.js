@@ -180,13 +180,14 @@ function selectExample(key, focus=false){
   }
 }
 function centerChat(){
+  if(fullOn)return;
   // If the device is partly behind the header, bring the new answer into view.
   const rect=demo.getBoundingClientRect();
   if(Math.abs(rect.top)>6 || position<.94)window.scrollTo({top:extent,behavior:still?'instant':'smooth'});
 }
 // The phone is a demo of the patient app: the + and menu buttons open the
 // app's service list, and anything typed gets a demo reply. Nothing is sent.
-let current='refill', menuOpener=null;
+let current='refill', menuOpener=null, fullOn=false;
 const openers=$$('[data-open-services]');
 function openMenu(event){
   menuOpener=event?.currentTarget instanceof HTMLElement?event.currentTarget:openers[1];
@@ -250,6 +251,49 @@ $('#phone-composer').addEventListener('submit',event=>{
   log.scrollTop=log.scrollHeight;
 });
 selectExample('refill');
+
+// On small screens (and the folded iPhone Duo) the demo can open over the whole
+// screen. The same app screen moves into the overlay and back, so the chat keeps going.
+const fullOpen=$('#full-open');
+const fullClose=$('#full-close');
+const fullLayer=$('#app-full');
+const appFrame=$('.app-frame');
+const appScreen=$('.screen');
+const appHome=appScreen.parentElement;
+let pageParts=[];
+function fitViewport(){
+  if(fullOn && window.visualViewport)root.style.setProperty('--vvh',visualViewport.height+'px');
+}
+function openFull(){
+  if(fullOn)return;
+  fullOn=true;
+  appFrame.append(appScreen);
+  fullLayer.hidden=false;
+  pageParts=Array.from(body.children).filter(el=>el!==fullLayer && !el.inert);
+  pageParts.forEach(el=>el.inert=true);
+  body.classList.add('full-app');
+  fullClose.hidden=false;
+  fitViewport();
+  log.scrollTop=log.scrollHeight;
+  fullClose.focus({preventScroll:true});
+}
+function closeFull(){
+  if(!fullOn)return;
+  fullOn=false;
+  closeMenu(false);
+  appHome.append(appScreen);
+  fullLayer.hidden=true;
+  pageParts.forEach(el=>el.inert=false);
+  pageParts=[];
+  body.classList.remove('full-app');
+  fullClose.hidden=true;
+  root.style.removeProperty('--vvh');
+  fullOpen.focus({preventScroll:true});
+}
+fullOpen.addEventListener('click',openFull);
+fullClose.addEventListener('click',closeFull);
+fullLayer.addEventListener('keydown',e=>{if(e.key==='Escape')closeFull()});
+window.visualViewport?.addEventListener('resize',fitViewport);
 
 
 // The clock and hold loop are illustrative. Sound only begins after an explicit tap.
