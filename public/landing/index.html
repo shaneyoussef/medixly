@@ -199,6 +199,34 @@
       </div>
     </div>
   </section>
+  <section class="why" id="why" aria-labelledby="why-heading">
+    <img class="why-deco capsule" src="/landing/assets/why-capsule.webp" alt="" aria-hidden="true" loading="lazy" width="640" height="640">
+    <img class="why-deco stack" src="/landing/assets/why-stack.webp" alt="" aria-hidden="true" loading="lazy" width="640" height="640">
+    <div class="wrap why-grid">
+      <div class="why-side">
+        <h2 id="why-heading" tabindex="-1">Why<br><em>Medixly<span>.</span></em></h2>
+        <p>A real pharmacy, one conversation away.</p>
+        <a class="go" href="#chat" data-service="refill">Try a sample chat</a>
+      </div>
+      <ul class="why-list">
+        <li class="why-card">
+          <h3>Real, licensed pharmacists. No bots.</h3>
+          <span class="why-meta"><b>01</b> / Licensed pharmacists<i aria-hidden="true"></i></span>
+          <p>Message a pharmacist without an appointment or a waiting room. A real person reads your request and replies.</p>
+        </li>
+        <li class="why-card">
+          <h3>From minor ailments to refills, in one chat.</h3>
+          <span class="why-meta"><b>02</b> / One conversation<i aria-hidden="true"></i></span>
+          <p>Refills, new prescriptions, transfers, vaccines and minor ailments, all in the same conversation with your pharmacy.</p>
+        </li>
+        <li class="why-card">
+          <h3>Private by design.</h3>
+          <span class="why-meta"><b>03</b> / Private<i aria-hidden="true"></i></span>
+          <p>Your messages are encrypted on your device before they’re sent, so your conversation stays between you and your pharmacy.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
   <section class="faq" id="faq" aria-labelledby="faq-heading">
     <div class="wrap">
       <div>
@@ -234,14 +262,15 @@
       </div>
     </div>
   </section>
-</main>
-<footer>
+  <section class="closing-band" aria-labelledby="closing-heading">
   <div class="closing wrap">
-    <h2>Hang up.<br><em>Say hello<span>.</span></em></h2>
+    <h2 id="closing-heading">Hang up.<br><em>Say hello<span>.</span></em></h2>
     <a class="go" href="/chat"><svg class="icon" aria-hidden="true"><use href="#chat-icon"/></svg>Message a pharmacist</a>
     <div class="handset" aria-hidden="true"><img src="/landing/assets/receiver.webp" loading="lazy" alt="" width="1024" height="1536"></div>
   </div>
-  <section id="feedback" aria-labelledby="listen">
+  </section>
+  <section class="feedback-band" id="feedback" aria-labelledby="listen">
+    <div class="feedback-inner">
     <form id="feedback-form" method="post" action="/api/feedback" aria-labelledby="change">
       <strong>Medixly</strong>
       <h3 id="change">What should we change?</h3>
@@ -254,20 +283,31 @@
       <div role="status" id="feedback-status"></div>
     </form>
     <div class="feedback-copy">
-      <span>(07) Feedback</span>
+      <span>Feedback</span>
       <h2 id="listen">We listen<span>.</span></h2>
       <p>Tell us what we should change about Medixly, big or small.</p>
     </div>
+    </div>
   </section>
-  <section class="promise" id="promise" aria-label="Our promise">
+  <section class="promise" id="promise" aria-labelledby="promise-label">
+    <h2 class="promise-label" id="promise-label">Our promise</h2>
     <p>Fast delivery is a good promise. Ours is a caring pharmacist: one you choose yourself, who cares about you and takes the time to know your medications.</p>
     <p>Medixly is led by pharmacists, and yours is one message away. No unnecessary visits, no waiting in line. You ask from home, and a licensed pharmacist replies in the same conversation.</p>
-    <a href="#top" class="promise-logo" aria-label="Medixly home">
-      <svg viewBox="0 0 1800 540" aria-hidden="true" focusable="false">
-        <text x="-9" y="400" textLength="1782" lengthAdjust="spacingAndGlyphs">Medixly</text>
-      </svg>
-    </a>
   </section>
+</main>
+<footer>
+  <nav class="footer-nav wrap" aria-label="Footer">
+    <a href="#services">Services</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#why">Why Medixly</a>
+    <a href="#faq">FAQ</a>
+    <a href="#feedback">Feedback</a>
+  </nav>
+  <a href="#top" class="footer-logo wrap" aria-label="Medixly home">
+    <svg viewBox="0 0 1800 540" aria-hidden="true" focusable="false">
+      <text x="-9" y="400" textLength="1782" lengthAdjust="spacingAndGlyphs">Medixly</text>
+    </svg>
+  </a>
   <div class="colophon wrap">
     <span>© 2026 Medixly</span>
     <a href="/staff" class="staff-link">Pharmacy staff</a>

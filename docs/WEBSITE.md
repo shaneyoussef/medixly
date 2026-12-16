@@ -17,10 +17,12 @@ because the page itself is shown at `/`.
 | Sample chat | A refill in a message. (a phone with sample conversations) |
 | Services | What can we help with? |
 | How it works | From your phone to your pharmacist. |
+| Why Medixly | Three reasons, with a floating capsule and stack |
 | FAQ | Questions, answered. |
 | Closing | Hang up. Say hello. |
-| Feedback | We listen. |
-| Promise | Our pharmacist promise and the big Medixly wordmark |
+| Feedback | We listen. (its own section) |
+| Promise | Our promise (its own section) |
+| Footer | Links, the big Medixly wordmark and the small print |
 
 The phone in the sample chat shows the patient app as a demo: its top bar,
 the + button and menu open the app's service list, sample replies play a
