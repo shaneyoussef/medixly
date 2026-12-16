@@ -416,3 +416,27 @@ html.still{scroll-behavior:auto}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
 html.still #track{height:165vh;height:calc(100dvh + 65svh)}
 
+
+#composer{
+  position:relative;display:flex;align-items:center;gap:8px;
+  width:min(86%,clamp(405px,36vw,570px));margin:clamp(20px,4cqh,46px) auto 0;
+  background:#fff;border:1.5px solid #101c3545;border-radius:100px;
+  box-shadow:0 6px 22px #101c3512;padding:6px 6px 6px clamp(19px,1.8vw,30px);
+  font:400 clamp(16px,1.35vw,21px)/1.3 DM,sans-serif;
+}
+#composer:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px #ffbf324f}
+#draft{flex:1;width:0;min-width:0;font:inherit;letter-spacing:-.015em;outline:none;color:var(--ink);background:transparent;border:none;padding:0}
+#draft::placeholder{color:#526077;opacity:1}
+#composer button{display:grid;place-items:center;flex:none;width:clamp(44px,3.6vw,56px);aspect-ratio:1;background:var(--gold);color:var(--ink);border-radius:50%;transition:background .2s}
+#composer button:hover{background:#ffd16c}
+#composer .icon{width:51%;height:51%;stroke-width:2.15;transform:translate(-2%,2%)}
+#privacy{position:absolute;left:0;top:calc(100% + 8px);width:100%;color:#344057;font-size:12px;visibility:hidden}
+#composer:focus-within #privacy{visibility:visible}
+.bubble{overflow-wrap:anywhere}
+@media(max-width:600px),(max-height:620px){
+  #composer{margin-top:clamp(18px,3.7cqh,30px);padding-block:4px;padding-right:4px}
+}
+@media(max-height:460px) and (orientation:landscape){
+  #composer{margin-top:12px}
+  #composer button{width:36px}
+}

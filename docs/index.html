@@ -55,8 +55,13 @@
         </div>
         <div class="copy">
           <h1 id="holdHead">Still on hold<br><em>for a <span class="under">refill?<svg aria-hidden="true" viewBox="0 0 300 22" preserveAspectRatio="none"><use href="#ink"/></svg></span></em></h1>
-          <p>Message your pharmacist instead.</p>
-          <a class="go" href="#chat" data-service="refill"><svg class="icon" aria-hidden="true"><use href="#chat-icon"/></svg>Skip the hold</a>
+          <form id="composer" aria-label="Try messaging a pharmacist" autocomplete="off">
+            <input type="text" id="draft" placeholder="Message a pharmacist..." aria-label="Message a pharmacist" aria-describedby="privacy" maxlength="500" spellcheck="false" enterkeyhint="send">
+            <button type="submit" aria-label="Preview message">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 9.7l7.6 3.7L14.3 21 21 3Zm0 0L10.6 13.4"/></svg>
+            </button>
+            <small id="privacy">Demo only · Leave out personal details</small>
+          </form>
         </div>
       </section>
       <div class="payoff" id="demo" inert>

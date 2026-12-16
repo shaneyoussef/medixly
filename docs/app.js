@@ -381,3 +381,24 @@ setMotion(still);
 measure();
 draw();
 
+
+const draft=$('#draft');
+$('#composer').addEventListener('submit',event=>{
+  event.preventDefault();
+  const message=draft.value.trim();
+  draft.blur();
+  draft.value='';
+  if(!message){
+    go('#chat','refill');
+    return;
+  }
+  selectExample('questions');
+  log.replaceChildren();
+  bubble('mine',message);
+  bubble('reply','In a live chat, your pharmacist’s reply would appear here.');
+  $('.hint').textContent='Demo only. Nothing was sent.';
+  options.replaceChildren();
+  option('Start over',()=>go('#top'));
+  option('See example',()=>selectExample('questions',true),'reset');
+  go('#chat');
+});
