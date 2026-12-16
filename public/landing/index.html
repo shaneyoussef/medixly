@@ -24,6 +24,12 @@
  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 6v12m8-12v12"/></symbol>
  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l11-7z"/></symbol>
  <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+ <symbol id="burger" viewBox="0 0 24 24"><path d="M4 9h16M4 15h11"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3A2.5 2.5 0 0 1 18.5 20 15.5 15.5 0 0 1 4 5.5 2.5 2.5 0 0 1 6.5 3Z"/></symbol>
+ <symbol id="more" viewBox="0 0 24 24"><path fill="currentColor" d="M5.1 12a.9.9 0 1 0 1.8 0 .9.9 0 1 0-1.8 0ZM11.1 12a.9.9 0 1 0 1.8 0 .9.9 0 1 0-1.8 0ZM17.1 12a.9.9 0 1 0 1.8 0 .9.9 0 1 0-1.8 0Z"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="send" viewBox="0 0 24 24"><path d="m4 12 16-7-7 16-2.5-6.5L4 12Z"/></symbol>
+ <symbol id="chev-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
  <symbol id="ink" viewBox="0 0 300 22"><path fill="currentColor" stroke="none" d="M5 14C82-1 226-5 295 11Q303 15 292 15C201 5 69 14 7 21Q-4 22 5 14Z"/></symbol>
 </svg>
 <a class="skip" href="#services">Skip to pharmacy services</a>
@@ -72,17 +78,32 @@
         </div>
         <div class="device-space">
           <div class="device">
-            <section class="screen" aria-label="Medixly sample chat">
+            <section class="screen" aria-label="Medixly app demo">
               <span class="island" aria-hidden="true"></span>
-              <div class="profile">
-                <span class="avatar" aria-hidden="true">M<span>.</span></span>
-                <div><strong>Medixly</strong><small>Sample chat</small></div>
-                <button id="choose" aria-label="Change example" aria-haspopup="dialog" aria-controls="examples"><span>Refill</span><svg class="icon" aria-hidden="true"><use href="#chev"/></svg></button>
+              <div class="app-bar">
+                <button type="button" class="app-round" data-open-services aria-label="Open the services menu" aria-controls="service-menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#burger"/></svg></button>
+                <span class="app-logo" aria-hidden="true">Medixly<span>.</span></span>
+                <span class="app-capsule" aria-hidden="true"><svg class="icon"><use href="#phone"/></svg><svg class="icon"><use href="#more"/></svg></span>
               </div>
+              <p class="demo-tag">Demo · nothing is sent</p>
               <div class="chat-log" aria-live="polite" role="log" aria-label="Example messages"></div>
               <div class="actions">
                 <small class="hint">Choose a sample reply</small>
                 <div class="options"></div>
+              </div>
+              <form class="app-composer" id="phone-composer" aria-label="Try the message field" autocomplete="off">
+                <button type="button" class="app-plus" data-open-services aria-label="Choose a service" aria-controls="service-menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+                <input type="text" id="phone-draft" placeholder="Ask your pharmacist" aria-label="Type a demo message" maxlength="300" spellcheck="false" enterkeyhint="send">
+                <button type="submit" class="app-send" aria-label="Send demo message"><svg class="icon" aria-hidden="true"><use href="#send"/></svg></button>
+              </form>
+              <div class="service-menu" id="service-menu" role="dialog" aria-modal="false" aria-labelledby="menu-label" hidden>
+                <div class="menu-head">
+                  <span class="app-logo" aria-hidden="true">Medixly<span>.</span></span>
+                  <button type="button" class="app-round" id="menu-close" aria-label="Close the services menu"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
+                </div>
+                <span class="menu-label" id="menu-label">Choose a service</span>
+                <p class="menu-note">Pick one to see a sample conversation.</p>
+                <ol class="menu-list"></ol>
               </div>
               <span class="home-indicator" aria-hidden="true"></span>
             </section>
@@ -250,16 +271,6 @@
     <a href="#top">Back to top</a>
   </div>
 </footer>
-<dialog id="examples" aria-labelledby="example-title">
-  <div class="dialog-body">
-    <div class="dialog-head">
-      <h2 id="example-title">Try a conversation</h2>
-      <button class="round" id="close" aria-label="Close examples"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
-    </div>
-    <p>Choose a sample. Nothing is sent to a pharmacy.</p>
-    <div id="choices"></div>
-  </div>
-</dialog>
 <audio id="trackSound" preload="none" loop src="/landing/assets/hold.mp3"></audio>
 </body>
 </html>

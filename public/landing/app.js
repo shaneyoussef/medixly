@@ -4,7 +4,9 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 const root = document.documentElement;
 const body = document.body;
-const dialog = $('#examples');
+const menu = $('#service-menu');
+const menuList = $('.menu-list');
+const phoneDraft = $('#phone-draft');
 const log = $('.chat-log');
 const options = $('.options');
 const stage = $('#stage');
@@ -23,6 +25,7 @@ function smooth(x,from,to){
 const examples = {
   refill: {
     title: 'Refill a prescription', label:'Refill', icon:'prescriptions',
+    app:'Refill prescription', summary:'Reorder medications you already take',
     heading:['A refill in','a message.'],
     copy:'Send a refill request and come back to the same chat when your pharmacist replies.',
     question:'Can I refill my prescription?',
@@ -34,6 +37,7 @@ const examples = {
   },
   new: {
     title:'New prescription', label:'New Rx', icon:'prescriptions',
+    app:'Upload a prescription', summary:'A photo of a new medication or a renewal',
     heading:['A new','prescription.'],
     copy:'Start a conversation and ask your pharmacist what they need to fill a new prescription.',
     question:'I have a new prescription. How do I send it?',
@@ -45,6 +49,7 @@ const examples = {
   },
   transfer: {
     title:'Transfer a prescription', label:'Transfer', icon:'prescriptions',
+    app:'Transfer prescription', summary:'Move a prescription from another pharmacy',
     heading:['Switch in','one chat.'],
     copy:'Tell your pharmacist what you’d like to move. They can follow up with your current pharmacy.',
     question:'Can I move my prescriptions here?',
@@ -56,6 +61,7 @@ const examples = {
   },
   questions: {
     title:'Medication question', label:'Question', icon:'medication-reviews',
+    app:'Medication question', summary:'Ask about a new or existing medication',
     heading:['Ask your','pharmacist.'],
     copy:'Bring a question about a medication to your pharmacist and keep the answer in the conversation.',
     question:'Can we go over my new medication?',
@@ -67,6 +73,7 @@ const examples = {
   },
   video: {
     title:'Request a video call', label:'Video', icon:'medication-reviews',
+    app:'Video consultation', summary:'Speak to a pharmacist by video',
     heading:['Talk it','through.'],
     copy:'If it’s easier to talk face to face, ask about a video call and arrange a time in chat.',
     question:'Can we talk over video?',
@@ -78,6 +85,7 @@ const examples = {
   },
   minor: {
     title:'Minor ailment assessment', label:'Assessment', icon:'minor-ailments',
+    app:'Minor ailment', summary:'Choose a condition a pharmacist can assess',
     heading:['Start with','a question.'],
     copy:'Let your pharmacist know what’s bothering you and ask whether an assessment is available.',
     question:'Can I ask about seasonal allergies?',
@@ -89,6 +97,7 @@ const examples = {
   },
   vaccine: {
     title:'Vaccine appointment', label:'Vaccine', icon:'vaccinations',
+    app:'Book a vaccine', summary:'Find a vaccine appointment that suits you',
     heading:['Make time for','a vaccine.'],
     copy:'Ask about vaccine availability and find an appointment that works for your schedule.',
     question:'Do you have any flu shot appointments?',
@@ -100,6 +109,7 @@ const examples = {
   },
   shop: {
     title:'Everyday essentials', label:'Shop', icon:'essentials',
+    app:'Everyday essentials', summary:'Check the pharmacy shelf before you go',
     heading:['Check before','you go.'],
     copy:'Ask about an everyday item before heading to the pharmacy.',
     question:'Do you have any digital thermometers?',
@@ -111,6 +121,7 @@ const examples = {
   },
   cost: {
     title:'Costs and coverage', label:'Coverage', icon:'prescriptions',
+    app:'Coverage and co-payment', summary:'Help with insurance and program coverage',
     heading:['Ask about','the cost.'],
     copy:'Ask what you might pay for a prescription before you decide to fill it.',
     question:'Can you check what my refill will cost?',
@@ -142,9 +153,8 @@ function selectExample(key, focus=false){
   em.textContent=ex.heading[1];
   $('#solution').replaceChildren(ex.heading[0]+' ',document.createElement('br'),em);
   $('#explain').textContent=ex.copy;
-  $('#choose span').textContent=ex.label;
-  $('#choose').setAttribute('aria-label','Change example, currently '+ex.title);
-  $$('#choices button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.id===key)));
+  current=key;
+  $$('button',menuList).forEach(button=>button.setAttribute('aria-current',String(button.dataset.id===key)));
   log.replaceChildren();
   bubble('mine',ex.question);
   bubble('reply',ex.answer);
@@ -158,7 +168,7 @@ function selectExample(key, focus=false){
       bubble('reply',response);
       $('.hint').textContent='Demo only. Nothing was sent.';
       option('Try again',()=>selectExample(key,true));
-      option('More examples',openExamples,'reset');
+      option('Choose a service',openMenu,'reset');
       $('button',options).focus({preventScroll:true});
       log.scrollTop=log.scrollHeight;
       centerChat();
@@ -174,24 +184,71 @@ function centerChat(){
   const rect=demo.getBoundingClientRect();
   if(Math.abs(rect.top)>6 || position<.94)window.scrollTo({top:extent,behavior:still?'instant':'smooth'});
 }
-function openExamples(){
-  dialog.showModal();
-  $('#close').focus({preventScroll:true});
-  dialog.scrollTop=0;
+// The phone is a demo of the patient app: the + and menu buttons open the
+// app's service list, and anything typed gets a demo reply. Nothing is sent.
+let current='refill', menuOpener=null;
+const openers=$$('[data-open-services]');
+function openMenu(event){
+  menuOpener=event?.currentTarget instanceof HTMLElement?event.currentTarget:openers[1];
+  menu.hidden=false;
+  openers.forEach(b=>b.setAttribute('aria-expanded','true'));
+  menu.scrollTop=0;
+  ($('button[aria-current=true]',menuList)||$('button',menuList)).focus({preventScroll:true});
+  centerChat();
 }
-for(const [key,item] of Object.entries(examples)){
+function closeMenu(restore=true){
+  if(menu.hidden)return;
+  menu.hidden=true;
+  openers.forEach(b=>b.setAttribute('aria-expanded','false'));
+  if(restore)menuOpener?.focus({preventScroll:true});
+}
+const order=['refill','new','transfer','questions','vaccine','minor','video','cost','shop'];
+order.forEach((key,i)=>{
+  const item=examples[key];
+  const li=document.createElement('li');
   const b=document.createElement('button');
-  const img=document.createElement('img');
-  img.src='/landing/assets/icons/'+item.icon+'.svg';
-  img.alt='';
+  b.type='button';
   b.dataset.id=key;
-  b.append(img,item.title);
-  b.addEventListener('click',()=>{dialog.close();selectExample(key,true)});
-  $('#choices').append(b);
-}
-$('#choose').addEventListener('click',openExamples);
-$('#close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+  const num=document.createElement('span');
+  num.className='num';
+  num.textContent=String(i+1).padStart(2,'0');
+  const text=document.createElement('span');
+  const strong=document.createElement('strong');
+  strong.textContent=item.app;
+  const small=document.createElement('small');
+  small.textContent=item.summary;
+  text.append(strong,small);
+  const chev=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  chev.setAttribute('class','icon');
+  chev.setAttribute('aria-hidden','true');
+  const use=document.createElementNS('http://www.w3.org/2000/svg','use');
+  use.setAttribute('href','#chev-right');
+  chev.append(use);
+  b.append(num,text,chev);
+  b.addEventListener('click',()=>{closeMenu(false);selectExample(key,true)});
+  li.append(b);
+  menuList.append(li);
+});
+openers.forEach(b=>b.addEventListener('click',openMenu));
+$('#menu-close').addEventListener('click',()=>closeMenu());
+menu.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeMenu()}});
+$('#phone-composer').addEventListener('submit',event=>{
+  event.preventDefault();
+  const message=phoneDraft.value.trim();
+  if(!message){
+    phoneDraft.focus();
+    return;
+  }
+  phoneDraft.value='';
+  closeMenu(false);
+  bubble('mine',message);
+  bubble('reply','This is a demo, so nothing was sent. In the app, your pharmacist replies right here.');
+  $('.hint').textContent='Want to see more?';
+  options.replaceChildren();
+  option('Start over',()=>selectExample(current,true));
+  option('Choose a service',openMenu,'reset');
+  log.scrollTop=log.scrollHeight;
+});
 selectExample('refill');
 
 
@@ -335,7 +392,7 @@ new ResizeObserver(measure).observe(body);
 new ResizeObserver(measure).observe(stage);
 document.fonts.ready.then(measure);
 stage.addEventListener('pointermove',e=>{
-  if(still || e.pointerType!=='mouse'|| !fine.matches || dialog.open || window.scrollY>extent+height*.3)return;
+  if(still || e.pointerType!=='mouse'|| !fine.matches || !menu.hidden || window.scrollY>extent+height*.3)return;
   tx=2*e.clientX/width-1;
   ty=2*e.clientY/height-1;
   requestDraw();

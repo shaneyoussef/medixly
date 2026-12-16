@@ -22,8 +22,12 @@ because the page itself is shown at `/`.
 | Feedback | We listen. |
 | Promise | Our pharmacist promise and the big Medixly wordmark |
 
-The sample chat and the message box on the page are demos: nothing typed
-there is sent anywhere.
+The phone in the sample chat shows the patient app as a demo: its top bar,
+the + button and menu open the app's service list, sample replies play a
+conversation, and anything typed gets a demo answer. The phone and the
+message box at the top are demos only: nothing typed there is sent anywhere.
+The sample conversations and the menu's service names are the `examples`
+list near the top of `app.js`.
 
 ## Links into the rest of Medixly
 

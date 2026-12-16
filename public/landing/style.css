@@ -14,7 +14,6 @@
 html::-webkit-scrollbar{display:none}
 *,*::before,*::after{box-sizing:border-box}
 body,h1,h2,h3,p{margin:0}
-body:has(dialog[open]){overflow:hidden}
 a,button,summary{font:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{border:none;background:none;padding:0}
 :focus-visible{outline:3px solid #207ace;outline-offset:4px}
@@ -40,7 +39,7 @@ p{font-size:clamp(1rem,1.35vw,1.375rem);letter-spacing:-.017em;line-height:1.5;t
 .compact .topbar{background:#fffffff0;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);border-bottom-color:#101b3316;padding-block:.95rem;pointer-events:auto}
 .wordmark{justify-self:start;font-family:var(--face);font-size:clamp(2rem,2.85vw,3.15rem);font-weight:700;line-height:1;letter-spacing:-.07em;display:inline-block}
 .wordmark span,h2 em span{color:#f6b629;margin-left:.015em}
-.topbar nav,.tools,.cue,.options,.dialog-head{display:flex;align-items:center}
+.topbar nav,.tools,.cue,.options{display:flex;align-items:center}
 .topbar nav{gap:clamp(1.5rem,2.55vw,3.5rem);justify-self:center;white-space:nowrap;letter-spacing:-.02em;font-size:clamp(.97rem,1.14vw,1.15rem)}
 .topbar nav a{position:relative;padding:.6em 0}
 .topbar nav a::after{content:"";position:absolute;left:0;right:0;bottom:.13em;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;border-radius:10px;transition:transform .3s var(--ease)}
@@ -109,12 +108,35 @@ p{font-size:clamp(1rem,1.35vw,1.375rem);letter-spacing:-.017em;line-height:1.5;t
 .screen{position:absolute;inset:3px;border:1.8cqw solid #0a0b0e;overflow:hidden;border-radius:13.7%/7.15%;background:linear-gradient(160deg,#fdfdfd,#eef1f4 88%);display:flex;flex-direction:column;color:var(--ink);font-size:clamp(1rem,4.7cqw,1.15rem);line-height:1.33}
 .island{position:absolute;top:1.75%;left:35.5%;width:29%;height:4%;background:#080a0e;border-radius:55px}
 .home-indicator{position:absolute;bottom:1.25%;left:34%;height:.65%;width:32%;background:#172440;border-radius:12px}
-.profile{display:flex;align-items:center;gap:.6em;padding:17.5cqw 4.5cqw 4.5cqw;border-bottom:1px solid #14213d19;background:white;flex:none}
-.avatar{background:var(--ink);color:white;display:grid;place-content:center;grid-template-columns:auto auto;font:700 1.26em var(--face);letter-spacing:-.08em;line-height:1;border-radius:50%;width:2.22em;height:2.22em}
-.avatar span{color:var(--gold)}
-.profile small{display:block;color:#4b576b;font-size:max(.8125rem,.8em);white-space:nowrap}
-#choose{margin-left:auto;display:flex;justify-content:center;align-items:center;gap:.25em;background:#f0f3f7;font-size:max(.875rem,.84em);padding:.72em .8em;border-radius:4em;font-weight:700;white-space:nowrap;letter-spacing:-.03em}
-#choose .icon{width:1.08em;height:1.08em}
+/* The phone shows the patient app (a demo): its top bar, chat and message field. */
+.app-bar{display:flex;align-items:center;justify-content:space-between;gap:.5em;padding:15cqw 4cqw 2.4cqw;background:white;flex:none}
+.app-round,.app-capsule{display:flex;align-items:center;justify-content:center;height:2.55em;border:1px solid #14264439;border-radius:99px;background:#ffffff99;color:var(--ink)}
+.app-round{width:2.55em;flex:none}
+.app-round .icon,.app-capsule .icon{width:1.15em;height:1.15em}
+.app-capsule{gap:.85em;padding:0 .85em}
+.app-logo{font:700 1.4em/1 var(--face);letter-spacing:-.07em}
+.app-logo span{color:var(--gold)}
+.demo-tag{align-self:center;margin:.55em 0 0;padding:.2em .8em;border-radius:99px;background:#fff1cc;font-size:max(.75rem,.72em);font-weight:700;letter-spacing:-.01em;line-height:1.5}
+.app-composer{display:flex;align-items:center;gap:.25em;margin:0 3.4cqw 9cqw;padding:.3em;background:white;border:1px solid #14264439;border-radius:99px;box-shadow:0 2px 8px #12234b0f;flex:none}
+.app-composer:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px #ffbf324f}
+.app-plus,.app-send{display:grid;place-items:center;width:2.4em;height:2.4em;flex:none;border-radius:50%}
+.app-plus .icon{width:1.3em;height:1.3em}
+.app-send{background:var(--ink);color:white}
+.app-send .icon{width:1.05em;height:1.05em;transform:translate(-4%,4%)}
+#phone-draft{flex:1;width:0;min-width:0;border:none;outline:none;background:transparent;color:var(--ink);font:inherit;font-size:max(16px,.95em);letter-spacing:-.015em;padding:0 .2em}
+#phone-draft::placeholder{color:#526077;opacity:1}
+.service-menu{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;padding:15cqw 5cqw 8cqw;background:#f8f9f9;overflow:auto;scrollbar-width:thin;animation:pop .22s var(--ease)}
+.menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1em}
+.menu-label{align-self:flex-start;padding:.2em .8em;border-radius:99px;background:var(--gold);font-weight:700;font-size:.9em}
+.menu-note{margin:.6em 0 .7em;font-size:.82em;color:#49556b;line-height:1.35}
+.menu-list{list-style:none;margin:0;padding:0}
+.menu-list li{border-top:1px solid #101c351c}
+.menu-list button{display:grid;grid-template-columns:1.7em 1fr auto;align-items:center;gap:.5em;width:100%;padding:.7em 0;text-align:left;min-height:44px}
+.menu-list button:hover,.menu-list button[aria-current=true]{background:#fff6db}
+.menu-list .num{font-size:.78em;font-weight:700;color:#233655;font-variant-numeric:tabular-nums}
+.menu-list strong{display:block;font-size:1.02em;letter-spacing:-.03em;line-height:1.2}
+.menu-list small{display:block;font-size:.78em;color:#49556b;line-height:1.3;margin-top:.1em}
+.menu-list .icon{width:1em;height:1em}
 .chat-log{padding:5.8cqw 4.5cqw 3cqw;display:flex;flex-direction:column;gap:.77em;flex:1 1 auto;overflow:auto;scrollbar-width:thin}
 .bubble{padding:.72em .92em;max-width:90%;border-radius:1.3em;line-height:1.32;letter-spacing:-.014em;box-shadow:0 .13em .4em #253e5a0a;font-size:1em;flex:none;text-wrap:wrap}
 .mine{align-self:flex-end;background:var(--ink);color:white;border-bottom-right-radius:.28em}
@@ -123,25 +145,12 @@ p{font-size:clamp(1rem,1.35vw,1.375rem);letter-spacing:-.017em;line-height:1.5;t
 .bubble:nth-child(2){opacity:var(--b2,1);transform:translateY(calc((1 - var(--b2,1))*2em))}
 .bubble:nth-child(n+3){animation:pop .27s var(--ease)}
 @keyframes pop{from{transform:translateY(10px);opacity:0}}
-.actions{padding:1.6cqw 3cqw 9cqw;text-align:center}
+.actions{padding:1.6cqw 3cqw 2.4cqw;text-align:center}
 .hint{display:block;margin-bottom:.73em;color:#49556b;font-size:max(.8125rem,.82em)}
 .options{gap:.45em;justify-content:center;flex-wrap:wrap}
 .options button{font-size:max(.875rem,.92em);letter-spacing:-.02em;border-radius:3em;min-height:2.78em;padding:.63em .97em;font-weight:700;background:var(--gold);color:var(--ink)}
 .options button:hover{background:#ffd263}
 .options button+button.reset{background:white;border:1px solid var(--line)}
-#examples{width:min(92vw,31rem);max-height:86svh;margin:auto;padding:0;border:0;color:var(--ink);border-radius:1.65rem;box-shadow:0 1.4rem 6rem #081a443d}
-#examples[open]{animation:pop .26s var(--ease)}
-#examples::backdrop{background:#07152e72;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.dialog-body{padding:1.75rem}
-.dialog-head{justify-content:space-between;gap:.6rem;margin-bottom:.6rem}
-.dialog-head h2{font-size:clamp(1.88rem,6vw,2.35rem);letter-spacing:-.055em}
-.dialog-body p{font-size:1rem;color:#49556b;margin-bottom:1em}
-#choices{display:grid}
-#choices button{display:flex;align-items:center;text-align:left;gap:.8em;padding:.7rem .3rem;border-top:1px solid #101c351c;letter-spacing:-.018em}
-#choices img{width:1.85rem;height:1.85rem}
-#choices button[aria-pressed=true]{font-weight:700}
-#choices button[aria-pressed=true]::after{content:'';width:.46rem;height:.87rem;transform:rotate(42deg);border:solid var(--ink);border-width:0 2px 2px 0;margin-left:auto;margin-right:.4em}
-#choices button:hover{background:#fff6db}
 /* Pharmacy services */
 .services,.faq,.how{position:relative;scroll-margin-top:4.8rem}
 .services{background:linear-gradient(113deg,#ffcf59,#ffe6a3 70%,#fff1cc);overflow:hidden;isolation:isolate}
@@ -205,7 +214,9 @@ footer{background:var(--ink);color:white;overflow:hidden;position:relative}
   .go:hover,.start:hover{box-shadow:0 12px 30px -12px #12233d66;transform:translateY(-3px)}
   .go:hover,.compact .start:hover{background:#233655}
   .closing .go:hover{background:#ffd16c}
-  .round:hover,.start:hover,#choose:hover{background-color:#fff9;transform:translateY(-2px)}
+  .round:hover,.start:hover{background-color:#fff9;transform:translateY(-2px)}
+  .app-round:hover,.app-plus:hover{background:#f0f3f7}
+  .app-send:hover{background:#233655}
   .examples a:hover{color:white;background:var(--ink);transform:translateY(-2px)}
   .colophon a:hover{text-decoration:underline}
 }
@@ -317,8 +328,9 @@ footer{background:var(--ink);color:white;overflow:hidden;position:relative}
   .device{height:min(49svh,113vw);transform:translate3d(0,calc((1 - var(--enter))*67vh),0);width:min(88vw,46svh);background:none;box-shadow:0 .9rem 2.1rem #14131a29;border-radius:1.75rem}
   .screen{inset:0;border-radius:1.75rem;border:1px solid #eeeef0;font-size:clamp(1rem,4.55cqw,1.15rem)}
   .island,.home-indicator{display:none}
-  .profile{padding:3.2cqw 5cqw}
-  .profile .avatar{width:2em;height:2em}
+  .app-bar{padding:3.2cqw 4cqw}
+  .service-menu{padding:4cqw 5cqw}
+  .app-composer{margin-bottom:3.4cqw}
   .chat-log{padding:3.45cqw;gap:.55em}
   .bubble{padding:.55em .88em;line-height:1.27;max-width:93%}
   .actions{padding:2cqw 2cqw 4cqw}
@@ -337,8 +349,8 @@ footer{background:var(--ink);color:white;overflow:hidden;position:relative}
   .answer p{margin-top:.65em}
   .device{height:47svh;width:min(90vw,25rem)}
   .screen{font-size:1rem}
-  .profile{padding:.49rem .86rem}
-  .avatar{font-size:1rem}
+  .app-bar{padding:.45rem .8rem}
+  .app-composer{margin:0 .6rem .55rem}
   .chat-log{padding:.6rem .85rem}
   .actions{padding:.32em .4em .59em}
   .options button{padding:.5em .72em}
@@ -350,7 +362,7 @@ footer{background:var(--ink);color:white;overflow:hidden;position:relative}
   .answer h2 br{display:none}
   .answer p{font-size:1rem}
   .payoff{gap:1.4svh}
-  .hint,.profile .avatar{display:none}
+  .hint,.demo-tag{display:none}
   .payoff .device{height:44svh}
   .hold .copy h1{font-size:6.4svh}
   .hold .copy{top:34.8%}
@@ -368,8 +380,9 @@ footer{background:var(--ink);color:white;overflow:hidden;position:relative}
   .screen{border-radius:1.55rem;border:1px solid var(--line);inset:0}
   .device{border-radius:1.55rem;background:none}
   .island,.home-indicator{display:none}
-  .profile{padding:.7rem}
-  .profile .avatar{font-size:1rem}
+  .app-bar{padding:.6rem .7rem}
+  .service-menu{padding:.8rem .9rem}
+  .app-composer{margin:0 .6rem .6rem}
   .actions,.chat-log{padding:.7rem}
   .hold .copy{top:35%}
   .hold .copy h1{font-size:min(7.2cqw,10.65cqh)}
@@ -384,10 +397,10 @@ footer{background:var(--ink);color:white;overflow:hidden;position:relative}
   .controls{padding-block:.25rem}
   .cue{font-size:.875rem}
   .mouse{height:1.3rem;width:.83rem}
-  .answer .go,.profile .avatar,.hint{display:none}
+  .answer .go,.hint,.demo-tag{display:none}
   .answer h2{font-size:9.65svh}
   .device{height:72svh;width:42vw;max-width:390px;transform:translateY(calc((1 - var(--enter))*60svh))}
-  .profile,.actions,.chat-log{padding:.39rem .8rem;gap:.36rem}
+  .app-bar,.actions,.chat-log{padding:.39rem .8rem;gap:.36rem}
   .bubble,.options button{padding:.55em .72em;line-height:1.2}
   .hold .copy{top:38%}
   .hold .copy h1{font-size:10.3cqh}
@@ -402,14 +415,11 @@ footer{background:var(--ink);color:white;overflow:hidden;position:relative}
   .topbar .start .icon{display:none}
   .topbar .wordmark{font-size:1.37rem}
   .topbar,.compact .topbar{padding-inline:2.6vw}
-  .profile .avatar{display:none}
 }
-@container (max-width:302px){.profile .avatar{display:none}.options button{font-size:.875rem;padding-inline:.7em}}
+@container (max-width:302px){.options button{font-size:.875rem;padding-inline:.7em}.app-capsule{gap:.5em;padding:0 .6em}}
 @media(max-width:460px){
-  .dialog-body{padding:1.25rem}
-  #choose{padding:.7em .65em;gap:.15em}
 }
-@media(max-width:365px){.avatar{display:none}.tools{gap:.35rem}.start{padding-inline:.76rem}.topbar nav{font-size:.91rem}.examples a{padding-inline:.85em}}
+@media(max-width:365px){.tools{gap:.35rem}.start{padding-inline:.76rem}.topbar nav{font-size:.91rem}.examples a{padding-inline:.85em}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   body:not(.can-move) *,body:not(.can-move) *::after{animation:none!important;transition:none!important}
