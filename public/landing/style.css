@@ -325,7 +325,7 @@ footer{background:var(--ink);color:white;overflow:hidden;position:relative}
   .answer p{margin:1em auto 0;max-width:23em;font-size:max(1rem,1.9svh);line-height:1.35;text-wrap:balance}
   .answer .go{display:none}
   .device-space:before,.device-space:after{display:none}
-  .device{height:min(49svh,113vw);transform:translate3d(0,calc((1 - var(--enter))*67vh),0);width:min(88vw,46svh);background:none;box-shadow:0 .9rem 2.1rem #14131a29;border-radius:1.75rem}
+  .device{height:min(55svh,120vw);transform:translate3d(0,calc((1 - var(--enter))*67vh),0);width:min(88vw,46svh);background:none;box-shadow:0 .9rem 2.1rem #14131a29;border-radius:1.75rem}
   .screen{inset:0;border-radius:1.75rem;border:1px solid #eeeef0;font-size:clamp(1rem,4.55cqw,1.15rem)}
   .island,.home-indicator{display:none}
   .app-bar{padding:3.2cqw 4cqw}
@@ -346,8 +346,8 @@ footer{background:var(--ink);color:white;overflow:hidden;position:relative}
   .controls{padding-block:0 .63rem}
   .payoff{gap:2.15svh;padding:10svh 4vw 1svh}
   .answer h2{font-size:1.98rem}
-  .answer p{margin-top:.65em}
-  .device{height:47svh;width:min(90vw,25rem)}
+  .answer p{display:none}
+  .device{height:61svh;width:min(90vw,25rem)}
   .screen{font-size:1rem}
   .app-bar{padding:.45rem .8rem}
   .app-composer{margin:0 .6rem .55rem}
@@ -363,7 +363,7 @@ footer{background:var(--ink);color:white;overflow:hidden;position:relative}
   .answer p{font-size:1rem}
   .payoff{gap:1.4svh}
   .hint,.demo-tag{display:none}
-  .payoff .device{height:44svh}
+  .payoff .device{height:62svh}
   .hold .copy h1{font-size:6.4svh}
   .hold .copy{top:34.8%}
   .live .call-status{bottom:36%}
