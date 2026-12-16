@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# The home page is the static website in public/landing. Next.js also rewrites
+# "/" to it (next.config.ts), which works locally, but on Netlify the files in
+# public/ are served by the CDN rather than by the Next.js server, so that
+# rewrite finds nothing and returns 404. This rule serves the page at the CDN
+# instead. status = 200 makes it a rewrite (the address stays "/"), and force
+# applies it even though Next.js also handles "/".
+[[redirects]]
+  from = "/"
+  to = "/landing/index.html"
+  status = 200
+  force = true
