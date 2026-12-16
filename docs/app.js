@@ -402,3 +402,40 @@ $('#composer').addEventListener('submit',event=>{
   option('See example',()=>selectExample('questions',true),'reset');
   go('#chat');
 });
+
+const feedbackForm=$('#feedback-form');
+const suggestion=$('#suggestion');
+const feedbackStatus=$('#feedback-status');
+feedbackForm.addEventListener('input',()=>{
+  suggestion.setCustomValidity('');
+  feedbackStatus.textContent='';
+});
+feedbackForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=$('button',feedbackForm);
+  if(button.disabled)return;
+  const message=suggestion.value.trim();
+  if(!message){
+    suggestion.setCustomValidity('Please enter a message.');
+    suggestion.reportValidity();
+    return;
+  }
+  const email=$('#reply-email');
+  button.disabled=suggestion.readOnly=email.readOnly=true;
+  button.textContent='Sending…';
+  feedbackStatus.textContent='';
+  try{
+    const result=await fetch(feedbackForm.action,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message,email:email.value.trim()})
+    });
+    if(!result.ok || !(await result.json()).ok)throw Error('Unable to save');
+    feedbackForm.reset();
+    feedbackStatus.textContent='Thank you. We received your feedback.';
+  }catch{
+    feedbackStatus.textContent='We couldn’t send your feedback. Your draft is still here. Please try again.';
+  }finally{
+    button.disabled=suggestion.readOnly=email.readOnly=false;
+    button.textContent='Send feedback';
+  }
+});

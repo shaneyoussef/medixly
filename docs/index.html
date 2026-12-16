@@ -217,6 +217,24 @@
     <a class="go" href="#chat" data-service="refill"><svg class="icon" aria-hidden="true"><use href="#chat-icon"/></svg>Try the chat</a>
     <div class="handset" aria-hidden="true"><img src="assets/receiver.webp" loading="lazy" alt="" width="1024" height="1536"></div>
   </div>
+  <section id="feedback" aria-labelledby="listen">
+    <form id="feedback-form" method="post" action="/api/feedback" aria-labelledby="change">
+      <strong>Medixly</strong>
+      <h3 id="change">What should we change?</h3>
+      <label for="suggestion">Your message (required)</label>
+      <textarea id="suggestion" name="message" maxlength="2000" required aria-describedby="feedback-note"></textarea>
+      <label for="reply-email">Email, if you’d like a reply (optional)</label>
+      <input id="reply-email" name="email" type="email" maxlength="254" autocomplete="email">
+      <small id="feedback-note">For website feedback only. Please leave out health information.</small>
+      <button type="submit">Send feedback</button>
+      <div role="status" id="feedback-status"></div>
+    </form>
+    <div class="feedback-copy">
+      <span>(07) Feedback</span>
+      <h2 id="listen">We listen<span>.</span></h2>
+      <p>Tell us what we should change about Medixly, big or small.</p>
+    </div>
+  </section>
   <section class="promise" id="promise" aria-label="Our promise">
     <p>Fast delivery is a good promise. Ours is a caring pharmacist: one you choose yourself, who cares about you and takes the time to know your medications.</p>
     <p>Medixly is led by pharmacists, and yours is one message away. No unnecessary visits, no waiting in line. You ask from home, and a licensed pharmacist replies in the same conversation.</p>
