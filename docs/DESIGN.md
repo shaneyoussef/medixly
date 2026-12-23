@@ -1,14 +1,19 @@
 # Design system — Medixly (new website look)
 
-_Last updated: 2026-12-16._
+_Last updated: 2026-12-23._
 
 The patient app, the pharmacist dashboard and the website share one look,
-taken from the new website ("Still on hold for a refill?"): a cool
+taken from the website as it was on 2026-12-16: a cool
 paper-white ground, Fraunces headlines with an italic second line, DM Sans
 for reading, deep navy ink, and gold as the one warm accent. Cards are soft
 white sheets with a hairline and a gentle shadow. Soft blue-grey and pale
 gold circles are decoration, used only on big moments (the home screen and
 menu).
+
+The homepage was redesigned on 2026-12-23 (baby blue opening, glossy yellow
+phone, no italics; see [`WEBSITE.md`](WEBSITE.md)). It keeps the same fonts,
+navy ink and gold, so the apps still match it. Its baby blue is not an app
+token.
 
 **Single source of truth:** `src/app/globals.css`. Every colour, font and
 surface is a CSS variable there. Components use the Tailwind names mapped in

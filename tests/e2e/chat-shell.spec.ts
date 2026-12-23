@@ -76,7 +76,7 @@ test.describe("chat shell on a phone", () => {
 test.describe("vaccine booking in the chat", () => {
   test("the old /vaccines page opens the chat's vaccine card, and a pool place survives a reload", async ({ page }) => {
     await page.goto("/vaccines");
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/chat$/);
     const card = page.getByTestId("vaccine-booking");
     await expect(card).toBeVisible();
 

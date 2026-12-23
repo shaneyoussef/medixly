@@ -9,7 +9,7 @@ One codebase serves three surfaces from one address:
 
 | Surface | Path | Who it is for | Where the code lives |
 |---|---|---|---|
-| **Website** | `/` | Anyone. "Still on hold for a refill?": explains Medixly and links into the apps | `public/landing/` (a static page) |
+| **Website** | `/` | Anyone. "Hang up. Message your pharmacist.": explains Medixly and links into the apps | `public/landing/` (a static page) |
 | **Patient app** | `/chat` and the pages it opens | Patients, on their phone (installable PWA) | `src/app/chat`, `src/components/chat` |
 | **Pharmacist dashboard** | `/staff` | Pharmacy staff, at the counter | `src/app/staff`, `src/components/staff` |
 
