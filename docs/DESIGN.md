@@ -1,26 +1,100 @@
-# Design system — Medixly (new website look)
+# Design system — Medixly
 
 _Last updated: 2026-12-25._
 
-The patient app, the pharmacist dashboard and the website share one look,
-taken from the website as it was on 2026-12-16: a cool
-paper-white ground, Fraunces headlines with an italic second line, DM Sans
-for reading, deep navy ink, and gold as the one warm accent. Cards are soft
-white sheets with a hairline and a gentle shadow. Soft blue-grey and pale
-gold circles are decoration, used only on big moments (the home screen and
-menu).
+The look comes from the new website: Fraunces headlines, DM Sans for reading,
+deep navy ink, baby blue for large calm areas, and gold for the one thing to
+notice. **To see every colour, size and piece, open
+[`design-system/index.html`](../design-system/index.html) in a browser.** It
+uses the website's own files, so it always shows the real thing. It is outside
+`public/`, so it is never on the live website.
 
-The homepage was redesigned on 2026-12-23 (baby blue opening, glossy yellow
-phone, no italics) and reorganised on 2026-12-25 around the app's own message
-box; see [`WEBSITE.md`](WEBSITE.md). It keeps the same fonts,
-navy ink and gold, so the apps still match it. Its baby blue is not an app
-token.
+| File | What it holds |
+|---|---|
+| `public/landing/tokens.css` | Every website colour, type size, shape and shadow, named once |
+| `public/landing/system.css` | The shared pieces: buttons, message box, cards, forms, rows that open |
+| `public/landing/style.css` | Only the homepage's own layout |
+| `src/app/globals.css` | Imports the tokens and sets what each does in the patient app and dashboard, light and dark |
 
-**Single source of truth:** `src/app/globals.css`. Every colour, font and
-surface is a CSS variable there. Components use the Tailwind names mapped in
-its `@theme` block (`bg-background`, `text-foreground`, `bg-brand`,
-`border-line`…), **never raw hex values**. Change a token once and the whole
-app follows.
+**Change a value in `tokens.css` and it changes everywhere it is used.** Never
+write a raw colour in a stylesheet or component; add a token first.
+`tests/unit/design-system.test.ts` fails if the website's stylesheets hold a
+raw colour, or if the sample page misses a colour or type size.
+
+# The website
+
+## A new website page
+
+1. Load `tokens.css`, then `system.css`, then the page's own stylesheet.
+2. Put the content inside `<div class="page">`; type sizes follow its width.
+3. Build each section from a full-width band with a `wrap` inside.
+
+## Colours
+
+| Token | Value | Used for | Text on it |
+|---|---|---|---|
+| `--ink` | `#101C35` | Words, main buttons, dark sections | White; `--on-navy` for smaller text (12:1) |
+| `--gold` | `#FFBF32` | The one thing to notice: buttons on ink, one card, the promise | Ink (10:1) |
+| `--sky` | `#A9CFF7` | The opening only; its pictures' shadows are tinted for it | Ink (10:1) |
+| `--mist` | `#D3E7FB` | Calm cards, the feedback form | Ink; `--ink-mist` for smaller text (9.8:1) |
+| `--cream` | `#FAF1DC` | Under photos | Ink; `--ink-soft` for smaller text (9.3:1) |
+| `--white` | `#FFFFFF` | Most of the page | Ink; `--ink-soft` for smaller text (10:1) |
+
+Gold and white are never text colours on a light ground (1.6:1). The
+wordmark's full stop is the only gold on light, and it is decoration.
+
+## Type
+
+Headlines are Fraunces 400, set tight, with no italics. Only the opening line,
+the closing line and the wordmark are 700.
+
+| Token | Used for |
+|---|---|
+| `--type-closing` | The closing line |
+| `--type-section` | Section titles (`title`) |
+| `--type-statement` | One big sentence (`statement`) |
+| `--type-card`, `--type-row`, `--type-question` | Card titles, service names, questions |
+| `--type-lead` | Introductions (`lead`) and buttons |
+| `--type-body`, `--type-small`, `--type-note` | Reading, menus, notes. 16px is the smallest size |
+
+The opening and the three steps set their own sizes in `style.css`, because
+their words must line up with the picture behind them.
+
+## Pieces
+
+| Class | What it is |
+|---|---|
+| `wrap`, `split`, `split narrow` | Page margins; two columns that stack below 1000px |
+| `navy` | A dark section: ink ground, light text, white focus ring |
+| `title`, `lead`, `statement`, `tag`, `wordmark` | Section title, introduction, big sentence, ink label, logo |
+| `go`, `go gold` | Main button: ink on light, gold on ink |
+| `say` | A bubble in the patient's words that starts a service |
+| `ask` | The app's message box |
+| `card` + `mist`, `gold` or `photo` | One idea: title, sentence, picture |
+| `details` with `answer` | Questions that open |
+| `form`, `send` | Labelled fields, and the row with the send button |
+
+## Website rules
+
+- One main button in each section, and one gold statement on a page.
+- Pictures are glossy, rounded objects in gold, white and ink with a little
+  blue, one for each idea, softly lit from above.
+- No cost wording (owner's rule; see [`WEBSITE.md`](WEBSITE.md)).
+- Touch targets are at least 44px, and motion stops for people who ask for
+  less of it.
+- Sections have `--band` (110px) above and below, `--band-phone` (72px) on
+  phones.
+
+# The patient app and dashboard
+
+The apps keep the look they were given on 2026-12-16: a cool paper-white
+ground, soft white cards with a hairline, and headlines whose second line may
+be italic. They share the website's ink and gold through `tokens.css`.
+Components use the Tailwind names mapped in the `@theme` block of
+`globals.css` (`bg-background`, `text-foreground`, `bg-brand`, `border-line`…),
+**never raw hex values**. The website's own colours are there too, as `ink`,
+`sky`, `mist`, `gold` and `cream` (`bg-mist text-ink`). They don't change in
+dark mode, so always put ink text on the light ones.
 
 ## Tokens
 

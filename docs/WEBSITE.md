@@ -4,6 +4,8 @@ _Last updated: 2026-12-25._
 
 The public website is a static page, `public/landing/index.html`, with its
 stylesheet (`style.css`), script (`app.js`), pictures and fonts in `assets/`.
+Its colours and shared pieces come from the design system (`tokens.css` and
+`system.css`); see [`DESIGN.md`](DESIGN.md).
 It is served at `/` by a rewrite in `next.config.ts` (and the same rule in
 `netlify.toml`). It is plain HTML, CSS and JavaScript with no build step.
 Every file path in the page starts with `/landing/`, because the page itself

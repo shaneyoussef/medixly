@@ -72,7 +72,7 @@ Three principles shape everything else:
 |---|---|---|
 | Language | TypeScript, `strict` | |
 | Framework | Next.js 16 (App Router), React 19 | `AGENTS.md` notes this version differs from older Next.js; check `node_modules/next/dist/docs/` before using an API |
-| Styling | Tailwind CSS v4 + design tokens in `src/app/globals.css` | See [`DESIGN.md`](DESIGN.md) |
+| Styling | Tailwind CSS v4 + design tokens in `public/landing/tokens.css` and `src/app/globals.css` | See [`DESIGN.md`](DESIGN.md) |
 | Fonts | Fraunces, DM Sans, DM Mono | The website's own files, bundled with `next/font/local`; no external font requests |
 | Validation | Zod | One schema shared by form and server action |
 | Auth and data | Supabase (`@supabase/ssr`, `@supabase/supabase-js`) | Project `medixly-dev`, region `ca-central-1` |

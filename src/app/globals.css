@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The website's own colours, shapes and sizes, shared with these apps. */
+@import "../../public/landing/tokens.css";
 
 /*
  * Medixly — the apps wear the new website's look: a cool paper-white ground,
@@ -9,7 +11,8 @@
  * chat bubbles and feedback card. The patient's own messages are navy, as
  * in the website's sample chat.
  *
- * Every colour lives here; components use the Tailwind names mapped in
+ * The website's colours come from public/landing/tokens.css; what each one does
+ * in the apps is set here. Components use the Tailwind names mapped in
  * @theme below, never raw hex values. Light and dark follow the device; dark
  * is the website's footer: navy ground, cream text, gold accents.
  */
@@ -26,8 +29,8 @@
   --surface-muted: #f0f3f7; /* chips, quiet buttons, hover (the website's "Refill" chip) */
 
   /* Text */
-  --foreground: #101c35; /* the website's ink */
-  --foreground-soft: #233655;
+  --foreground: var(--ink); /* the website's ink */
+  --foreground-soft: var(--ink-lift);
   --foreground-muted: #49556b; /* 7:1 on the paper */
   --placeholder: #526077; /* 5.9:1, as on the website's message field */
 
@@ -37,15 +40,15 @@
   --hairline: #e6ebf0;
 
   /* Filled actions are navy pills with a white label, like the website */
-  --brand: #101c35;
-  --brand-strong: #233655;
+  --brand: var(--ink);
+  --brand-strong: var(--ink-lift);
   --brand-soft: #e9eff5; /* the soft blue-grey behind the website's phone */
   --brand-contrast: #ffffff;
-  --brand-ink: #233655; /* labels, numbers and links that need a little lift */
-  --accent: #233655;
+  --brand-ink: var(--ink-lift); /* labels, numbers and links that need a little lift */
+  --accent: var(--ink-lift);
   --accent-soft: #e9eff5;
-  --highlight: #ffbf32; /* the website's gold */
-  --highlight-ink: #101c35;
+  --highlight: var(--gold); /* the website's gold */
+  --highlight-ink: var(--ink);
 
   /* Decoration only: the website's soft circles and its warm services band */
   --collage-red: #e9eff5;
@@ -57,15 +60,15 @@
   --collage-orange: #ffcf59;
 
   /* States stay monochrome; meaning always comes with an icon and words */
-  --danger: #101c35;
+  --danger: var(--ink);
   --danger-soft: #f0f3f7;
-  --warning: #101c35;
+  --warning: var(--ink);
   --warning-soft: #fff6db;
 
   /* The patient's own message: navy, as in the website's sample chat */
-  --bubble: #101c35;
+  --bubble: var(--ink);
   --bubble-text: #ffffff; /* 16:1 */
-  --bubble-line: #101c35;
+  --bubble-line: var(--ink);
 
   /* Soft sheets: a hairline and a gentle shadow (no hard offset) */
   --ink-line: rgba(20, 33, 61, 0.1);
@@ -119,15 +122,15 @@
     --border-strong: #8e99ad;
     --hairline: #1f2c4a;
 
-    --brand: #ffbf32; /* on navy the main action turns gold, as on the website */
-    --brand-strong: #ffd16c;
+    --brand: var(--gold); /* on navy the main action turns gold, as on the website */
+    --brand-strong: var(--gold-lift);
     --brand-soft: #1b2947;
-    --brand-contrast: #101c35;
-    --brand-ink: #ffd16c;
-    --accent: #ffd16c;
+    --brand-contrast: var(--ink);
+    --brand-ink: var(--gold-lift);
+    --accent: var(--gold-lift);
     --accent-soft: #1b2947;
-    --highlight: #ffbf32;
-    --highlight-ink: #101c35;
+    --highlight: var(--gold);
+    --highlight-ink: var(--ink);
 
     --collage-red: #16233f;
     --collage-yellow: #3a3220;
@@ -143,7 +146,7 @@
     --warning-soft: #2c2a24;
 
     --bubble: #faf7ef;
-    --bubble-text: #101c35;
+    --bubble-text: var(--ink);
     --bubble-line: #faf7ef;
 
     --ink-line: rgba(250, 247, 239, 0.12);
@@ -195,6 +198,13 @@
   --color-bubble-text: var(--bubble-text);
   --color-highlight: var(--highlight);
   --color-highlight-ink: var(--highlight-ink);
+  /* The website's own colours, the same in light and dark. Put ink text on
+     sky, mist, gold and cream. */
+  --color-ink: var(--ink);
+  --color-sky: var(--sky);
+  --color-mist: var(--mist);
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
 }

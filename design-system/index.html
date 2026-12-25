@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Medixly design system</title>
+  <!-- The website's own files, so this page always shows the real pieces.
+       It sits outside public/, so it is never on the live website. -->
+  <link rel="icon" href="../public/landing/icon.svg">
+  <link rel="stylesheet" href="../public/landing/tokens.css">
+  <link rel="stylesheet" href="../public/landing/system.css">
+  <style>
+    section{padding-block:var(--band)}
+    ul,dl,dd{margin:0;padding:0;list-style:none}
+    code{font:400 var(--type-note)/1.5 ui-monospace,monospace}
+    section>.wrap>.lead{margin-bottom:44px}
+    .top{background:var(--sky)}
+    .top h1{margin-top:56px;font-size:var(--type-closing);font-weight:700;line-height:.94;letter-spacing:-.055em}
+    .top .wordmark{font-size:2.5rem}
+    .colours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+    .colours i{display:block;height:190px;margin-bottom:16px;border-radius:var(--round-card);box-shadow:inset 0 0 0 1px var(--line)}
+    .colours h3{font-size:var(--type-row)}
+    .colours p{margin:6px 0}
+    .helpers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+    .helpers li{display:flex;gap:16px}
+    .helpers i{flex:none;width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+    .type div{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px 40px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+    .row{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+    .row .say{margin:0}
+    .row+h3,.row+.label{margin-top:44px}
+    .label{margin-bottom:16px;font-size:var(--type-lead);font-weight:700}
+    .box{max-width:620px}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .cards .photo{grid-row:span 2}
+    .cards .photo>img{object-position:53% 40%}
+    .pictures{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;align-items:center}
+    .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 60px}
+    .rules h3{margin-bottom:10px;font-size:var(--type-row)}
+    @media(max-width:1000px){.colours,.helpers{grid-template-columns:repeat(2,minmax(0,1fr))}.cards,.rules{grid-template-columns:minmax(0,1fr)}.cards .photo{grid-row:auto}.pictures{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:700px){section{padding-block:var(--band-phone)}.colours i{height:120px}.helpers,.type div{grid-template-columns:minmax(0,1fr)}.pictures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+<main class="page">
+  <section class="top">
+    <div class="wrap">
+      <p class="wordmark">Medixly<span>.</span></p>
+      <h1>Design system</h1>
+      <p class="lead">The colours, lettering and pieces of the Medixly website, ready to use on every new page.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">Colours</h2>
+      <p class="lead">Six main colours. Ink words are easy to read on all the others.</p>
+      <ul class="colours">
+        <li><i style="background:var(--ink)"></i><h3>Ink</h3><p>Words, main buttons, dark sections</p><code>--ink<br>#101c35</code></li>
+        <li><i style="background:var(--gold)"></i><h3>Gold</h3><p>The one thing to notice</p><code>--gold<br>#ffbf32</code></li>
+        <li><i style="background:var(--sky)"></i><h3>Sky</h3><p>The opening only</p><code>--sky<br>#a9cff7</code></li>
+        <li><i style="background:var(--mist)"></i><h3>Mist</h3><p>Calm cards and forms</p><code>--mist<br>#d3e7fb</code></li>
+        <li><i style="background:var(--cream)"></i><h3>Cream</h3><p>Under photos</p><code>--cream<br>#faf1dc</code></li>
+        <li><i style="background:var(--white)"></i><h3>White</h3><p>Most of the page</p><code>--white<br>#ffffff</code></li>
+      </ul>
+      <ul class="helpers">
+        <li><i style="background:var(--ink-lift)"></i><p><b>Ink lift</b><br>Ink button, pointer over it<br><code>--ink-lift</code></p></li>
+        <li><i style="background:var(--ink-soft)"></i><p><b>Ink soft</b><br>Small text on white or cream<br><code>--ink-soft</code></p></li>
+        <li><i style="background:var(--ink-mist)"></i><p><b>Ink mist</b><br>Small text on mist<br><code>--ink-mist</code></p></li>
+        <li><i style="background:var(--ink-hint)"></i><p><b>Ink hint</b><br>Hint in an empty box<br><code>--ink-hint</code></p></li>
+        <li><i style="background:var(--on-navy)"></i><p><b>On navy</b><br>Small text on ink<br><code>--on-navy</code></p></li>
+        <li><i style="background:var(--haze)"></i><p><b>Haze</b><br>Quiet button, pointer over it<br><code>--haze</code></p></li>
+        <li><i style="background:var(--gold-lift)"></i><p><b>Gold lift</b><br>Gold button, pointer over it<br><code>--gold-lift</code></p></li>
+        <li><i style="background:var(--gold-pale)"></i><p><b>Gold pale</b><br>Service name, pointer over it<br><code>--gold-pale</code></p></li>
+        <li><i style="background:var(--ring)"></i><p><b>Ring</b><br>Shows where the keyboard is<br><code>--ring</code></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 class="title">Lettering</h2>
+      <p class="lead">Fraunces for headlines, DM Sans for everything else. Sizes shrink by themselves on a phone.</p>
+      <dl class="type">
+        <div><dt>Closing line<br><code>--type-closing</code></dt><dd style="font-family:var(--face);line-height:1.02;letter-spacing:-.05em;font-size:var(--type-closing);font-weight:700;line-height:.94;letter-spacing:-.055em">Say hello.</dd></div>
+        <div><dt>Section title<br><code>--type-section</code></dt><dd style="font-family:var(--face);line-height:1.02;letter-spacing:-.05em;font-size:var(--type-section);">What do you need?</dd></div>
+        <div><dt>Statement<br><code>--type-statement</code></dt><dd style="font-family:var(--face);line-height:1.02;letter-spacing:-.05em;font-size:var(--type-statement);line-height:1.12;letter-spacing:-.045em">A caring pharmacist.</dd></div>
+        <div><dt>Card title<br><code>--type-card</code></dt><dd style="font-family:var(--face);line-height:1.02;letter-spacing:-.05em;font-size:var(--type-card);">Private by design.</dd></div>
+        <div><dt>Service name<br><code>--type-row</code></dt><dd style="font-family:var(--face);line-height:1.02;letter-spacing:-.05em;font-size:var(--type-row);line-height:1.08;letter-spacing:-.045em">Refill a prescription</dd></div>
+        <div><dt>Question<br><code>--type-question</code></dt><dd style="font-size:var(--type-question);font-weight:700;letter-spacing:-.03em">Who replies to my messages?</dd></div>
+        <div><dt>Introduction, buttons<br><code>--type-lead</code></dt><dd style="font-size:var(--type-lead);">Pick a service and tap the bubble.</dd></div>
+        <div><dt>Reading<br><code>--type-body</code></dt><dd style="font-size:var(--type-body);">A licensed pharmacist reads your request.</dd></div>
+        <div><dt>Menus, side notes<br><code>--type-small</code></dt><dd style="font-size:var(--type-small);">Everyday essentials and video calls too.</dd></div>
+        <div><dt>Smallest<br><code>--type-note</code></dt><dd style="font-size:var(--type-note);">Please leave out health information.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section style="background:var(--mist)">
+    <div class="wrap">
+      <h2 class="title">Buttons and forms</h2>
+      <p class="lead">Ink buttons on light sections. One main button in each section.</p>
+      <div class="split narrow">
+        <div>
+          <p class="label">Main button</p>
+          <div class="row"><button type="button" class="go">Send feedback</button></div>
+          <p class="label">Label</p>
+          <p class="tag">Our promise</p>
+        </div>
+        <div>
+          <p class="label">Message box</p>
+          <div class="ask box">
+            <a href="#pieces" aria-label="Choose a service"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></a>
+            <input type="text" placeholder="Ask your pharmacist" aria-label="Ask your pharmacist" autocomplete="off">
+            <button type="button" aria-label="Send"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+          </div>
+          <div class="form box" style="margin-top:44px">
+            <label for="words">Your feedback</label>
+            <textarea id="words" rows="3"></textarea>
+            <label for="email">Email, if you’d like a reply</label>
+            <input id="email" type="email" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="navy" id="pieces">
+    <div class="wrap">
+      <h2 class="title">On ink</h2>
+      <p class="lead">Buttons turn gold. A bubble is something the patient says, and it starts that service.</p>
+      <div class="row">
+        <button type="button" class="go gold"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Message a pharmacist</button>
+        <a class="say" href="#pieces">I’d like to book a vaccine<svg class="icon" aria-hidden="true"><use href="#i-go"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">Cards</h2>
+      <p class="lead">One idea each: a short title, one sentence and one picture.</p>
+      <div class="cards">
+        <article class="card photo">
+          <img src="../public/landing/assets/pharmacist-reply.webp" width="1440" height="960" alt="A pharmacist typing a reply at the pharmacy counter">
+          <div><h3>Photo card</h3><p>Real people and the pharmacy, with words on cream.</p></div>
+        </article>
+        <article class="card mist">
+          <div><h3>Mist card</h3><p>For calm and private things.</p></div>
+          <img src="../public/landing/assets/why-private.webp" alt="" width="800" height="800">
+        </article>
+        <article class="card gold">
+          <div><h3>Gold card</h3><p>For the one point to remember.</p></div>
+          <img src="../public/landing/assets/why-nobots.webp" alt="" width="800" height="800">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap split narrow">
+      <h2 class="title">Rows that open</h2>
+      <div>
+        <details open><summary>Who replies to my messages?</summary><p class="answer">A licensed pharmacist reads your request and replies in the chat.</p></details>
+        <details><summary>Do I need an account?</summary><p class="answer">You can start as a guest. Some services, including vaccine bookings, need an account.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="navy">
+    <div class="wrap">
+      <h2 class="title">Pictures</h2>
+      <p class="lead">Glossy, rounded objects in gold, white and ink, with a little blue. One object for each idea, softly lit from above.</p>
+      <div class="pictures">
+        <img src="../public/landing/assets/service-refill.webp" width="800" height="800" alt="A prescription bottle with capsules">
+        <img src="../public/landing/assets/service-switch.webp" width="800" height="800" alt="A prescription tile circled by two arrows">
+        <img src="../public/landing/assets/service-question.webp" width="800" height="800" alt="A speech bubble with a question mark">
+        <img src="../public/landing/assets/service-ailment.webp" width="800" height="800" alt="Two crossed bandages">
+        <img src="../public/landing/assets/service-vaccine.webp" width="800" height="800" alt="A capped syringe and a small vial">
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--gold)">
+    <div class="wrap">
+      <h2 class="tag">Our promise</h2>
+      <p class="statement" style="margin-top:30px">A statement is one big sentence on gold. Use it once on a page.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title" style="margin-bottom:44px">Rules</h2>
+      <div class="rules">
+        <div><h3>Gold is rare</h3><p>It marks what to notice. Never use gold or white words on a light background.</p></div>
+        <div><h3>Say it simply</h3><p>Short, friendly sentences. Never mention cost.</p></div>
+        <div><h3>Easy to tap</h3><p>Every button and link is at least a fingertip tall (44px).</p></div>
+        <div><h3>Easy to read</h3><p>Nothing on the website is smaller than 16px.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
