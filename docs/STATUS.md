@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-11-04._
+_Last updated: 2026-12-25._
 
 This page answers "where is the build right now?". The current snapshot comes
 first; the full history of how it got here follows under
@@ -16,6 +16,7 @@ first; the full history of how it got here follows under
 | Design | One design system taken from the new website, shared with the app and dashboard. See [`DESIGN.md`](DESIGN.md) |
 | Database | `medixly-dev` (test, synthetic data only), migrations 0001–0020 applied |
 | Deployment | Netlify, from `main`: <https://medixly-version-one.netlify.app> |
+| Cloudflare test site | `medixly-test`, built from GitHub by Cloudflare, using `medixly-dev`. See the README's "Deploying" section |
 | Production | Not set up. No real patient data may be used yet |
 
 ### Recently shipped
