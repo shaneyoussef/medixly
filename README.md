@@ -165,6 +165,25 @@ never look like it accepted a clinical request it cannot handle.
 
 ## Deploying
 
+### Cloudflare test site
+
+Cloudflare Workers hosts the test site, built with
+[OpenNext](https://opennext.js.org/cloudflare). Settings are in
+`wrangler.jsonc`, and `cloudflare/worker.ts` serves the website at `/`, adds
+its "Test version" strip and keeps the site out of search engines.
+
+| Step | Command |
+|---|---|
+| Build | `npm run build:cloudflare` |
+| Try the build locally | `npm run preview:cloudflare` |
+| Publish | `npm run deploy:cloudflare` |
+
+The build reads `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; without them the site runs as a demo
+with no sign-in. Set `SUPABASE_SECRET_KEY` as a secret on the Worker.
+
+### Netlify
+
 Netlify builds `main` with `npm run build` (see `netlify.toml`). Merging a pull
 request into `main` publishes it. Database changes are **not** applied by the
 deploy: add a migration under `supabase/migrations/` and apply it to the
