@@ -12,7 +12,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run test",
-    "build:cloudflare": "opennextjs-cloudflare build",
+    "build:cloudflare": "node --env-file=cloudflare/test-site.env node_modules/@opennextjs/cloudflare/dist/cli/index.js build",
     "preview:cloudflare": "wrangler dev",
     "deploy:cloudflare": "wrangler deploy"
   },

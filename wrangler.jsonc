@@ -1,6 +1,6 @@
 {
   // The Cloudflare test site. It serves the website, patient app and dashboard
-  // from one address: https://medixly-test.spring-brook-68d3.workers.dev
+  // from one address.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "medixly-test",
   "main": "cloudflare/worker.ts",

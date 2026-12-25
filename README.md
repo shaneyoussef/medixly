@@ -178,9 +178,12 @@ its "Test version" strip and keeps the site out of search engines.
 | Try the build locally | `npm run preview:cloudflare` |
 | Publish | `npm run deploy:cloudflare` |
 
-The build reads `NEXT_PUBLIC_SUPABASE_URL` and
-`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; without them the site runs as a demo
-with no sign-in. Set `SUPABASE_SECRET_KEY` as a secret on the Worker.
+The build reads the test database's public settings from
+`cloudflare/test-site.env`. `SUPABASE_SECRET_KEY` is not set yet, so the audit
+log is not written; add it as a secret on the Worker, never in the file.
+
+Cloudflare builds and publishes the site from GitHub on each push to its
+chosen branch.
 
 ### Netlify
 
