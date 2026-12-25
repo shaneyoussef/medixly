@@ -5,8 +5,10 @@
 /* Top bar and opening */
 .page>header{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px 4.9cqw 0}
 header .wordmark{font-size:2.5rem}
-header nav{display:flex;gap:6px;font-size:var(--type-small);font-weight:700;letter-spacing:-.02em}
-header nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px}
+header nav{display:flex;gap:6px;margin-left:auto;font-size:var(--type-small);font-weight:700;letter-spacing:-.02em}
+header nav a,.enter a:not(.go){display:inline-flex;align-items:center;min-height:44px;padding:0 14px}
+.enter{display:flex;align-items:center;gap:6px;font-size:var(--type-small);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.enter .go{min-height:48px;padding:10px 22px;font-size:inherit}
 .cord{position:relative}
 .cord picture img{position:absolute;z-index:1;left:0;top:0;width:100%;pointer-events:none;user-select:none}
 .hero{position:relative;height:62.5cqw;background:var(--sky)}
@@ -73,15 +75,18 @@ footer{padding:40px 0 max(44px,env(safe-area-inset-bottom))}
 footer small{display:block;margin-top:34px;color:var(--on-navy);font-size:var(--type-note)}
 
 @media(max-width:1000px){
+  header nav{display:none}
   .cards{grid-template-columns:minmax(0,1fr)}
   .cards .photo{grid-row:auto}
   .stage{display:none}
   .picks img{display:block;width:min(78%,330px);margin:-14px auto -6px}
 }
 @media(max-width:700px){
-  .page>header{padding:22px 20px 0}
-  header nav a{padding:0}
-  header nav a:not(:last-child){display:none}
+  .page>header{gap:8px;padding:22px 20px 0}
+  header .wordmark{font-size:2rem}
+  .enter{gap:2px}
+  .enter a:not(.go){padding:0 8px}
+  .enter .go{padding-inline:14px}
   .cord picture img{top:calc(22cqw + 268px)}
   .hero{height:calc(125.6cqw + 268px)}
   .hero-copy{left:20px;right:20px;top:100px;width:auto}
@@ -99,7 +104,11 @@ footer small{display:block;margin-top:34px;color:var(--on-navy);font-size:var(--
   .closing{min-height:0;padding-block:var(--band-phone) 0}
   .closing>img{position:relative;width:100%;margin-top:28px}
 }
+/* No room for both on the narrowest phones: Sign in is also in the footer */
+@media(max-width:374px){
+  .enter a:not(.go){display:none}
+}
 @media(hover:hover){
-  header nav a:hover,.foot nav a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+  header nav a:hover,.enter a:not(.go):hover,.foot nav a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
   .picks summary:hover{color:var(--gold-pale)}
 }

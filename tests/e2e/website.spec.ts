@@ -16,6 +16,21 @@ test.describe("the website", () => {
     await expect(page.getByRole("link", { name: "Pharmacy staff" })).toHaveAttribute("href", "/staff");
   });
 
+  test("opens the app and the sign-in page from the top of a phone screen", async ({ page }) => {
+    const top = page.getByRole("banner");
+    await expect(top.getByRole("link", { name: "Sign in" })).toBeInViewport({ ratio: 1 });
+    await expect(top.getByRole("link", { name: "Open the app" })).toBeInViewport({ ratio: 1 });
+
+    await top.getByRole("link", { name: "Open the app" }).click();
+    await expect(page).toHaveURL(/\/chat$/);
+    await expect(page.getByTestId("chat-shell")).toBeVisible();
+
+    await page.goBack();
+    await top.getByRole("link", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/sign-in$/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
   test("never shows an unfinished blank or scrolls sideways", async ({ page }) => {
     await expect(page.locator("body")).not.toContainText("[");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

@@ -33,6 +33,8 @@ comes back.
 
 | Link | Goes to |
 |---|---|
+| "Open the app" (top, on every screen size) | `/chat` |
+| "Sign in" (top and footer) | `/sign-in`, then the chat |
 | The message box in the opening | `/chat`, with the typed message sent there |
 | "+" in the message box | The services section |
 | Service bubbles | `/chat?service=…`, which opens that service's card. "I have a question about a medication" is sent as a message instead |
