@@ -10,7 +10,7 @@ first; the full history of how it got here follows under
 
 | Area | State |
 |---|---|
-| Website | Live at `/`. "Hang up. Message your pharmacist.", sample chats, app demo, "Why Medixly", feedback form |
+| Website | Live at `/`. "Just message your pharmacist.": a message box and service bubbles that start in the app, "Why Medixly", feedback form |
 | Patient app | Live at `/chat`. Refill, upload, transfer, vaccine, minor ailment, video and OTC services built; four services are labelled placeholders |
 | Pharmacist dashboard | Live at `/staff`. Queue, request details, status changes, encrypted messages, vaccine board, video, settings. Second factor required |
 | Design | "Collage" look (Look B) across app and dashboard, matching the website. See [`DESIGN.md`](DESIGN.md) |

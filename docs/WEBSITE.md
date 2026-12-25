@@ -1,6 +1,6 @@
 # The website
 
-_Last updated: 2026-12-23._
+_Last updated: 2026-12-25._
 
 The public website is a static page, `public/landing/index.html`, with its
 stylesheet (`style.css`), script (`app.js`), pictures and fonts in `assets/`.
@@ -13,40 +13,51 @@ is shown at `/`.
 
 | Section | Headline |
 |---|---|
-| Opening | Hang up. Message your pharmacist. (baby blue, a glossy yellow phone) |
-| How it works | Ask now. Read the answer when it suits you. (the phone's cord links three steps) |
-| Services | What do you need today? (tap a service, see a sample chat) |
-| Why Medixly | Real, licensed pharmacists. / Private by design. / Know the cost first. |
+| Opening | No waiting. No hold music. Just message your pharmacist. (the app's message box, on baby blue with a glossy yellow phone) |
+| How it works | It starts with one message. (the phone's cord links three steps) |
+| Services | What do you need today? (open one, tap its bubble, it starts in the app) |
+| Why Medixly | A real pharmacy. / Private by design. / No bots. Ever. |
 | Promise | Our promise |
 | FAQ | Good questions |
 | Feedback | We listen |
 | Closing | Go on, say hello. |
 | Footer | The big Medixly wordmark and links |
 
-"Try the app demo" (under the services) opens the patient app as a demo: its
-service list, sample replies, and a message field that gives a demo answer.
-On a phone it fills the screen; on anything bigger it sits in a phone frame.
-The sample chats and the demo never send anything.
+**No prices.** The website may not mention cost (owner's rule, 2026-12-25). A
+test in `tests/e2e/website.spec.ts` fails if a word like "cost" or "free"
+comes back.
 
 ## Links into the rest of Medixly
 
 | Link | Goes to |
 |---|---|
-| "Message a pharmacist" (opening and closing) | `/chat`, the patient app |
+| The message box in the opening | `/chat`, with the typed message sent there |
+| "+" in the message box | The services section |
+| Service bubbles | `/chat?service=…`, which opens that service's card. "I have a question about a medication" is sent as a message instead |
+| "Message a pharmacist" (closing) | `/chat`, the patient app |
 | "Pharmacy staff" (footer) | `/staff`, the pharmacist dashboard |
 | Feedback form | `POST /api/feedback`, stored in `site_feedback` with the optional reply email (migration 0021) |
 
+### How a typed message reaches the chat
+
+It may be about someone's health, so it never goes in the web address, where
+it would stay in history and server logs. `app.js` leaves it in this browser
+tab (`sessionStorage`); the chat reads it once, removes it and sends it as if
+it had been typed there (`takeWebsiteMessage` in
+`src/lib/chat/pendingSend.ts`). A visitor who isn't signed in signs in or
+continues as a guest first, and then it is sent. After five minutes unread it
+is dropped.
+
 ## Waiting for the owner
 
-The "Real, licensed pharmacists" card is meant to name the pharmacist and
-their licence number. The line is left out until those are given, so a blank
-can never go live. Add it as a last `<p>` in that card.
+- **The pharmacy's address.** "123 Main Street" in the "A real pharmacy." card
+  is a stand-in. Replace it before the page goes live.
+- **A pharmacists page** with names, licence numbers and languages.
 
 ## Editing
 
-- **Change wording:** edit the text in `index.html`. The service chats are
-  there too (`data-sample`, and each reply's `data-answer`). The app demo's
-  conversations are the `examples` list in `app.js`.
+- **Change wording:** edit the text in `index.html`. The services are the
+  `<details>` blocks there.
 - **Change a picture:** replace the matching `.webp` in `assets/`, keeping the
   same size. `hero.webp` (wide) and `hero-tall.webp` (phones) each run from
   the opening into the three steps, and the words are placed to fit them. Their
@@ -54,10 +65,11 @@ can never go live. Add it as a last `<p>` in that card.
   needs new pictures.
 - **Check it:** `npm run dev`, then open <http://localhost:3000/> on a
   desktop and in a phone-sized window. `tests/e2e/website.spec.ts` covers the
-  links, sample chats, demo and feedback form.
+  message box, services, links and feedback form.
 
-The earlier homepage ("Still on hold for a refill?") is in the git history at
-commit `a478773`.
+Earlier homepages are in the git history: "Hang up. Message your pharmacist.",
+with its sample chats and app demo, at `42770d1`, and "Still on hold for a
+refill?" at `a478773`.
 
 Anything placed in `public/` is publicly downloadable from the site, so never
 put notes, keys or drafts there.

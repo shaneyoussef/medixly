@@ -40,6 +40,29 @@ export function takePendingSend(now = Date.now()): PendingSend | null {
   }
 }
 
+/** Written by public/landing/app.js; the name and shape must stay the same there. */
+const WEBSITE_KEY = "medixly.websiteMessage";
+const WEBSITE_MAX_AGE_MS = 5 * 60 * 1000;
+
+/**
+ * The message a visitor typed on the website's homepage before landing in the
+ * chat. It travels in this tab's sessionStorage, never in the web address, and
+ * is removed as it is read. One that is more than a few minutes old is dropped,
+ * so a page that never finished opening can't send it as a surprise later.
+ */
+export function takeWebsiteMessage(now = Date.now()): string | null {
+  try {
+    const raw = window.sessionStorage.getItem(WEBSITE_KEY);
+    window.sessionStorage.removeItem(WEBSITE_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw) as { at?: unknown; text?: unknown };
+    if (typeof saved.at !== "number" || now - saved.at > WEBSITE_MAX_AGE_MS) return null;
+    return typeof saved.text === "string" ? saved.text.trim() || null : null;
+  } catch {
+    return null;
+  }
+}
+
 /** The sign-in page, returning to the chat to finish what was started. */
 export function signInHref(accountRequired: boolean): string {
   const next = encodeURIComponent("/chat?resume=1");

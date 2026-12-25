@@ -17,7 +17,7 @@ vi.mock("@/lib/requests/submit", () => ({
   requestSealContext: () => ({}),
 }));
 // One stable object: a new messages array on every render would re-render forever.
-const thread = vi.hoisted(() => ({ status: "ready", messages: [] as never[], send: async () => undefined, retry: () => undefined }));
+const thread = vi.hoisted(() => ({ status: "ready", messages: [] as never[], send: vi.fn(async () => undefined), retry: () => undefined }));
 vi.mock("@/components/chat/useEncryptedThread", () => ({ useEncryptedThread: () => thread }));
 vi.mock("@/lib/video/usePatientVideo", () => ({
   patientVideo: { request: vi.fn(async () => undefined) },
@@ -26,7 +26,7 @@ vi.mock("@/lib/video/usePatientVideo", () => ({
 }));
 
 import { ChatShell } from "@/components/chat/ChatShell";
-import { savePendingSend, takePendingSend } from "@/lib/chat/pendingSend";
+import { savePendingSend, takePendingSend, takeWebsiteMessage } from "@/lib/chat/pendingSend";
 import { chatReducer, initialChatState, type ServiceCardEntry } from "@/lib/chat/state";
 
 const assign = vi.fn();
@@ -34,6 +34,7 @@ const assign = vi.fn();
 beforeEach(() => {
   window.sessionStorage.clear();
   submitted.length = 0;
+  thread.send.mockClear();
   assign.mockReset();
   Object.defineProperty(window, "location", {
     configurable: true,
@@ -41,6 +42,11 @@ beforeEach(() => {
   });
 });
 afterEach(cleanup);
+
+/** What public/landing/app.js leaves behind when a visitor presses Send. */
+function fromWebsite(text: string) {
+  window.sessionStorage.setItem("medixly.websiteMessage", JSON.stringify({ at: Date.now(), text }));
+}
 
 async function finishUti(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByTestId("open-service-menu"));
@@ -99,6 +105,32 @@ describe("sign in at the end", () => {
     await user.click(screen.getByTestId("composer-send"));
     await waitFor(() => expect(assign).toHaveBeenCalled());
     expect(takePendingSend()).toEqual({ kind: "message", text: "Do you have my refill?" });
+  });
+
+  it("takes a message typed on the website through sign-in, reading it once", async () => {
+    fromWebsite("Can I take this with food?");
+    render(<ChatShell />);
+    await waitFor(() => expect(assign).toHaveBeenCalledWith(`/sign-in?next=${encodeURIComponent("/chat?resume=1")}`));
+    expect(takePendingSend()).toEqual({ kind: "message", text: "Can I take this with food?" });
+    expect(takeWebsiteMessage()).toBeNull();
+    expect(thread.send).not.toHaveBeenCalled();
+  });
+
+  it("sends a message typed on the website straight away for someone already signed in", async () => {
+    fromWebsite("  Can I take this with food?  ");
+    render(<ChatShell userId="patient-1" viewer={{ isGuest: false, displayName: "Pat" }} />);
+    await waitFor(() => expect(thread.send).toHaveBeenCalledWith("Can I take this with food?", expect.any(String)));
+    expect(thread.send).toHaveBeenCalledTimes(1);
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it("drops a website message that is old, empty or damaged", () => {
+    fromWebsite("hello");
+    expect(takeWebsiteMessage(Date.now() + 6 * 60 * 1000)).toBeNull();
+    fromWebsite("   ");
+    expect(takeWebsiteMessage()).toBeNull();
+    window.sessionStorage.setItem("medixly.websiteMessage", "not json");
+    expect(takeWebsiteMessage()).toBeNull();
   });
 
   it("forgets what was waiting after an hour", () => {

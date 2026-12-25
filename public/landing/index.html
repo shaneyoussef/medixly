@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#a9cff7">
-  <meta name="description" content="Hang up and message your pharmacist. Medixly brings refills, transfers and medication questions into one chat with a licensed pharmacist in Ontario.">
+  <meta name="description" content="No waiting, no hold music. Message a licensed pharmacist in Ontario about refills, transfers, vaccines and medication questions, all in one chat.">
   <title>Medixly — Your pharmacist, a message away</title>
   <link rel="icon" href="/landing/icon.svg">
   <link rel="preload" href="/landing/assets/fonts/Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
@@ -16,12 +16,9 @@
 <body id="top">
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
-  <symbol id="i-app" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.8 18.4h2.4"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h11"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 12 16-7-7 16-2.5-6.5L4 12Z"/></symbol>
-  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
 </svg>
 <a class="skip" href="#services">Skip to pharmacy services</a>
 
@@ -46,25 +43,30 @@
 
     <div class="hero">
       <div class="hero-copy">
-        <h1>Hang up.<br>Message your pharmacist.</h1>
-        <p>Refills, transfers and medication questions, answered in one chat by a licensed pharmacist in Ontario.</p>
-        <a class="go" href="/chat"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Message a pharmacist</a>
+        <h1><span class="quiet">No waiting. No hold music.</span> <span class="loud">Just message<br>your pharmacist.</span></h1>
+        <form class="ask" id="ask" action="/chat" aria-label="Message your pharmacist">
+          <a href="#services" aria-label="Choose a service"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></a>
+          <!-- No name on this field, so the words can never end up in the web address -->
+          <input type="text" id="ask-message" placeholder="Ask your pharmacist" aria-label="Ask your pharmacist" maxlength="4000" autocomplete="off" enterkeyhint="send">
+          <button type="submit" aria-label="Send"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+        </form>
+        <p>Real pharmacists, licensed in Ontario.</p>
       </div>
     </div>
 
     <section class="steps" id="how-it-works" aria-labelledby="how-heading">
-      <h2 id="how-heading">Ask now. Read the answer when it suits you.</h2>
+      <h2 id="how-heading">It starts with one message.</h2>
       <div class="step one">
-        <h3>Send your question</h3>
-        <p>Pick a service or just type. Check it over before you send.</p>
+        <h3>Type your question</h3>
+        <p>Anything about your meds, big or small.</p>
       </div>
       <div class="step two">
-        <h3>Get on with your day</h3>
-        <p>Close the chat. There’s no hold music and no line to keep your place in.</p>
+        <h3>Full pharmacy care, from home</h3>
+        <p>Everything your pharmacy offers, right from your couch.</p>
       </div>
       <div class="step three">
-        <h3>Come back to a reply</h3>
-        <p>Your pharmacist’s answer is waiting in the same chat.</p>
+        <h3>Get a quick reply</h3>
+        <p>A licensed pharmacist answers you in the chat, fast.</p>
       </div>
     </section>
   </div>
@@ -73,74 +75,43 @@
     <div class="wrap split">
       <div>
         <h2 id="services-heading">What do you need today?</h2>
-        <p class="lead">Tap a service to see how the chat goes. These are samples, so nothing is sent.</p>
-        <div class="picks" role="group" aria-label="Services">
-          <button type="button" data-pick="refill" aria-pressed="true">Refill a prescription</button>
-          <button type="button" data-pick="switch" aria-pressed="false">Switch pharmacies</button>
-          <button type="button" data-pick="question" aria-pressed="false">Ask about a medication</button>
-          <button type="button" data-pick="ailment" aria-pressed="false">Get help with a minor ailment</button>
-          <button type="button" data-pick="vaccine" aria-pressed="false">Book a vaccine</button>
+        <p class="lead">Pick a service and tap the bubble. It starts right away in the app.</p>
+        <div class="picks">
+          <details name="service" open>
+            <summary><h3>Refill a prescription</h3></summary>
+            <img src="/landing/assets/service-refill.webp" alt="A yellow prescription bottle with a white cap and three capsules" width="800" height="800" loading="lazy">
+            <p>Reorder the medications you already take, for pickup or delivery.</p>
+            <a class="say" href="/chat?service=REFILL">I’d like to refill a prescription<svg class="icon" aria-hidden="true"><use href="#i-go"/></svg></a>
+          </details>
+          <details name="service">
+            <summary><h3>Switch pharmacies</h3></summary>
+            <img src="/landing/assets/service-switch.webp" alt="A white prescription tile circled by two yellow arrows" width="800" height="800" loading="lazy">
+            <p>Tell us your current pharmacy and what you’d like to move.</p>
+            <a class="say" href="/chat?service=TRANSFER">I’d like to switch to your pharmacy<svg class="icon" aria-hidden="true"><use href="#i-go"/></svg></a>
+          </details>
+          <details name="service">
+            <summary><h3>Ask about a medication</h3></summary>
+            <img src="/landing/assets/service-question.webp" alt="A white speech bubble with a yellow question mark" width="800" height="800" loading="lazy">
+            <p>Timing, food, side effects or mixing with your other meds.</p>
+            <a class="say" href="/chat" data-message>I have a question about a medication<svg class="icon" aria-hidden="true"><use href="#i-go"/></svg></a>
+          </details>
+          <details name="service">
+            <summary><h3>Get help with a minor ailment</h3></summary>
+            <img src="/landing/assets/service-ailment.webp" alt="Two crossed bandages, one yellow and one blue" width="800" height="800" loading="lazy">
+            <p>Seasonal allergies, pink eye and other conditions a pharmacist can assess.</p>
+            <a class="say" href="/chat?service=MINOR_AILMENT">I need help with a minor ailment<svg class="icon" aria-hidden="true"><use href="#i-go"/></svg></a>
+          </details>
+          <details name="service">
+            <summary><h3>Book a vaccine</h3></summary>
+            <img src="/landing/assets/service-vaccine.webp" alt="A capped syringe and a small blue vial" width="800" height="800" loading="lazy">
+            <p>Choose your vaccine and a clinic day that works for you.</p>
+            <a class="say" href="/chat?service=VACCINE">I’d like to book a vaccine<svg class="icon" aria-hidden="true"><use href="#i-go"/></svg></a>
+          </details>
         </div>
         <p class="more">Everyday essentials and video calls too. Just ask in the chat.</p>
-        <button type="button" class="go outline" id="open-demo" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-app"/></svg>Try the app demo</button>
       </div>
-      <div class="samples">
-        <div class="sample" data-sample="refill">
-          <img src="/landing/assets/service-refill.webp" alt="A yellow prescription bottle with a white cap and three capsules" width="800" height="800" loading="lazy">
-          <div class="talk" role="log" aria-label="Sample chat" tabindex="-1">
-            <p class="you"><span class="sr">You: </span>Can I refill my prescription?</p>
-            <p class="them"><span class="sr">Pharmacist: </span>Of course. Would you prefer pickup or delivery?</p>
-            <div class="replies">
-              <button type="button" data-answer="I’ll check your refill and let you know when it’s ready.">Pickup</button>
-              <button type="button" data-answer="I’ll check the delivery options for your area and reply here.">Delivery</button>
-            </div>
-          </div>
-        </div>
-        <div class="sample" data-sample="switch" hidden>
-          <img src="/landing/assets/service-switch.webp" alt="A white prescription tile circled by two yellow arrows" width="800" height="800" loading="lazy">
-          <div class="talk" role="log" aria-label="Sample chat" tabindex="-1">
-            <p class="you"><span class="sr">You: </span>Can I move my prescriptions here?</p>
-            <p class="them"><span class="sr">Pharmacist: </span>Would you like to transfer one prescription or all eligible ones?</p>
-            <div class="replies">
-              <button type="button" data-answer="Let’s start with your current pharmacy and the prescription you’d like to move.">Just one</button>
-              <button type="button" data-answer="I’ll check which ones we can transfer with your current pharmacy.">All eligible</button>
-            </div>
-          </div>
-        </div>
-        <div class="sample" data-sample="question" hidden>
-          <img src="/landing/assets/service-question.webp" alt="A white speech bubble with a yellow question mark" width="800" height="800" loading="lazy">
-          <div class="talk" role="log" aria-label="Sample chat" tabindex="-1">
-            <p class="you"><span class="sr">You: </span>Can we go over my new medication?</p>
-            <p class="them"><span class="sr">Pharmacist: </span>Of course. What would you like to start with?</p>
-            <div class="replies">
-              <button type="button" data-answer="We can review the directions on the label together.">The label</button>
-              <button type="button" data-answer="Let’s go through your usual routine and your prescriber’s directions.">My schedule</button>
-            </div>
-          </div>
-        </div>
-        <div class="sample" data-sample="ailment" hidden>
-          <img src="/landing/assets/service-ailment.webp" alt="Two crossed bandages, one yellow and one blue" width="800" height="800" loading="lazy">
-          <div class="talk" role="log" aria-label="Sample chat" tabindex="-1">
-            <p class="you"><span class="sr">You: </span>Can I ask about seasonal allergies?</p>
-            <p class="them"><span class="sr">Pharmacist: </span>Yes. Is this for an assessment, or a medication question?</p>
-            <div class="replies">
-              <button type="button" data-answer="I’ll ask a few questions to see whether we can assess you here.">Assessment</button>
-              <button type="button" data-answer="Let’s review what you’re taking and the question you have.">Medication</button>
-            </div>
-          </div>
-        </div>
-        <div class="sample" data-sample="vaccine" hidden>
-          <img src="/landing/assets/service-vaccine.webp" alt="A capped syringe and a small blue vial" width="800" height="800" loading="lazy">
-          <div class="talk" role="log" aria-label="Sample chat" tabindex="-1">
-            <p class="you"><span class="sr">You: </span>Do you have any flu shot appointments?</p>
-            <p class="them"><span class="sr">Pharmacist: </span>I can check. Is there a day that usually works for you?</p>
-            <div class="replies">
-              <button type="button" data-answer="Let me check the weekday schedule and send you some options.">Weekday</button>
-              <button type="button" data-answer="I’ll check whether we have weekend appointments.">Weekend</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <!-- On a wide screen the open service's picture shows here instead of inside it -->
+      <img class="stage" src="/landing/assets/service-refill.webp" alt="A yellow prescription bottle with a white cap and three capsules" width="800" height="800" loading="lazy">
     </div>
   </section>
 
@@ -151,8 +122,8 @@
         <article class="card cream">
           <img src="/landing/assets/pharmacist-reply.webp" srcset="/landing/assets/pharmacist-reply-sm.webp 720w, /landing/assets/pharmacist-reply.webp 1440w" sizes="(max-width: 1000px) 92vw, 50vw" width="1440" height="960" loading="lazy" alt="A pharmacist typing a reply at the pharmacy counter">
           <div>
-            <h3>Real, licensed pharmacists. No bots.</h3>
-            <p>A real person reads your request and replies. You can look up any Ontario pharmacist on the Ontario College of Pharmacists’ public register.</p>
+            <h3>A real pharmacy.</h3>
+            <p>Your messages go to our pharmacy team at 123 Main Street.</p>
           </div>
         </article>
         <article class="card mist">
@@ -164,10 +135,10 @@
         </article>
         <article class="card gold">
           <div>
-            <h3>Know the cost first.</h3>
-            <p>Costs depend on the service and your coverage. Ask in the chat before you go ahead.</p>
+            <h3>No bots. Ever.</h3>
+            <p>Every reply comes from a real pharmacist, not an automated answer.</p>
           </div>
-          <img src="/landing/assets/why-cost.webp" alt="" width="800" height="800" loading="lazy">
+          <img src="/landing/assets/why-nobots.webp" alt="" width="800" height="800" loading="lazy">
         </article>
       </div>
     </div>
@@ -255,34 +226,5 @@
     </div>
   </footer>
 </div>
-
-<!-- The patient app as a demo. Nothing typed here is sent anywhere. -->
-<dialog class="demo" id="demo" aria-label="Medixly app demo">
-  <div class="app-bar">
-    <button type="button" class="app-round" data-open-services aria-label="Open the services menu" aria-controls="service-menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
-    <span class="app-logo" aria-hidden="true">Medixly<span>.</span></span>
-    <button type="button" class="app-round" id="close-demo" aria-label="Close the demo"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-  </div>
-  <p class="demo-tag">Demo · nothing is sent</p>
-  <div class="chat-log" role="log" aria-label="Example messages"></div>
-  <div class="actions">
-    <small class="hint">Choose a sample reply</small>
-    <div class="options"></div>
-  </div>
-  <form class="app-composer" id="demo-composer" aria-label="Try the message field" autocomplete="off">
-    <button type="button" class="app-plus" data-open-services aria-label="Choose a service" aria-controls="service-menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-    <input type="text" id="demo-draft" placeholder="Ask your pharmacist" aria-label="Type a demo message" maxlength="300" spellcheck="false" enterkeyhint="send">
-    <button type="submit" class="app-send" aria-label="Send demo message"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
-  </form>
-  <div class="service-menu" id="service-menu" role="group" aria-labelledby="menu-label" hidden>
-    <div class="menu-head">
-      <span class="app-logo" aria-hidden="true">Medixly<span>.</span></span>
-      <button type="button" class="app-round" id="menu-close" aria-label="Close the services menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-    </div>
-    <span class="menu-label" id="menu-label">Choose a service</span>
-    <p class="menu-note">Pick one to see a sample conversation.</p>
-    <ol class="menu-list"></ol>
-  </div>
-</dialog>
 </body>
 </html>

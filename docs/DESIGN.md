@@ -1,6 +1,6 @@
 # Design system — Medixly (new website look)
 
-_Last updated: 2026-12-23._
+_Last updated: 2026-12-25._
 
 The patient app, the pharmacist dashboard and the website share one look,
 taken from the website as it was on 2026-12-16: a cool
@@ -11,7 +11,8 @@ gold circles are decoration, used only on big moments (the home screen and
 menu).
 
 The homepage was redesigned on 2026-12-23 (baby blue opening, glossy yellow
-phone, no italics; see [`WEBSITE.md`](WEBSITE.md)). It keeps the same fonts,
+phone, no italics) and reorganised on 2026-12-25 around the app's own message
+box; see [`WEBSITE.md`](WEBSITE.md). It keeps the same fonts,
 navy ink and gold, so the apps still match it. Its baby blue is not an app
 token.
 

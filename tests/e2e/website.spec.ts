@@ -7,7 +7,9 @@ test.describe("the website", () => {
   });
 
   test("opens with the headline and leads into the patient app", async ({ page }) => {
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/hang up\.\s*message your pharmacist\./i);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      /no waiting\. no hold music\.\s*just message\s*your pharmacist\./i,
+    );
     for (const link of await page.getByRole("link", { name: /message a pharmacist/i }).all()) {
       await expect(link).toHaveAttribute("href", "/chat");
     }
@@ -19,38 +21,68 @@ test.describe("the website", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 
-  test("shows a sample chat for the service that is tapped", async ({ page }) => {
-    await page.getByRole("button", { name: "Book a vaccine" }).click();
-    const chat = page.getByRole("log", { name: "Sample chat" });
-    await expect(chat).toContainText("Do you have any flu shot appointments?");
-    await chat.getByRole("button", { name: "Weekend" }).click();
-    await expect(chat).toContainText("I’ll check whether we have weekend appointments.");
+  test("carries a typed message into the chat, never through the web address", async ({ page }) => {
+    const addresses: string[] = [];
+    page.on("request", (request) => addresses.push(request.url()));
 
-    await page.getByRole("button", { name: "Refill a prescription" }).click();
-    await expect(chat).toContainText("Can I refill my prescription?");
-    await expect(chat).not.toContainText("weekend");
+    // Nothing typed yet: Send only puts the cursor in the box.
+    const box = page.getByRole("textbox", { name: "Ask your pharmacist" });
+    await page.getByRole("button", { name: "Send", exact: true }).click();
+    await expect(box).toBeFocused();
+    await expect(page).toHaveURL(/\/$/);
+
+    await box.fill("Can I take ibuprofen with food?");
+    await box.press("Enter");
+    await expect(page).toHaveURL(/\/chat$/);
+    await expect(page.getByTestId("chat-shell")).toContainText("Can I take ibuprofen with food?");
+    expect(addresses.filter((address) => /ibuprofen/i.test(address))).toEqual([]);
+
+    // It is sent once: opening the chat again doesn't send it again.
+    expect(await page.evaluate(() => sessionStorage.getItem("medixly.websiteMessage"))).toBeNull();
   });
 
-  test("lets a visitor try the app as a demo, and says nothing is sent", async ({ page }) => {
-    const sent: string[] = [];
-    page.on("request", (request) => {
-      if (request.method() === "POST") sent.push(request.url());
+  test("opens one service at a time and keeps the tapped row in place", async ({ page }) => {
+    const services = page.locator(".picks details");
+    await expect(services).toHaveCount(5);
+    await expect(services.nth(0)).toHaveAttribute("open", "");
+
+    const vaccine = page.locator(".picks summary", { hasText: "Book a vaccine" });
+    await vaccine.scrollIntoViewIfNeeded();
+    const before = (await vaccine.boundingBox())!.y;
+    await vaccine.click();
+    await expect(page.locator(".picks details[open]")).toHaveCount(1);
+    await expect(services.nth(4)).toHaveAttribute("open", "");
+    expect(Math.abs((await vaccine.boundingBox())!.y - before)).toBeLessThan(2);
+
+    await vaccine.click();
+    await expect(page.locator(".picks details[open]")).toHaveCount(0);
+  });
+
+  for (const [row, bubble, card] of [
+    ["Refill a prescription", "I’d like to refill a prescription", "Refill prescription"],
+    ["Switch pharmacies", "I’d like to switch to your pharmacy", "Transfer prescription"],
+    ["Get help with a minor ailment", "I need help with a minor ailment", "Minor ailment"],
+    ["Book a vaccine", "I’d like to book a vaccine", "Book a vaccine"],
+  ]) {
+    test(`"${bubble}" opens that service in the app`, async ({ page }) => {
+      const link = page.getByRole("link", { name: bubble });
+      if (!(await link.isVisible())) await page.locator(".picks summary", { hasText: row }).click();
+      await link.click();
+      await expect(page.getByRole("article", { name: card })).toBeVisible();
+      await expect(page).toHaveURL(/\/chat$/);
     });
-    await page.getByRole("button", { name: "Try the app demo" }).click();
-    const demo = page.getByRole("dialog", { name: "Medixly app demo" });
-    await expect(demo).toContainText("Demo · nothing is sent");
+  }
 
-    await demo.getByRole("textbox").fill("Hello");
-    await demo.getByRole("button", { name: "Send demo message" }).click();
-    await expect(demo).toContainText("This is a demo, so nothing was sent.");
+  test("a medication question starts the chat with that message", async ({ page }) => {
+    await page.locator(".picks summary", { hasText: "Ask about a medication" }).click();
+    await page.getByRole("link", { name: "I have a question about a medication" }).click();
+    await expect(page).toHaveURL(/\/chat$/);
+    await expect(page.getByTestId("chat-shell")).toContainText("I have a question about a medication");
+  });
 
-    await demo.getByRole("button", { name: "Choose a service" }).first().click();
-    await demo.getByRole("button", { name: /video consultation/i }).click();
-    await expect(demo).toContainText("Can we talk over video?");
-
-    await page.keyboard.press("Escape");
-    await expect(demo).toBeHidden();
-    expect(sent).toEqual([]);
+  test("says nothing about cost", async ({ page }) => {
+    // The owner's rule: a pharmacy's website may not advertise prices.
+    expect(await page.locator("body").textContent()).not.toMatch(/\b(costs?|prices?|free|fees?|co-?pay\w*|cheap\w*|discounts?)\b|\$/i);
   });
 
   test("keeps the visitor's words when feedback can't be saved", async ({ page }) => {

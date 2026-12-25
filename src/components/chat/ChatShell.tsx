@@ -34,7 +34,7 @@ import { useElementHeight } from "./useElementHeight";
 import { useKeyboardFrame } from "./useKeyboardFrame";
 import { PatientVideoCall } from "@/components/video/PatientVideoCall";
 import { patientVideo } from "@/lib/video/usePatientVideo";
-import { signInToSend, takePendingSend } from "@/lib/chat/pendingSend";
+import { signInToSend, takePendingSend, takeWebsiteMessage } from "@/lib/chat/pendingSend";
 import { ChatViewerContext, needsSignIn } from "./viewerContext";
 import { resumeVaccineBooking } from "@/lib/vaccine/resume";
 
@@ -167,6 +167,29 @@ export function ChatShell({
 
   const canSend = canSendState(state);
 
+  const sendText = useCallback(
+    (text: string, id: string) => {
+      if (needsSignIn(chatViewer)) {
+        signInToSend({ kind: "message", text });
+        return;
+      }
+      void secure.send(text, id);
+    },
+    [secure, chatViewer],
+  );
+
+  // A message typed on the website is sent as if it had been typed here.
+  useEffect(() => {
+    // Waits a tick so React's development double-mount can't spend it twice.
+    const timer = window.setTimeout(() => {
+      const text = takeWebsiteMessage();
+      if (text) sendText(text, newId());
+    }, 0);
+    return () => window.clearTimeout(timer);
+    // Runs once per visit; the message is removed as it is read.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleSend = useCallback(() => {
     if (sendInFlight.current) return;
     sendInFlight.current = true;
@@ -185,12 +208,8 @@ export function ChatShell({
     const text = state.draftText.trim();
     if (!text) return;
     dispatch({ type: "SET_DRAFT_TEXT", text: "" });
-    if (needsSignIn(chatViewer)) {
-      signInToSend({ kind: "message", text });
-      return;
-    }
-    void secure.send(text, id);
-  }, [secure, state.draftText, state.selectedService, chatViewer]);
+    sendText(text, id);
+  }, [sendText, state.draftText, state.selectedService]);
 
   // Choosing a service opens its card straight away. Anything already typed
   // in the composer goes with it as the patient's note.

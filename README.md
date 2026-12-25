@@ -9,7 +9,7 @@ One codebase serves three surfaces from one address:
 
 | Surface | Path | Who it is for | Where the code lives |
 |---|---|---|---|
-| **Website** | `/` | Anyone. "Hang up. Message your pharmacist.": explains Medixly and links into the apps | `public/landing/` (a static page) |
+| **Website** | `/` | Anyone. "Just message your pharmacist.": explains Medixly and links into the apps | `public/landing/` (a static page) |
 | **Patient app** | `/chat` and the pages it opens | Patients, on their phone (installable PWA) | `src/app/chat`, `src/components/chat` |
 | **Pharmacist dashboard** | `/staff` | Pharmacy staff, at the counter | `src/app/staff`, `src/components/staff` |
 
@@ -28,7 +28,7 @@ Earlier test deployment (version one, before the move): <https://medixly-version
 
 ```mermaid
 flowchart LR
-    W["Website<br/>/ (static page)"] -- "Message a pharmacist" --> P["Patient app<br/>/chat"]
+    W["Website<br/>/ (static page)"] -- "a typed message,<br/>or a service" --> P["Patient app<br/>/chat"]
     W -- "Pharmacy staff" --> D["Pharmacist dashboard<br/>/staff"]
     P -- "About Medixly" --> W
 
