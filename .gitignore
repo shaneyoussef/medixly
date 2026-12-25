@@ -63,3 +63,8 @@ supabase/.temp/
 
 # Local vaccine preview book. Real bookings live in the database.
 .data/
+
+# Cloudflare build output and local settings
+/.open-next/
+/.wrangler/
+.dev.vars*
