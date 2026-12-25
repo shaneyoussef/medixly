@@ -11,7 +11,9 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS",
     // The website page passes through cloudflare/worker.ts first
-    "run_worker_first": ["/"]
+    "run_worker_first": ["/"],
+    "html_handling": "none",
+    "not_found_handling": "none"
   },
   "observability": { "enabled": true }
 }

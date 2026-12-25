@@ -29,7 +29,7 @@ const worker = {
       url.pathname === "/" && (request.method === "GET" || request.method === "HEAD");
 
     let response: Response = isWebsite
-      ? await env.ASSETS.fetch(new URL("/landing/", url))
+      ? await env.ASSETS.fetch(new URL("/landing/index.html", url))
       : await app.fetch(request, env, ctx);
 
     if (isWebsite && response.ok) {
