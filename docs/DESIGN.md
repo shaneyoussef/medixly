@@ -1,90 +1,149 @@
-# Design system — Medixly (new website look)
+# Design system — Medixly
 
 _Last updated: 2026-12-25._
 
-The patient app, the pharmacist dashboard and the website share one look,
-taken from the website as it was on 2026-12-16: a cool
-paper-white ground, Fraunces headlines with an italic second line, DM Sans
-for reading, deep navy ink, and gold as the one warm accent. Cards are soft
-white sheets with a hairline and a gentle shadow. Soft blue-grey and pale
-gold circles are decoration, used only on big moments (the home screen and
-menu).
+The look comes from the new website: Fraunces headlines, DM Sans for reading,
+deep navy ink, baby blue for large calm areas, and gold for the one thing to
+notice. **To see every colour, size and piece, open
+[`design-system/index.html`](../design-system/index.html) in a browser.** It
+uses the website's own files, so it always shows the real thing. It is outside
+`public/`, so it is never on the live website.
 
-The homepage was redesigned on 2026-12-23 (baby blue opening, glossy yellow
-phone, no italics) and reorganised on 2026-12-25 around the app's own message
-box; see [`WEBSITE.md`](WEBSITE.md). It keeps the same fonts,
-navy ink and gold, so the apps still match it. Its baby blue is not an app
-token.
+| File | What it holds |
+|---|---|
+| `public/landing/tokens.css` | Every website colour, type size, shape and shadow, named once |
+| `public/landing/system.css` | The shared pieces: buttons, message box, cards, forms, rows that open |
+| `public/landing/style.css` | Only the homepage's own layout |
+| `src/app/globals.css` | Imports the tokens and sets what each does in the patient app and dashboard, light and dark |
 
-**Single source of truth:** `src/app/globals.css`. Every colour, font and
-surface is a CSS variable there. Components use the Tailwind names mapped in
-its `@theme` block (`bg-background`, `text-foreground`, `bg-brand`,
-`border-line`…), **never raw hex values**. Change a token once and the whole
-app follows.
+**Change a value in `tokens.css` and it changes everywhere it is used.** Never
+write a raw colour in a stylesheet or component; add a token first.
+`tests/unit/design-system.test.ts` fails if the website's stylesheets hold a
+raw colour, or if the sample page misses a colour or type size.
 
-## Tokens
+# The website
 
-| Token | Light | Dark | Used for |
+## A new website page
+
+1. Load `tokens.css`, then `system.css`, then the page's own stylesheet.
+2. Put the content inside `<div class="page">`; type sizes follow its width.
+3. Build each section from a full-width band with a `wrap` inside.
+
+## Colours
+
+| Token | Value | Used for | Text on it |
 |---|---|---|---|
-| `--background` | `#F8F9F9` paper | `#0B1428` navy night | Page |
-| `--surface` | `#FFFFFF` | `#131F3A` | Cards, inputs |
-| `--foreground` | `#101C35` ink | `#FAF7EF` cream | Text |
-| `--foreground-muted` | `#49556B` | `#B9C1D0` | Secondary text (≥ 4.5:1) |
-| `--brand` | `#101C35` navy | `#FFBF32` gold | Primary buttons (pill) |
-| `--brand-ink` / `--accent` | `#233655` | `#FFD16C` | Links, numbers, small labels |
-| `--highlight` | `#FFBF32` gold | same | Label pills, marker, badges |
-| `--bubble` / `--bubble-text` | `#101C35` / white | cream / navy | The patient's own messages |
-| `--focus` | `#207ACE` | `#6FB4F0` | Focus ring |
-| `--collage-*` | soft blue-greys and pale golds | darker versions | Decoration only |
+| `--ink` | `#101C35` | Words, main buttons, dark sections | White; `--on-navy` for smaller text (12:1) |
+| `--gold` | `#FFBF32` | The one thing to notice: buttons on ink, one card, the promise | Ink (10:1) |
+| `--sky` | `#A9CFF7` | The opening only; its pictures' shadows are tinted for it | Ink (10:1) |
+| `--mist` | `#D3E7FB` | Calm cards, the feedback form | Ink; `--ink-mist` for smaller text (9.8:1) |
+| `--cream` | `#FAF1DC` | Under photos | Ink; `--ink-soft` for smaller text (9.3:1) |
+| `--white` | `#FFFFFF` | Most of the page | Ink; `--ink-soft` for smaller text (10:1) |
 
-Light and dark follow the device setting. Dark mode is the website's footer:
-navy ground, cream text, gold actions.
+Gold and white are never text colours on a light ground (1.6:1). The
+wordmark's full stop is the only gold on light, and it is decoration.
 
 ## Type
 
-| Role | Font | Class |
-|---|---|---|
-| Headlines | Fraunces 400, tight; `<em>` inside turns italic | `display` |
-| Wordmark | Fraunces 700 with a gold full stop | `Logo` component |
-| Labels ("Your pharmacy", "Choose a service") | DM Sans 700 on a gold pill | `eyebrow` |
-| Everything else | DM Sans 400 / 700 | default |
-| Codes and times | DM Mono | `font-mono` |
+Headlines are Fraunces 400, set tight, with no italics. Only the opening line,
+the closing line and the wordmark are 700.
 
-The font files are the website's own, bundled in `src/app/fonts/` and loaded
-with `next/font/local` in `src/app/layout.tsx` (SIL Open Font Licence; the
-licences sit next to the files).
+| Token | Used for |
+|---|---|
+| `--type-closing` | The closing line |
+| `--type-section` | Section titles (`title`) |
+| `--type-statement` | One big sentence (`statement`) |
+| `--type-card`, `--type-row`, `--type-question` | Card titles, service names, questions |
+| `--type-lead` | Introductions (`lead`) and buttons |
+| `--type-body`, `--type-small`, `--type-note` | Reading, menus, notes. 16px is the smallest size |
+
+The opening and the three steps set their own sizes in `style.css`, because
+their words must line up with the picture behind them.
+
+## Pieces
+
+| Class | What it is |
+|---|---|
+| `wrap`, `split`, `split narrow` | Page margins; two columns that stack below 1000px |
+| `navy` | A dark section: ink ground, light text, white focus ring |
+| `title`, `lead`, `statement`, `tag`, `wordmark` | Section title, introduction, big sentence, ink label, logo |
+| `go`, `go gold` | Main button: ink on light, gold on ink |
+| `say` | A bubble in the patient's words that starts a service |
+| `ask` | The app's message box |
+| `card` + `mist`, `gold` or `photo` | One idea: title, sentence, picture |
+| `details` with `answer` | Questions that open |
+| `form`, `send` | Labelled fields, and the row with the send button |
+
+## Website rules
+
+- One main button in each section, and one gold statement on a page.
+- Pictures are glossy, rounded objects in gold, white and ink with a little
+  blue, one for each idea, softly lit from above.
+- No cost wording (owner's rule; see [`WEBSITE.md`](WEBSITE.md)).
+- Touch targets are at least 44px, and motion stops for people who ask for
+  less of it.
+- Sections have `--band` (110px) above and below, `--band-phone` (72px) on
+  phones.
+
+# The patient app and dashboard
+
+The apps wear the website's look: mist cards on white, ink
+buttons, gold for the one thing to notice, and Fraunces titles. Components use
+the names mapped in `src/app/globals.css` (`bg-background`, `bg-panel`,
+`text-foreground-soft`, `border-line`…), **never raw colours**. Those names
+change with light and dark. The website's own names (`bg-gold`, `text-ink`) do
+not change, so always put ink text on the light ones.
+
+## Where each colour goes
+
+| Name | Light | Dark | Used for |
+|---|---|---|---|
+| `background` | White | Ink | Every screen, the home screen included |
+| `panel` | Mist | Ink panel | Cards, the pharmacy's messages, sign-in |
+| `surface` | White | Ink | Fields and choices on a card |
+| `brand` | Ink | Gold | The main button, the chosen answer |
+| `bubble` | Gold | Gold | The patient's own messages |
+| `highlight` | Gold | Gold | Late requests, counts |
+
+Dark follows the device setting and is the website's dark section. Add the
+class `navy` with `bg-background` to make one part always dark, such as a
+full-screen menu or the dashboard's sidebar.
+
+## Type
+
+| Class | Used for |
+|---|---|
+| `display text-title` | A page's title, and the home screen's |
+| `display text-heading` | The question on a service card, a dashboard section |
+| `display text-subhead` | The title of a smaller card |
+| `text-base`, `text-sm`, `text-xs` | Reading (17px), details (16px), notes (14px, the smallest) |
+
+The wordmark is the `Logo` component. Codes and times use `font-mono`. The font
+files are bundled in `src/app/fonts/` (SIL Open Font Licence, next to them).
 
 ## Building blocks
 
-| Class | What it gives you | Where |
-|---|---|---|
-| `card` | White sheet, hairline, soft shadow | Service cards, request details |
-| `glass` / `glass-clear` | Frosted white surface with a thin outline, like the website's top bar | Sheets, menus, composer, header buttons |
-| `glass-chip` | Thin-outlined pill on the header strip | Header controls |
-| `user-bubble` | Solid navy bubble, white text | Patient's messages |
-| `eyebrow` | Gold pill label | Section and card titles |
-| `marker` | Gold stroke under a word | Emphasis in headlines |
-| `collage` | Container for decorative soft circles (`<span>`s) | Home screen, menu |
-| `press` | Press-in animation for filled buttons | Primary actions |
+| Class | What it gives you |
+|---|---|
+| `card` | A calm mist card, 28px corners, no border or shadow |
+| `rows` | A list on the page itself, with a thin line between items |
+| `note` | A cream strip for something to know before going on |
+| `btn`, `btn-quiet`, add `btn-small` | Main button, second button, dashboard size |
+| `option` | One of a list of choices, with a line of detail |
+| `field` | A white box with an ink outline, for anything typed or picked |
+| `eyebrow` | An ink label pill (gold on ink) |
+| `bubble-patient`, `bubble-pharmacy` | The two sides of a conversation |
+| `floating`, `chip` | What sits above the page: message box, pop-ups, round buttons |
 
-Shapes: every button is a pill (`rounded-full`), 52–54px tall for main
-actions; cards use `rounded-[26px]` or `var(--radius-card)`.
+## App rules
 
-## Rules
-
-- **One navy primary action per screen** (`bg-brand text-brand-contrast`).
-- **Decoration never sits behind body text.** Collage circles are
-  `aria-hidden`, placed beside or below copy, and disappear when the person
-  asks for more contrast or forced colours.
-- **Contrast:** body text ≥ 4.5:1, large text ≥ 3:1. Colours that carry
-  meaning also differ in lightness, and meaning always comes with an icon or
-  words, never colour alone.
-- **Touch targets** ≥ 44px. Every control is a real `<button>` or `<a>`.
-- **Motion** respects `prefers-reduced-motion`.
-- **Forms and clinical content** sit on solid `card` surfaces.
-
-## History
-
-Until 2026-12-16 the apps used the "Collage" look (warm paper, Playfair
-Display, black pills, website blue). They were moved into this project and
-restyled to the new website on 2026-12-16.
+- One main button at a time on a screen. A chosen answer is filled in the same
+  colour, and carries `aria-pressed` or `aria-checked`.
+- Colour never carries meaning alone: a late request also has an icon and the
+  word "Late".
+- Body text has a contrast of at least 4.5:1, and field outlines at least 3:1.
+- Buttons and fields are at least 44px tall. Every control is a real
+  `<button>` or `<a>`.
+- Motion stops for people who ask for less of it.
+- No pictures in the apps (owner's choice, 2026-12-25). They belong to the
+  website.

@@ -69,7 +69,7 @@ export function MinorAilmentCard({
         showDraftWarning={choosing}
         onDiscard={choosing ? discard : undefined}
       >
-        <h4 className="text-sm font-semibold">{strings.minorAilment.title}</h4>
+        <h4 className="display text-heading">{strings.minorAilment.title}</h4>
         <p className="mt-1 text-foreground-muted">{strings.minorAilment.body}</p>
         <label className="mt-3 block">
           <span className="mb-1 block text-xs font-medium text-foreground-muted">{strings.minorAilment.condition}</span>
@@ -171,10 +171,10 @@ export function MinorAilmentCard({
                       : `Based on your answer, this is outside what a pharmacist can treat for ${condition}. Please book a visit with your doctor or nurse practitioner.`)
                 }
               />
-              <p className="mt-2 text-[13px] text-foreground-muted">No family doctor? You can call Health811 (dial 811) for advice on where to go.</p>
+              <p className="mt-2 text-xs text-foreground-muted">No family doctor? You can call Health811 (dial 811) for advice on where to go.</p>
             </div>
           )}
-          <p className="mt-3 text-[12px] text-foreground-muted">Nothing was sent to the pharmacy.</p>
+          <p className="mt-3 text-xs text-foreground-muted">Nothing was sent to the pharmacy.</p>
           <button type="button" className={`${secondaryClass} mt-3`} data-testid="minor-ailment-undo" onClick={onUndoStop}>
             {ageStop ? "I entered the wrong date of birth" : aboutStop ? "Change my answers" : stop.kind === "score" ? "Change my answers" : "I answered Yes by mistake"}
           </button>
@@ -239,9 +239,9 @@ function QuestionCard({
       <ol className="mt-3 flex flex-col gap-4">
         {card.questions.map((question) => (
           <li key={question.id} data-testid={`question-${question.id}`}>
-            <p className="text-[15px] font-semibold leading-5">{question.text}</p>
+            <p className="text-sm font-semibold leading-5">{question.text}</p>
             {question.items && (
-              <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-[14px] leading-5 text-foreground-soft">
+              <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-foreground-soft">
                 {question.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -260,8 +260,8 @@ function QuestionCard({
                     onClick={() => onScore(question.id, choice.value)}
                     className={
                       scores[question.id] === choice.value
-                        ? "inline-flex min-h-10 items-center rounded-full bg-brand px-4 text-left text-[15px] font-semibold text-brand-contrast"
-                        : "inline-flex min-h-10 items-center rounded-full border border-line px-4 text-left text-[15px] font-semibold disabled:text-foreground-muted"
+                        ? "btn"
+                        : "btn-quiet"
                     }
                   >
                     {choice.label}
@@ -331,7 +331,7 @@ function AboutCard({
         body={forChild ? "Your pharmacist needs these to choose a safe treatment for your child." : "Your pharmacist needs these to choose a safe treatment."}
       />
       <div className="mt-3 flex flex-col gap-3">
-        <label className="text-[13px] font-semibold">
+        <label className="text-xs font-semibold">
           {forChild ? "Child's date of birth" : "Date of birth"}
           <input
             type="date"
@@ -344,7 +344,7 @@ function AboutCard({
             className={`${fieldClass} mt-1`}
           />
         </label>
-        <label className="text-[13px] font-semibold">
+        <label className="text-xs font-semibold">
           Gender
           <select
             data-testid="about-gender"
@@ -364,7 +364,7 @@ function AboutCard({
         {asksPregnancy(about, forChild) && (
           <>
             <div>
-              <p className="text-[15px] font-semibold leading-5">
+              <p className="text-sm font-semibold leading-5">
                 {pregnancyRequired ? "Has your pregnancy been confirmed by a home test or a clinic test?" : "Are you pregnant, or could you be pregnant?"}
               </p>
               <YesNo
@@ -377,7 +377,7 @@ function AboutCard({
             </div>
             {!pregnancyRequired && (
             <div>
-              <p className="text-[15px] font-semibold leading-5">Are you planning to become pregnant?</p>
+              <p className="text-sm font-semibold leading-5">Are you planning to become pregnant?</p>
               <YesNo
                 label="Planning to become pregnant"
                 value={about.planningPregnancy}
@@ -388,7 +388,7 @@ function AboutCard({
             </div>
             )}
             <div>
-              <p className="text-[15px] font-semibold leading-5">Are you breast/chestfeeding?</p>
+              <p className="text-sm font-semibold leading-5">Are you breast/chestfeeding?</p>
               <YesNo
                 label="Breast/chestfeeding"
                 value={about.breastfeeding}
@@ -445,8 +445,8 @@ function YesNo({
           onClick={() => onChange(option)}
           className={
             value === option
-              ? "inline-flex h-10 items-center justify-center rounded-full bg-brand text-[15px] font-semibold text-brand-contrast"
-              : "inline-flex h-10 items-center justify-center rounded-full border border-line text-[15px] font-semibold disabled:text-foreground-muted"
+              ? "btn"
+              : "btn-quiet"
           }
         >
           {option === "yes" ? "Yes" : "No"}

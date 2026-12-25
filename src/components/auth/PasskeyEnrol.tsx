@@ -23,14 +23,14 @@ export function PasskeyEnrol() {
 
   if (state === "done") {
     return (
-      <p className="rounded-2xl bg-surface-muted px-4 py-3 text-sm" data-testid="passkey-enrol-done">
+      <p className="rounded-2xl bg-surface px-4 py-3 text-sm" data-testid="passkey-enrol-done">
         {strings.auth.passkeyEnrolDone}
       </p>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-line px-4 py-4">
+    <div className="rounded-2xl bg-surface px-4 py-4">
       <p className="text-sm font-medium">{strings.auth.passkeyEnrolTitle}</p>
       <p className="mt-1 text-sm text-foreground-muted">{strings.auth.passkeyEnrolBody}</p>
       <button
@@ -38,7 +38,7 @@ export function PasskeyEnrol() {
         onClick={() => void enrol()}
         disabled={state === "busy"}
         data-testid="passkey-enrol"
-        className="mt-3 w-full rounded-full border border-line px-4 py-3.5 font-semibold hover:bg-surface-muted disabled:opacity-60"
+        className="btn-quiet mt-3 w-full"
       >
         {state === "busy" ? strings.auth.working : strings.auth.passkeyEnrolAction}
       </button>

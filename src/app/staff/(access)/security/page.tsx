@@ -15,9 +15,9 @@ export default async function StaffSecurityPage() {
 
   return (
     <>
-      <div className="card rounded-[22px] px-4 py-5">
-        <h1 className="display text-[32px] leading-[34px]">Turn on two-step login</h1>
-        <p className="mt-1 text-sm text-foreground-muted">
+      <div className="card px-4 py-5">
+        <h1 className="display text-title">Turn on two-step login</h1>
+        <p className="mt-3 text-sm text-foreground-muted">
           You can see every patient at the pharmacy, so a phone alone is not enough to get in.
           This takes about two minutes and you only do it once.
         </p>

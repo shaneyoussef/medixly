@@ -9,23 +9,20 @@ import { Icon } from "@/components/ui/Icon";
  */
 
 /** Text input or select inside a card. */
-export const fieldClass =
-  "h-10 w-full rounded-[13px] border border-line bg-background px-3 text-base outline-none hover:border-line-strong focus:border-brand";
+export const fieldClass = "field w-full";
 
 /** The main action of a step (Next, Submit, Confirm). */
-export const primaryClass =
-  "inline-flex h-11 items-center justify-center rounded-full bg-brand px-5 text-[15px] font-semibold text-brand-contrast transition-colors disabled:bg-surface-muted disabled:text-foreground-muted";
+export const primaryClass = "btn";
 
 /** A quieter action (Add, Change, Edit). */
-export const secondaryClass =
-  "inline-flex h-10 items-center justify-center rounded-full border border-line px-4 text-[15px] font-semibold transition-colors hover:border-line-strong disabled:text-foreground-muted";
+export const secondaryClass = "btn-quiet";
 
 /** A step's question and its one-line explanation. */
 export function StepTitle({ title, body }: { title: string; body: string }) {
   return (
     <div>
-      <h4 className="display text-[26px] leading-[28px]">{title}</h4>
-      <p className="mt-2 text-[14px] leading-5 text-foreground-muted">{body}</p>
+      <h4 className="display text-heading">{title}</h4>
+      <p className="mt-2 mb-2 text-sm text-foreground-soft">{body}</p>
     </div>
   );
 }
@@ -53,8 +50,8 @@ export function ChoiceButton({
       onClick={onClick}
       className={
         pressed
-          ? "inline-flex h-11 items-center justify-center rounded-full bg-brand px-3 text-[15px] font-semibold text-brand-contrast"
-          : "inline-flex h-11 items-center justify-center rounded-full border border-line px-3 text-[15px] font-semibold disabled:text-foreground-muted"
+          ? "btn"
+          : "btn-quiet"
       }
     >
       {children}
@@ -68,7 +65,7 @@ export function SegmentedControl({ label, children }: { label: string; children:
     <div
       role="group"
       aria-label={label}
-      className="grid auto-cols-fr grid-flow-col rounded-full border border-line bg-background p-[3px]"
+      className="grid auto-cols-fr grid-flow-col rounded-full bg-surface p-1 shadow-[inset_0_0_0_1px_var(--border-strong)]"
     >
       {children}
     </div>
@@ -95,8 +92,8 @@ export function Segment({
       onClick={onClick}
       className={
         pressed
-          ? "inline-flex h-8 items-center justify-center whitespace-nowrap rounded-full bg-brand px-2 text-[13px] font-semibold text-brand-contrast"
-          : "inline-flex h-8 items-center justify-center whitespace-nowrap rounded-full px-2 text-[13px] font-semibold text-foreground-soft"
+          ? "inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full bg-brand px-2 text-xs font-semibold text-brand-contrast"
+          : "inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-xs font-semibold text-foreground-soft"
       }
     >
       {children}
@@ -104,7 +101,7 @@ export function Segment({
   );
 }
 
-/** A removable item the patient added, shown as a grey pill. */
+/** A removable item the patient added, shown as a white pill. */
 export function Chip({
   children,
   removeLabel,
@@ -115,16 +112,16 @@ export function Chip({
   onRemove?: () => void;
 }) {
   return (
-    <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-brand-soft py-1.5 pr-1.5 pl-3 text-[13px] font-semibold">
+    <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-surface py-1.5 pr-1.5 pl-3 text-xs font-semibold">
       <span className="min-w-0 break-words">{children}</span>
       {onRemove ? (
         <button
           type="button"
           onClick={onRemove}
           aria-label={removeLabel}
-          className="inline-flex size-5 shrink-0 items-center justify-center rounded-full hover:bg-surface-muted"
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-full hover:bg-surface-muted"
         >
-          <Icon name="close" className="size-2.5" />
+          <Icon name="close" className="size-3" />
         </button>
       ) : (
         <span className="w-2" />

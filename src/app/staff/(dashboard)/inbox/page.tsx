@@ -28,8 +28,8 @@ export default async function StaffInboxPage({
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h1 className="display text-[32px] leading-[34px]">Requests</h1>
-        <p className="mt-1 text-sm text-foreground-muted">
+        <h1 className="display text-title">Requests</h1>
+        <p className="mt-3 text-sm text-foreground-muted">
           Oldest first, so nobody is left waiting because their request scrolled away.
         </p>
       </div>
@@ -44,10 +44,10 @@ export default async function StaffInboxPage({
               href={`/staff/inbox?filter=${option.id}`}
               aria-current={active ? "true" : undefined}
               data-testid={`filter-${option.id}`}
-              className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors ${
+              className={`shrink-0 inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition-colors ${
                 active
-                  ? "border-brand bg-brand text-brand-contrast"
-                  : "border-line bg-surface text-foreground-muted hover:bg-surface-muted"
+                  ? "bg-brand text-brand-contrast"
+                  : "bg-surface-muted text-foreground hover:bg-panel"
               }`}
             >
               {option.label}
@@ -57,7 +57,7 @@ export default async function StaffInboxPage({
         })}
       </div>
 
-      <section className="card rounded-[22px]">
+      <section className="rows">
         {shown.length === 0 ? (
           <p className="px-4 py-8 text-center text-sm text-foreground-muted" data-testid="queue-empty">
             Nothing here.

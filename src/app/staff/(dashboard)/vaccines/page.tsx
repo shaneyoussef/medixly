@@ -9,8 +9,8 @@ export default async function StaffVaccinesPage() {
   const board = await loadVaccineBoard();
   if ("error" in board) {
     return (
-      <div className="card rounded-[22px] px-4 py-4">
-        <h1 className="display text-[32px] leading-[34px]">Vaccines</h1>
+      <div className="card px-4 py-4">
+        <h1 className="display text-title">Vaccines</h1>
         <p role="alert" className="mt-2 text-sm text-danger">
           {board.error}
         </p>

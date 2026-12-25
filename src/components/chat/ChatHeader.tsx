@@ -8,12 +8,11 @@ import { strings } from "@/lib/i18n/strings";
 import { SYNTHETIC_PHARMACY, patientCanChoosePharmacist } from "@/lib/fixtures/synthetic";
 import type { InstallSupport } from "@/lib/pwa/useInstallPrompt";
 
-// Header controls sit on the frosted header strip, so they are clear glass
-// with a thin outline rather than a second blurred layer.
+// Round white buttons on the top strip, like the ones in the message box.
 const circleButton =
-  "glass-chip pointer-events-auto inline-flex size-11 items-center justify-center rounded-full text-foreground";
+  "chip pointer-events-auto inline-flex size-11 items-center justify-center rounded-full text-foreground";
 const capsuleButton =
-  "inline-flex size-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5 active:bg-foreground/10";
+  "inline-flex size-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5 active:bg-foreground/10";
 
 export function ChatHeader({
   onOpenMenu,
@@ -40,7 +39,7 @@ export function ChatHeader({
         <Logo />
       </div>
 
-      <div className="glass-chip pointer-events-auto relative flex h-11 items-center gap-0.5 rounded-full px-0.5">
+      <div className="chip pointer-events-auto relative flex h-11 items-center gap-0.5 rounded-full px-0.5">
         <a className={capsuleButton} href={`tel:${SYNTHETIC_PHARMACY.phone}`} aria-label={strings.header.callPharmacy}>
           <Icon name="phone" className="size-[18px]" />
         </a>
@@ -61,7 +60,7 @@ interface MoreItem {
   onSelect?: () => void;
 }
 
-/** The ⋯ button and its small glass menu, anchored under the capsule. */
+/** The ⋯ button and its small menu, anchored under the capsule. */
 function MoreMenu({
   onOpenInstall,
   onOpenPharmacist,
@@ -124,7 +123,7 @@ function MoreMenu({
   }, [open]);
 
   const itemClass =
-    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] text-foreground outline-offset-[-2px] hover:bg-foreground/5 focus-visible:bg-foreground/5";
+    "flex w-full items-center gap-3 rounded-xl px-3 min-h-11 py-2.5 text-left text-sm text-foreground outline-offset-[-2px] hover:bg-foreground/5 focus-visible:bg-foreground/5";
 
   return (
     <>
@@ -148,7 +147,7 @@ function MoreMenu({
           id={menuId}
           role="menu"
           aria-label={strings.header.more}
-          className="glass glass-sheet-enter absolute top-[calc(100%+0.5rem)] right-0 z-30 w-60 rounded-[22px] p-1.5"
+          className="floating sheet-enter absolute top-[calc(100%+0.5rem)] right-0 z-30 w-60 rounded-[var(--round-field)] p-1.5"
         >
           {items.map((item) =>
             item.href ? (

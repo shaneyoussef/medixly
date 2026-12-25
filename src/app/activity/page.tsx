@@ -15,13 +15,13 @@ export default async function ActivityPage() {
   const requests = supabase ? await loadMyRequests(supabase) : [];
 
   return (
-    <main className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col gap-4 px-4 py-6">
+    <main className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col gap-6 px-5 py-6">
       <Link href="/chat" className="inline-flex w-fit items-center gap-2" aria-label="Back to Medixly">
         <Logo />
       </Link>
 
-      <div className="card flex flex-col gap-3 rounded-[22px] px-4 py-5">
-        <h1 className="px-1 display text-[32px] leading-[34px]">My requests</h1>
+      <div className="card flex flex-col gap-3 px-5 py-6">
+        <h1 className="display text-title">My requests</h1>
         {viewer ? (
           <RequestHistoryList requests={requests} />
         ) : (
@@ -41,7 +41,7 @@ export default async function ActivityPage() {
         </p>
       </div>
 
-      <Link href="/chat" className="text-sm font-medium text-brand-ink underline">
+      <Link href="/chat" className="text-sm underline underline-offset-4">
         Back to the conversation
       </Link>
     </main>

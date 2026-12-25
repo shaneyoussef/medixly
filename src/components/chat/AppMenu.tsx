@@ -47,21 +47,14 @@ export function AppMenu({
 
   // The big words: where patients go most.
   const bigClass =
-    "display block w-fit text-left text-[48px] leading-[54px] transition-colors hover:text-brand-ink";
+    "display block w-fit text-left text-[3.25rem] leading-[1.15] transition-colors hover:text-gold-pale";
   // The small links along the bottom.
   const smallClass =
-    "inline-flex min-h-11 items-center text-[14px] font-medium text-foreground underline-offset-4 hover:underline";
+    "inline-flex min-h-11 items-center text-base text-foreground underline-offset-4 hover:underline";
 
   return (
-    <Sheet open={open} onClose={onClose} title={strings.menu.title} side="full">
-      {/* The website's paper collage, purely decorative. */}
-      <div aria-hidden="true" className="collage fixed">
-        <span className="-right-24 top-[19rem] size-56 bg-[var(--collage-red)]" />
-        <span className="right-44 top-[22rem] size-20 bg-[var(--collage-yellow)]" />
-        <span className="dots right-8 top-28 h-28 w-36" />
-      </div>
-
-      <nav className="relative mt-3.5">
+    <Sheet open={open} onClose={onClose} title={strings.menu.title} side="full" quietTitle>
+      <nav className="mt-3.5">
         <ul className="flex flex-col gap-1.5">
           <li>
             <Link href="/profile" onClick={onClose} className={bigClass}>
@@ -96,8 +89,8 @@ export function AppMenu({
       </nav>
 
       {viewer && requests && requests.length > 0 && (
-        <section className="relative mt-8 border-t border-hairline pt-4" data-testid="menu-requests">
-          <h3 className="eyebrow mb-2">{strings.menu.recentRequests}</h3>
+        <section className="mt-8 border-t border-hairline pt-4" data-testid="menu-requests">
+          <h3 className="mb-2 text-sm font-bold">{strings.menu.recentRequests}</h3>
           <RequestHistoryList requests={requests.slice(0, 3)} onNavigate={onClose} compact />
           {requests.length > 3 && (
             <Link href="/activity" onClick={onClose} className={`${smallClass} underline`}>
@@ -109,14 +102,14 @@ export function AppMenu({
 
       <div className="flex-1" />
 
-      <div className="relative mt-10 flex flex-col gap-3.5">
+      <div className="mt-10 flex flex-col gap-3.5">
         {viewer && !viewer.isGuest ? (
-          <p className="text-[15px] font-medium" data-testid="menu-signed-in">
+          <p className="text-sm font-medium" data-testid="menu-signed-in">
             {strings.auth.signedInAs} {viewer.displayName ?? ""}
           </p>
         ) : (
           <>
-            <p className="text-[15px] leading-[21px] text-foreground-muted">
+            <p className="text-sm text-foreground-muted">
               {viewer?.isGuest ? strings.auth.guestSession : strings.menu.signedOut}.{" "}
               {strings.menu.guestNote}
             </p>
@@ -124,7 +117,7 @@ export function AppMenu({
               href="/sign-in"
               onClick={onClose}
               data-testid="menu-sign-in"
-              className="press flex h-[54px] items-center justify-center rounded-full bg-brand text-[16px] font-semibold text-brand-contrast"
+              className="btn"
             >
               {strings.auth.signInTitle}
             </Link>

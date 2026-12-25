@@ -13,7 +13,7 @@ first; the full history of how it got here follows under
 | Website | Live at `/`. "Just message your pharmacist.": a message box and service bubbles that start in the app, "Why Medixly", feedback form |
 | Patient app | Live at `/chat`. Refill, upload, transfer, vaccine, minor ailment, video and OTC services built; four services are labelled placeholders |
 | Pharmacist dashboard | Live at `/staff`. Queue, request details, status changes, encrypted messages, vaccine board, video, settings. Second factor required |
-| Design | "Collage" look (Look B) across app and dashboard, matching the website. See [`DESIGN.md`](DESIGN.md) |
+| Design | One design system taken from the new website, shared with the app and dashboard. See [`DESIGN.md`](DESIGN.md) |
 | Database | `medixly-dev` (test, synthetic data only), migrations 0001–0020 applied |
 | Deployment | Netlify, from `main`: <https://medixly-version-one.netlify.app> |
 | Production | Not set up. No real patient data may be used yet |
@@ -22,6 +22,7 @@ first; the full history of how it got here follows under
 
 | Date | Change | Pull request |
 |---|---|---|
+| 2026-12-25 | App and dashboard restyled with the new website's design system | [#3](https://github.com/shaneyoussef/medixly/pull/3) |
 | 2026-11-04 | App and dashboard restyled in the website's Collage look | [#38](https://github.com/shaneyoussef/Medixly-version-one/pull/38) |
 | 2026-11-04 | Website, app and dashboard joined at one address; feedback table applied to `medixly-dev` | [#39](https://github.com/shaneyoussef/Medixly-version-one/pull/39) |
 | 2026-11-04 | Repository documentation reorganised | this change |

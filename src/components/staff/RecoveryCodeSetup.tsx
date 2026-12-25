@@ -64,7 +64,7 @@ export function RecoveryCodeSetup({
 
       <p
         data-testid="recovery-code"
-        className="card select-all overflow-x-auto whitespace-nowrap rounded-[18px] px-3 py-3 text-center font-mono text-[15px] tracking-wide tabular-nums sm:text-lg"
+        className="card select-all overflow-x-auto whitespace-nowrap px-3 py-3 text-center font-mono text-sm tracking-wide tabular-nums sm:text-lg"
       >
         {code}
       </p>
@@ -73,14 +73,14 @@ export function RecoveryCodeSetup({
         <button
           type="button"
           onClick={() => void navigator.clipboard?.writeText(code).then(() => setCopied(true))}
-          className="press rounded-full border border-line px-3.5 py-1.5 text-sm font-semibold hover:bg-foreground/5"
+          className="btn-quiet btn-small"
         >
           {copied ? "Copied" : "Copy"}
         </button>
         <a
           href={`data:text/plain;charset=utf-8,${encodeURIComponent(fileText)}`}
           download="medixly-recovery-code.txt"
-          className="press rounded-full border border-line px-3.5 py-1.5 text-sm font-semibold hover:bg-foreground/5"
+          className="btn-quiet btn-small"
         >
           Download
         </a>
@@ -94,7 +94,7 @@ export function RecoveryCodeSetup({
             win.document.body.innerText = fileText;
             win.print();
           }}
-          className="press rounded-full border border-line px-3.5 py-1.5 text-sm font-semibold hover:bg-foreground/5"
+          className="btn-quiet btn-small"
         >
           Print
         </button>
@@ -115,7 +115,7 @@ export function RecoveryCodeSetup({
           autoCapitalize="characters"
           spellCheck={false}
           maxLength={7}
-          className="w-40 rounded-xl border border-line bg-background px-3 py-2 font-mono tracking-wider"
+          className="w-40 field font-mono tracking-wider"
         />
       </label>
 
@@ -130,7 +130,7 @@ export function RecoveryCodeSetup({
         disabled={!confirmed || state === "saving"}
         onClick={() => void save()}
         data-testid="recovery-save"
-        className="press w-fit rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-brand-contrast disabled:opacity-50"
+        className="btn btn-small w-fit"
       >
         {state === "saving" ? "Saving…" : "I saved it — continue"}
       </button>

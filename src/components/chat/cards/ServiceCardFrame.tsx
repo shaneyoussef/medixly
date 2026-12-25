@@ -75,13 +75,13 @@ export function ServiceCardFrame({
       data-phase={phase}
       data-progress={progress}
       aria-label={service.label}
-      className="card rounded-[26px] p-5"
+      className="card px-5 py-6"
     >
       <header className="flex items-center gap-2.5">
-        <span className="glass-rim inline-flex size-[26px] shrink-0 items-center justify-center rounded-full text-brand-ink">
-          <Icon name={service.icon} className="size-[13px]" />
-        </span>
-        <h3 className="eyebrow mr-auto min-w-0 truncate">{service.label}</h3>
+        <h3 className="eyebrow mr-auto min-w-0">
+          <Icon name={service.icon} className="size-[18px] shrink-0" />
+          <span className="truncate">{service.label}</span>
+        </h3>
         <span
           data-testid={
             progress === "submitted"
@@ -92,8 +92,8 @@ export function ServiceCardFrame({
           }
           className={
             progress === "open"
-              ? "shrink-0 rounded-full border border-line px-2.5 py-0.5 text-[11px] font-medium text-foreground-muted"
-              : "shrink-0 rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold text-brand-contrast"
+              ? "shrink-0 text-xs text-foreground-muted"
+              : "shrink-0 text-xs font-bold text-foreground"
           }
         >
           {badge}
@@ -103,7 +103,7 @@ export function ServiceCardFrame({
       {(statusLabel || devPreview) && (
         <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
           {statusLabel && (
-            <span className="rounded-full bg-brand-soft px-3 py-1 font-semibold">{statusLabel}</span>
+            <span className="rounded-full bg-surface px-3 py-1 font-semibold">{statusLabel}</span>
           )}
           {devPreview && (
             <span className="rounded-full border border-line-strong px-3 py-1 font-semibold">
@@ -113,10 +113,10 @@ export function ServiceCardFrame({
         </p>
       )}
 
-      <div className="mt-3.5 text-[15px]">{children}</div>
+      <div className="mt-5 text-sm">{children}</div>
 
       {progress === "open" && showDraftWarning && (
-        <p className="mt-3.5 flex items-start gap-2.5 text-[12px] leading-4 text-foreground-muted">
+        <p className="mt-3.5 flex items-start gap-2.5 text-xs text-foreground-muted">
           <Icon name="lock" className="size-[15px] shrink-0" />
           {strings.card.draftWarning}
         </p>
@@ -129,7 +129,7 @@ export function ServiceCardFrame({
           <button
             type="button"
             onClick={onDiscard}
-            className="rounded-full px-2 py-1.5 text-[12px] font-semibold text-foreground-muted underline-offset-4 hover:text-foreground hover:underline"
+            className="min-h-11 rounded-full px-2 py-1.5 text-xs font-semibold text-foreground-muted underline-offset-4 hover:text-foreground hover:underline"
           >
             {strings.card.discard}
           </button>

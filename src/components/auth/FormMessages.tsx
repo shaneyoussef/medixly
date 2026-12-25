@@ -12,7 +12,7 @@ export function FormMessages({ state }: { state: AuthFormState | undefined }) {
       {state.formError && (
         <p
           data-testid="form-error"
-          className="mb-3 flex items-start gap-2 rounded-2xl bg-danger-soft px-3 py-2 text-sm text-danger"
+          className="mb-3 flex items-start gap-2 note px-3 py-2 text-sm"
         >
           <Icon name="alert" className="mt-0.5 size-4 shrink-0" />
           {state.formError}
@@ -21,7 +21,7 @@ export function FormMessages({ state }: { state: AuthFormState | undefined }) {
       {state.notice && (
         <p
           data-testid="form-notice"
-          className="mb-3 flex items-start gap-2 rounded-2xl bg-warning-soft px-3 py-2 text-sm text-warning"
+          className="mb-3 flex items-start gap-2 note px-3 py-2 text-sm"
         >
           <Icon name="alert" className="mt-0.5 size-4 shrink-0" />
           {state.notice}

@@ -1,0 +1,65 @@
+/* Medixly design tokens: every colour, size, shape and movement of the new
+   website, named once. The website loads this file, and the patient app and
+   dashboard import it in src/app/globals.css. Change a value here and it
+   changes everywhere. How to use each one: docs/DESIGN.md. */
+:root{
+  /* Ink: words, main buttons and the dark sections */
+  --ink:#101c35;
+  --ink-lift:#233655;      /* an ink button under the pointer */
+  --ink-soft:#344057;      /* smaller text on white or cream */
+  --ink-mist:#26344f;      /* smaller text on mist */
+  --ink-hint:#5b667a;      /* the hint inside an empty box */
+  --white:#fff;
+  --on-navy:#d3dbe9;       /* smaller text on ink */
+  --ink-panel:#1d2b4c;     /* a card on ink, in the apps' dark look */
+  --navy-hint:#98a4ba;     /* hints and field outlines on ink */
+  --hang-up: #c8322b; /* ends a video call, and nothing else */
+
+  /* Blues: calm, large areas */
+  --sky:#a9cff7;           /* the opening only; its pictures are made for it */
+  --mist:#d3e7fb;
+  --haze:#eef2f8;          /* a quiet button under the pointer */
+
+  /* Warm: the one thing to notice */
+  --gold:#ffbf32;
+  --gold-lift:#ffd16c;     /* a gold button under the pointer */
+  --gold-pale:#ffd98a;     /* a service name on ink under the pointer */
+  --cream:#faf1dc;
+
+  /* Lines and rings */
+  --line:#101c3533;
+  --line-navy:#ffffff2e;
+  --line-navy-strong:#ffffff3d;
+  --ring:#2f6fd6;          /* keyboard focus; white on ink */
+  --ring-gold:#ffbf3280;   /* around the message box while typing */
+
+  /* Type. Sizes in cqw follow the page's width, between a phone and a
+     computer limit. */
+  --face:Fraunces,Georgia,serif;
+  --body:DM,system-ui,sans-serif;
+  --type-closing:clamp(4.125rem,9.4cqw,8.625rem);
+  --type-section:clamp(2.75rem,5.6cqw,5.125rem);
+  --type-statement:clamp(2.125rem,4.7cqw,4.375rem);
+  --type-card:clamp(2rem,3.3cqw,3rem);
+  --type-row:clamp(1.5625rem,2.7cqw,2.375rem);
+  --type-question:clamp(1.25rem,1.7cqw,1.5rem);
+  --type-lead:1.1875rem;   /* introductions and buttons */
+  --type-body:1.125rem;
+  --type-small:1.0625rem;  /* menus and side notes */
+  --type-note:1rem;        /* the smallest size on the website */
+
+  /* Shapes */
+  --round-pill:99px;
+  --round-bubble:28px 28px 6px 28px; /* a message the patient sends */
+  --round-ask:40px;
+  --round-card:36px;
+  --round-field:22px;
+
+  /* Space above and below a section */
+  --band:110px;
+  --band-phone:72px;
+
+  /* Depth and movement */
+  --shadow-ask:0 0 0 1px var(--line),0 16px 36px #1d3f7a2e;
+  --ease:cubic-bezier(.25,.8,.24,1);
+}

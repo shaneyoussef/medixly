@@ -25,10 +25,10 @@ const tabs = [
 type Tab = (typeof tabs)[number][0];
 
 const primary =
-  "press inline-flex h-9 items-center justify-center rounded-full bg-brand px-4 text-sm font-semibold text-brand-contrast disabled:opacity-60";
+  "btn btn-small";
 const secondary =
-  "press inline-flex h-9 items-center justify-center rounded-full border border-line px-4 text-sm font-semibold hover:border-line-strong disabled:opacity-60";
-const field = "h-9 rounded-[12px] border border-line bg-background px-2.5 text-sm outline-none focus:border-brand";
+  "btn-quiet btn-small";
+const field = "field py-1.5 text-sm min-h-11";
 
 export function StaffVaccineBoard({ initial }: { initial: VaccineBoard }) {
   const [board, setBoard] = useState(initial);
@@ -67,21 +67,21 @@ export function StaffVaccineBoard({ initial }: { initial: VaccineBoard }) {
   return (
     <div className="flex flex-col gap-4" data-testid="vaccine-board">
       <div>
-        <h1 className="display text-[32px] leading-[34px]">Vaccines</h1>
+        <h1 className="display text-title">Vaccines</h1>
         <p className="mt-1 text-sm text-foreground-muted">Pools, clinic days and stock. Patients book in the chat.</p>
       </div>
       {board.demo && (
-        <p data-testid="vaccine-board-demo" className="card rounded-[18px] px-4 py-3 text-sm text-foreground-muted">
+        <p data-testid="vaccine-board-demo" className="note px-5 py-3 text-sm">
           Demo pharmacy: stock and hours are shown, nobody is booked, and changes are not saved.
         </p>
       )}
       {short.length > 0 && (
-        <p role="status" className="rounded-[18px] bg-warning-soft px-4 py-3 text-sm text-warning">
+        <p role="status" className="note px-4 py-3 text-sm">
           {short.length === 1 ? "One vial needs" : `${short.length} vials need`} your decision in Clinic days.
         </p>
       )}
 
-      <div className="staff-nav flex gap-1.5 overflow-x-auto rounded-full p-1" role="tablist" aria-label="Vaccine sections">
+      <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Vaccine sections">
         {tabs.map(([id, label]) => (
           <button
             key={id}
@@ -92,8 +92,8 @@ export function StaffVaccineBoard({ initial }: { initial: VaccineBoard }) {
             onClick={() => setTab(id)}
             className={
               tab === id
-                ? "shrink-0 rounded-full bg-brand px-3.5 py-1.5 text-sm font-semibold text-brand-contrast"
-                : "shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold text-foreground-soft"
+                ? "min-h-11 shrink-0 rounded-full bg-brand px-4 text-sm font-semibold text-brand-contrast"
+                : "min-h-11 shrink-0 rounded-full bg-surface-muted px-4 text-sm font-semibold hover:bg-panel"
             }
           >
             {label}
@@ -157,7 +157,7 @@ function ClinicDays({
 }) {
   const dates = [...new Set([...board.vials.map((v) => v.clinicDate), ...board.bookings.map((b) => b.clinicDate)])].sort();
   if (dates.length === 0) {
-    return <p className="card rounded-[22px] px-4 py-4 text-sm text-foreground-muted">No clinic days have patients yet.</p>;
+    return <p className="card px-6 py-6 text-sm text-foreground-muted">No clinic days have patients yet.</p>;
   }
   return (
     <div className="flex flex-col gap-4">
@@ -165,15 +165,15 @@ function ClinicDays({
         const onDay = date <= board.today;
         const bookings = board.bookings.filter((b) => b.clinicDate === date);
         return (
-          <section key={date} className="card rounded-[22px] px-4 py-4" data-testid={`clinic-day-${date}`}>
-            <h2 className="text-sm font-semibold">
+          <section key={date} className="card px-6 py-6" data-testid={`clinic-day-${date}`}>
+            <h2 className="display text-subhead">
               {clinicDayLabel(date)}
               {date === board.today ? " · Today" : ""}
             </h2>
             {board.vials
               .filter((v) => v.clinicDate === date)
               .map((vial) => (
-                <div key={vial.id} className="mt-3 rounded-[16px] border border-line px-3 py-3" data-testid="vaccine-vial">
+                <div key={vial.id} className="mt-3 rounded-2xl bg-surface px-4 py-4" data-testid="vaccine-vial">
                   <p className="text-sm font-semibold">
                     {vial.vaccine} · vial {vial.vialNumber}
                   </p>
@@ -184,8 +184,8 @@ function ClinicDays({
                     {vial.decision === "go" ? " · Going ahead" : ""}
                   </p>
                   {isShortVial(vial) && (
-                    <div className="mt-2 rounded-[12px] bg-warning-soft px-3 py-2" data-testid="short-vial">
-                      <p className="text-sm text-warning">
+                    <div className="mt-2 note px-4 py-3" data-testid="short-vial">
+                      <p className="text-sm">
                         Only {vial.confirmed} of {vial.capacity} doses are confirmed and nobody is left in the pool. If you
                         do nothing, the vial opens as planned.
                       </p>
@@ -220,7 +220,7 @@ function ClinicDays({
                 </div>
               ))}
             {bookings.length > 0 && (
-              <ul className="mt-3 flex flex-col divide-y divide-line rounded-[16px] border border-line px-3">
+              <ul className="mt-3 flex flex-col divide-y divide-line rounded-2xl bg-surface px-4">
                 {bookings.map((booking) => (
                   <li key={booking.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm" data-testid="vaccine-booking">
                     <span>
@@ -263,8 +263,8 @@ function Attendance({
           onClick={() => onChoose(option)}
           className={
             value === option
-              ? "rounded-full bg-brand px-3 py-1 text-xs font-semibold text-brand-contrast"
-              : "rounded-full border border-line px-3 py-1 text-xs font-semibold"
+              ? "btn btn-small"
+              : "btn-quiet btn-small"
           }
         >
           {option === "given" ? "Given" : "No-show"}
@@ -278,8 +278,8 @@ function Pools({ vaccines }: { vaccines: readonly BoardVaccine[] }) {
   return (
     <div className="flex flex-col gap-3">
       {vaccines.map((vaccine) => (
-        <section key={vaccine.code} className="card rounded-[22px] px-4 py-4" data-testid={`vaccine-pool-${vaccine.code}`}>
-          <h2 className="text-sm font-semibold">
+        <section key={vaccine.code} className="card px-6 py-6" data-testid={`vaccine-pool-${vaccine.code}`}>
+          <h2 className="display text-subhead">
             {vaccine.name} · {vaccine.poolCount}/{vaccine.dosesPerVial}
           </h2>
           <p className="text-xs text-foreground-muted">
@@ -320,14 +320,14 @@ function StockCard({
   const [perDay, setPerDay] = useState(vaccine.dosesPerClinicDay);
   return (
     <form
-      className="card rounded-[22px] px-4 py-4"
+      className="card px-6 py-6"
       data-testid={`vaccine-stock-${vaccine.code}`}
       onSubmit={(event) => {
         event.preventDefault();
         onSave({ code: vaccine.code, available, vialCount: vials, totalDoses: doses, dosesPerClinicDay: perDay });
       }}
     >
-      <h2 className="text-sm font-semibold">{vaccine.name}</h2>
+      <h2 className="display text-subhead">{vaccine.name}</h2>
       <p className="text-xs text-foreground-muted">
         {vaccine.model === "pool"
           ? `${vaccine.dosesPerVial} doses per vial · ${vaccine.usedVials} opened · ${vaccine.vialCount - vaccine.usedVials} left`
@@ -335,7 +335,7 @@ function StockCard({
       </p>
       <div className="mt-3 flex flex-wrap items-end gap-3 text-sm">
         <label className="flex items-center gap-2">
-          <input type="checkbox" checked={available} onChange={(event) => setAvailable(event.target.checked)} className="size-4" />
+          <input type="checkbox" checked={available} onChange={(event) => setAvailable(event.target.checked)} className="size-5" />
           Available
         </label>
         {vaccine.model === "pool" ? (
@@ -377,11 +377,11 @@ function Hours({ schedule, pending, onSave }: { schedule: readonly BoardDay[]; p
       }}
     >
       {days.map((day, index) => (
-        <fieldset key={day.weekday} className="card rounded-[22px] px-4 py-3">
+        <fieldset key={day.weekday} className="card px-6 py-6">
           <label className="flex items-center gap-2 text-sm font-semibold">
             <input
               type="checkbox"
-              className="size-4"
+              className="size-5"
               checked={day.enabled}
               onChange={(event) =>
                 update(index, {
@@ -452,10 +452,10 @@ function Hours({ schedule, pending, onSave }: { schedule: readonly BoardDay[]; p
 
 function Waitlist({ board }: { board: VaccineBoard }) {
   if (board.waitlist.length === 0) {
-    return <p className="card rounded-[22px] px-4 py-4 text-sm text-foreground-muted">Nobody is on a waitlist.</p>;
+    return <p className="card px-6 py-6 text-sm text-foreground-muted">Nobody is on a waitlist.</p>;
   }
   return (
-    <ul className="card flex flex-col divide-y divide-line rounded-[22px] px-4">
+    <ul className="rows flex flex-col divide-y divide-line">
       {board.waitlist.map((person) => (
         <li key={person.id} className="py-3 text-sm">
           <span className="font-medium">{person.name}</span> · {person.vaccine}
@@ -484,8 +484,8 @@ function Links({
   const url = link && typeof window !== "undefined" ? `${window.location.origin}/api/vaccine-calendar/${link}` : null;
   return (
     <div className="flex flex-col gap-4">
-      <section className="card rounded-[22px] px-4 py-4" data-testid="vaccine-calendar">
-        <h2 className="text-sm font-semibold">Google Calendar</h2>
+      <section className="card px-6 py-6" data-testid="vaccine-calendar">
+        <h2 className="display text-subhead">Google Calendar</h2>
         <p className="mt-1 text-sm text-foreground-muted">
           A private link that lists each clinic day with who is coming. In Google Calendar choose Other calendars → + →
           From URL and paste it. Google refreshes it every few hours.
@@ -495,7 +495,7 @@ function Links({
           account covered by your data agreement, and treat it like a password.
         </p>
         {url && (
-          <div className="mt-3 rounded-[12px] border border-line px-3 py-2" data-testid="vaccine-calendar-url">
+          <div className="mt-3 rounded-2xl bg-surface px-4 py-2" data-testid="vaccine-calendar-url">
             <p className="break-all font-mono text-xs">{url}</p>
             <button type="button" className={`${secondary} mt-2`} onClick={() => void navigator.clipboard?.writeText(url)}>
               Copy link
@@ -521,8 +521,8 @@ function Links({
         <p className="mt-2 text-xs text-foreground-muted">Only a pharmacist can make or turn off the link.</p>
       </section>
 
-      <section className="card rounded-[22px] px-4 py-4" data-testid="vaccine-email">
-        <h2 className="text-sm font-semibold">Email nudges</h2>
+      <section className="card px-6 py-6" data-testid="vaccine-email">
+        <h2 className="display text-subhead">Email nudges</h2>
         <p className="mt-1 text-sm text-foreground-muted">
           Patients see every update in the chat. An email also tells them to open Medixly; it carries no health details.
         </p>

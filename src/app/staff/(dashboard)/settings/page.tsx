@@ -15,14 +15,14 @@ export default async function StaffSettingsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h1 className="display text-[32px] leading-[34px]">Settings</h1>
-        <p className="mt-1 text-sm text-foreground-muted">
+        <h1 className="display text-title">Settings</h1>
+        <p className="mt-3 text-sm text-foreground-muted">
           Your access, and the pharmacy&rsquo;s configuration.
         </p>
       </div>
 
-      <section className="card rounded-[22px] px-4 py-4">
-        <h2 className="text-sm font-semibold">Two-step login</h2>
+      <section className="card px-6 py-6">
+        <h2 className="display text-subhead">Two-step login</h2>
 
         {mfa.isDemo ? (
           <p className="mt-2 text-sm text-foreground-muted">
@@ -33,7 +33,7 @@ export default async function StaffSettingsPage() {
           <>
             <p
               data-testid="mfa-on"
-              className="mt-2 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent"
+              className="eyebrow mt-2"
             >
               On
             </p>
@@ -55,8 +55,8 @@ export default async function StaffSettingsPage() {
       </section>
 
       {isClinicalRole(member.role) && (
-        <section className="card rounded-[22px] px-4 py-4">
-          <h2 className="text-sm font-semibold">Recovery code</h2>
+        <section className="card px-6 py-6">
+          <h2 className="display text-subhead">Recovery code</h2>
           <p className="mt-1 text-sm text-foreground-muted">
             Opens sealed patient messages and requests on a new device if this one is lost or reset.
           </p>
@@ -64,8 +64,8 @@ export default async function StaffSettingsPage() {
         </section>
       )}
 
-      <section className="card rounded-[22px] px-4 py-4">
-        <h2 className="text-sm font-semibold">Record retention</h2>
+      <section className="card px-6 py-6">
+        <h2 className="display text-subhead">Record retention</h2>
         <p className="mt-1 text-sm text-foreground-muted">
           Chat and request details are deleted automatically after these periods, every night.
           Document anything clinically relevant in your pharmacy system before then. A records
@@ -74,12 +74,12 @@ export default async function StaffSettingsPage() {
         <RetentionSettings policy={retention} canEdit={member.role === "pharmacist"} />
       </section>
 
-      <section className="rounded-2xl border border-dashed border-line bg-surface px-4 py-6 text-center">
-        <h2 className="text-sm font-semibold">Pharmacy configuration</h2>
-        <p className="mx-auto mt-2 max-w-sm text-sm text-foreground-muted">
+      <section className="card px-6 py-6">
+        <h2 className="display text-subhead">Pharmacy configuration</h2>
+        <p className="mt-2 text-sm text-foreground-muted">
           Opening hours, services offered, and staff accounts.
         </p>
-        <p className="mx-auto mt-3 max-w-sm rounded-xl bg-warning-soft px-3 py-2 text-xs text-warning">
+        <p className="mt-3 w-fit note px-3 py-2 text-xs">
           Not built yet. Nothing is hidden behind this screen.
         </p>
       </section>

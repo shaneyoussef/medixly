@@ -34,7 +34,7 @@ export function InstallSheet({
             void onInstall();
             onClose();
           }}
-          className="mb-2 w-full rounded-full bg-brand px-4 py-3.5 font-semibold text-brand-contrast hover:bg-brand-strong"
+          className="btn mb-2 w-full"
         >
           {strings.install.action}
         </button>

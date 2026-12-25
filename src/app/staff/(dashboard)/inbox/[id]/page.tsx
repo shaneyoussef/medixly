@@ -49,14 +49,14 @@ export default async function StaffRequestPage({
         Back to requests
       </Link>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="flex flex-col gap-4">
-          <header className="card rounded-[22px] px-4 py-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="display text-[26px] leading-[28px]">{service.label}</h1>
+          <header className="card px-6 py-6">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h1 className="display text-title">{service.label}</h1>
               <StatusPill status={request.status} />
               {late && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-danger-soft px-2 py-0.5 text-[11px] font-semibold text-danger">
+                <span className="inline-flex items-center gap-1 rounded-full bg-highlight px-2.5 py-0.5 text-xs font-semibold text-highlight-ink">
                   <Icon name="alert" className="size-3" />
                   Late
                 </span>
@@ -74,8 +74,8 @@ export default async function StaffRequestPage({
             sealed={sealed}
           />
 
-          <section className="card rounded-[22px] px-4 py-4">
-            <h2 className="text-sm font-semibold">What happens next</h2>
+          <section className="card px-6 py-6">
+            <h2 className="display text-subhead">What happens next</h2>
             <p className="mb-3 mt-1 text-sm text-foreground-muted">
               Process the request in your pharmacy software first, then record it here.
             </p>
@@ -89,9 +89,9 @@ export default async function StaffRequestPage({
             />
           </section>
 
-          <section className="card rounded-[22px]">
-            <h2 className="border-b border-line px-4 py-3 text-sm font-semibold">History</h2>
-            <ol className="px-4 py-3">
+          <section className="card pb-2">
+            <h2 className="display px-6 pt-6 text-subhead">History</h2>
+            <ol className="px-6 py-4">
               {events.map((event) => (
                 <li key={event.id} className="flex gap-3 border-l-2 border-line py-2 pl-4 last:pb-0">
                   <div className="min-w-0">
@@ -104,13 +104,13 @@ export default async function StaffRequestPage({
                       </span>
                     </p>
                     {event.noteSent ? (
-                      <p className="mt-1 flex items-center gap-1.5 rounded-xl bg-surface-muted px-3 py-2 text-sm">
+                      <p className="mt-1 flex items-center gap-1.5 rounded-2xl bg-surface px-3 py-2 text-sm">
                         <Icon name="lock" className="size-3.5 shrink-0" />
                         Note sent to the patient&rsquo;s chat, end-to-end encrypted.
                       </p>
                     ) : (
                       event.note && (
-                        <p className="mt-1 rounded-xl bg-surface-muted px-3 py-2 text-sm">{event.note}</p>
+                        <p className="mt-1 rounded-2xl bg-surface px-3 py-2 text-sm">{event.note}</p>
                       )
                     )}
                     <p className="mt-0.5 text-xs text-foreground-muted">{when(event.occurredAt)}</p>
@@ -118,16 +118,16 @@ export default async function StaffRequestPage({
                 </li>
               ))}
             </ol>
-            <p className="border-t border-line px-4 py-2 text-xs text-foreground-muted">
+            <p className="border-t border-line px-6 py-3 text-xs text-foreground-muted">
               History is append-only. A correction is a new entry, never an edit.
             </p>
           </section>
         </div>
 
         <aside className="flex flex-col gap-4">
-          <section className="card rounded-[22px] px-4 py-4">
-            <h2 className="text-sm font-semibold">Patient</h2>
-            <p className="mt-2 font-medium">{request.patientName}</p>
+          <section className="card px-6 py-6">
+            <h2 className="display text-subhead">Patient</h2>
+            <p className="mt-2 text-base font-bold">{request.patientName}</p>
             <p className="mt-3 text-xs text-foreground-muted">
               Only the details this request needs are shown. Opening a full record is a separate,
               recorded action.
@@ -137,8 +137,8 @@ export default async function StaffRequestPage({
           <RecordsHoldPanel patientId={request.patientId} requestId={request.id} hold={hold} />
 
           {!solo && (
-            <section className="card rounded-[22px] px-4 py-4">
-              <h2 className="text-sm font-semibold">Assigned to</h2>
+            <section className="card px-6 py-6">
+              <h2 className="display text-subhead">Assigned to</h2>
               <p className="mt-2 text-sm">
                 {request.assigneeName ?? (
                   <span className="text-foreground-muted">Nobody yet</span>

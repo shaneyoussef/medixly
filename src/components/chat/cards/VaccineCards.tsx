@@ -58,7 +58,7 @@ export function VaccineBookingCard({ onDiscard }: { onDiscard: () => void }) {
       onDiscard={done ? undefined : onDiscard}
     >
       {!data ? (
-        <p className="text-[13px] text-foreground-muted">Loading vaccines…</p>
+        <p className="text-xs text-foreground-muted">Loading vaccines…</p>
       ) : data.mode === "signed-out" ? (
         <p data-testid="vaccine-signed-out">Your session has ended. Reopen Medixly to book a vaccine.</p>
       ) : data.mode === "unavailable" ? (
@@ -127,7 +127,7 @@ function ChooseVaccine({ data, onChoose }: { data: VaccineChatData; onChoose: (v
       <StepTitle title="Which vaccine?" body="One booking is for one person." />
       {groups.map((group) => (
         <section key={group.id} className="mt-3">
-          <h5 className="text-[11px] font-semibold uppercase tracking-wide text-foreground-muted">{group.title}</h5>
+          <h5 className="text-xs font-semibold text-foreground-muted">{group.title}</h5>
           <div className="mt-1.5 flex flex-col gap-2">
             {data.catalog
               .filter((vaccine) => vaccine.group === group.id)
@@ -137,10 +137,10 @@ function ChooseVaccine({ data, onChoose }: { data: VaccineChatData; onChoose: (v
                   type="button"
                   data-testid={`vaccine-option-${vaccine.code}`}
                   onClick={() => onChoose(vaccine)}
-                  className="rounded-[16px] border border-line px-3.5 py-2.5 text-left hover:border-line-strong"
+                  className="press option"
                 >
-                  <span className="block text-[15px] font-semibold">{vaccine.name}</span>
-                  <span className="mt-0.5 block text-[12px] text-foreground-muted">{optionHint(vaccine)}</span>
+                  <span className="block text-sm font-semibold">{vaccine.name}</span>
+                  <span className="mt-0.5 block text-xs text-foreground-muted">{optionHint(vaccine)}</span>
                 </button>
               ))}
           </div>
@@ -178,10 +178,10 @@ function ChooseDay({
             type="button"
             data-testid={`vaccine-day-${day.date}`}
             onClick={() => onChoose(day.date)}
-            className="rounded-[16px] border border-line px-3.5 py-2.5 text-left hover:border-line-strong"
+            className="press option"
           >
-            <span className="block text-[15px] font-semibold">{clinicDayLabel(day.date)}</span>
-            <span className="mt-0.5 block text-[12px] text-foreground-muted">{day.hours}</span>
+            <span className="block text-sm font-semibold">{clinicDayLabel(day.date)}</span>
+            <span className="mt-0.5 block text-xs text-foreground-muted">{day.hours}</span>
           </button>
         ))}
       </div>
@@ -253,33 +253,33 @@ function Details({
         }
       />
       <div className="mt-3 flex flex-col gap-2">
-        <label className="text-[13px] font-semibold">
+        <label className="text-xs font-semibold">
           Full name
           <input data-testid="vaccine-name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} className={`${fieldClass} mt-1`} />
         </label>
-        <label className="text-[13px] font-semibold">
+        <label className="text-xs font-semibold">
           Email
           <input data-testid="vaccine-email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className={`${fieldClass} mt-1`} />
         </label>
-        <label className="text-[13px] font-semibold">
+        <label className="text-xs font-semibold">
           Phone
           <input data-testid="vaccine-phone" type="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} className={`${fieldClass} mt-1`} />
         </label>
         {mode !== "waitlist" && (
-          <label className="flex items-start gap-2 text-[13px]">
-            <input data-testid="vaccine-consent" type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 size-4" />
+          <label className="flex items-start gap-2 text-xs">
+            <input data-testid="vaccine-consent" type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 size-5 shrink-0" />
             <span>I consent to receive this vaccine and I have read its information sheet.</span>
           </label>
         )}
         {needsSenior && (
-          <label className="flex items-start gap-2 text-[13px]">
-            <input data-testid="vaccine-senior" type="checkbox" checked={senior} onChange={(event) => setSenior(event.target.checked)} className="mt-0.5 size-4" />
+          <label className="flex items-start gap-2 text-xs">
+            <input data-testid="vaccine-senior" type="checkbox" checked={senior} onChange={(event) => setSenior(event.target.checked)} className="mt-0.5 size-5 shrink-0" />
             <span>I am 65 or older. The pharmacist will check.</span>
           </label>
         )}
       </div>
       {error && (
-        <p role="alert" data-testid="vaccine-error" className="mt-2 text-[13px] text-danger">
+        <p role="alert" data-testid="vaccine-error" className="mt-2 text-xs text-danger">
           {error}
         </p>
       )}
@@ -319,8 +319,8 @@ export function VaccineUpdates() {
   };
 
   return (
-    <article data-testid="vaccine-updates" aria-label="Your vaccines" className="card rounded-[22px] p-[15px]">
-      <h3 className="text-[13px] font-bold">Your vaccines</h3>
+    <article data-testid="vaccine-updates" aria-label="Your vaccines" className="card px-5 py-6">
+      <h3 className="text-xs font-bold">Your vaccines</h3>
       <ul className="mt-2 flex flex-col divide-y divide-line">
         {data.mine.pool.map((place) => (
           <li key={place.token} data-testid="vaccine-pool-place" data-status={place.status} className="py-2.5">
@@ -329,11 +329,11 @@ export function VaccineUpdates() {
         ))}
         {data.mine.bookings.map((booking) => (
           <li key={booking.token} data-testid="vaccine-booking-row" className="py-2.5">
-            <p className="text-[15px] font-semibold">{booking.vaccine}</p>
-            <p className="text-[13px] text-foreground-muted">
+            <p className="text-sm font-semibold">{booking.vaccine}</p>
+            <p className="text-xs text-foreground-muted">
               Booked for {clinicDayLabel(booking.clinicDate)} · {booking.hours}
             </p>
-            <p className="text-[12px] text-foreground-muted">Confirmation {booking.confirmation}</p>
+            <p className="text-xs text-foreground-muted">Confirmation {booking.confirmation}</p>
             <button
               type="button"
               className={`${secondaryClass} mt-2`}
@@ -346,8 +346,8 @@ export function VaccineUpdates() {
         ))}
         {data.mine.waitlist.map((item) => (
           <li key={item.token} data-testid="vaccine-waitlist-row" className="py-2.5">
-            <p className="text-[15px] font-semibold">{item.vaccine}</p>
-            <p className="text-[13px] text-foreground-muted">On the waitlist. We&apos;ll tell you when it opens.</p>
+            <p className="text-sm font-semibold">{item.vaccine}</p>
+            <p className="text-xs text-foreground-muted">On the waitlist. We&apos;ll tell you when it opens.</p>
             <button
               type="button"
               className={`${secondaryClass} mt-2`}
@@ -360,12 +360,12 @@ export function VaccineUpdates() {
         ))}
       </ul>
       {error && (
-        <p role="alert" className="mt-2 text-[13px] text-danger">
+        <p role="alert" className="mt-2 text-xs text-danger">
           {error}
         </p>
       )}
       {data.mode === "preview" && (
-        <p className="mt-2 text-[12px] text-foreground-muted">Demo: kept on this device only.</p>
+        <p className="mt-2 text-xs text-foreground-muted">Demo: kept on this device only.</p>
       )}
     </article>
   );
@@ -386,8 +386,8 @@ function PoolPlace({
     const more = Math.max(place.capacity - place.poolCount, 0);
     return (
       <>
-        <p className="text-[15px] font-semibold">{place.vaccine}</p>
-        <p className="text-[13px] text-foreground-muted">
+        <p className="text-sm font-semibold">{place.vaccine}</p>
+        <p className="text-xs text-foreground-muted">
           {place.position ? `#${place.position} in line · ` : ""}
           {place.poolCount}/{place.capacity} in the pool
           {more > 0 ? ` · ${more} more to open a vial` : ""}
@@ -406,8 +406,8 @@ function PoolPlace({
   if (place.status === "confirmed") {
     return (
       <>
-        <p className="text-[15px] font-semibold">{place.vaccine}</p>
-        <p className="text-[13px] text-foreground-muted">
+        <p className="text-sm font-semibold">{place.vaccine}</p>
+        <p className="text-xs text-foreground-muted">
           Confirmed for {place.clinicDate ? clinicDayLabel(place.clinicDate) : "your clinic day"}
           {place.hours ? ` · ${place.hours}` : ""}
         </p>
@@ -425,13 +425,13 @@ function PoolPlace({
   const left = place.respondBy ? timeLeftLabel(place.respondBy, now) : null;
   return (
     <>
-      <p className="text-[15px] font-semibold">{place.vaccine}: your vial is ready</p>
-      <p className="text-[13px]">
+      <p className="text-sm font-semibold">{place.vaccine}: your vial is ready</p>
+      <p className="text-xs">
         {place.clinicDate ? clinicDayLabel(place.clinicDate) : "Next clinic day"}
         {place.hours ? ` · ${place.hours}` : ""}
       </p>
       {place.respondBy && (
-        <p data-testid="vaccine-countdown" className="text-[12px] text-foreground-muted">
+        <p data-testid="vaccine-countdown" className="text-xs text-foreground-muted">
           Reply by {replyByLabel(place.respondBy)}
           {left ? ` · ${left}` : ""}. No reply counts as a decline.
         </p>

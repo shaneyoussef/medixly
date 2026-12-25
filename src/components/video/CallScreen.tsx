@@ -153,20 +153,20 @@ export function CallScreen({
       aria-label={`Video call with ${peerName}`}
       data-testid="call-screen"
       data-state={state}
-      className="fixed inset-0 z-50 flex flex-col bg-black text-white"
+      className="fixed inset-0 z-50 flex flex-col bg-ink text-white"
     >
       <video ref={remoteRef} autoPlay playsInline data-testid="remote-video" className="absolute inset-0 size-full object-cover" />
       {state !== "connected" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/60 px-8 text-center">
-          <span className="glass-rim inline-flex size-20 items-center justify-center rounded-full bg-white/10 text-2xl font-semibold">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-ink/60 px-8 text-center">
+          <span className="inline-flex size-20 items-center justify-center rounded-full bg-white/10 text-2xl font-semibold">
             {initials(peerName)}
           </span>
-          <p className="text-lg font-semibold">{peerName}</p>
+          <p className="display text-heading">{peerName}</p>
         </div>
       )}
 
       <div className="relative z-10 flex justify-center px-4 pt-[max(env(safe-area-inset-top),1rem)]">
-        <p className="rounded-full bg-black/40 px-4 py-1.5 text-center text-sm font-medium backdrop-blur-md" data-testid="call-status" role="status">
+        <p className="rounded-full bg-ink/60 px-4 py-1.5 text-center text-sm font-medium backdrop-blur-md" data-testid="call-status" role="status">
           {state === "connected" ? `${peerName} · ${label}` : label}
         </p>
       </div>
@@ -177,11 +177,11 @@ export function CallScreen({
         playsInline
         muted
         data-testid="local-video"
-        className={`glass-rim absolute right-4 top-[calc(max(env(safe-area-inset-top),1rem)+3rem)] z-10 aspect-[3/4] w-[28vw] max-w-40 rounded-2xl bg-neutral-800 object-cover ${cameraOn ? "" : "opacity-0"} [transform:scaleX(-1)]`}
+        className={`absolute right-4 top-[calc(max(env(safe-area-inset-top),1rem)+3rem)] z-10 aspect-[3/4] w-[28vw] max-w-40 rounded-2xl bg-panel object-cover ${cameraOn ? "" : "opacity-0"} [transform:scaleX(-1)]`}
       />
 
       <div className="relative z-10 mt-auto flex justify-center px-4 pb-[max(env(safe-area-inset-bottom),1.25rem)]">
-        <div className="flex items-center gap-3 rounded-full bg-black/40 p-2 backdrop-blur-md">
+        <div className="flex items-center gap-3 rounded-full bg-ink/60 p-2 backdrop-blur-md">
           <RoundButton
             label={micOn ? "Mute" : "Unmute"}
             icon={micOn ? "mic" : "micOff"}
@@ -214,7 +214,7 @@ export function CallScreen({
             aria-label="End call"
             data-testid="end-call"
             onClick={() => void hangUp()}
-            className="inline-flex size-14 items-center justify-center rounded-full bg-[#ff3b30] text-white"
+            className="inline-flex size-14 items-center justify-center rounded-full bg-hang-up text-white"
           >
             <Icon name="hangup" className="size-6" />
           </button>
@@ -231,7 +231,7 @@ function RoundButton({ label, icon, pressed = false, onClick }: { label: string;
       aria-label={label}
       aria-pressed={pressed}
       onClick={onClick}
-      className={`glass-rim inline-flex size-12 items-center justify-center rounded-full ${pressed ? "bg-white text-black" : "bg-white/15 text-white"}`}
+      className={`inline-flex size-12 items-center justify-center rounded-full ${pressed ? "bg-gold text-ink" : "bg-white/15 text-white"}`}
     >
       <Icon name={icon} className="size-5" />
     </button>

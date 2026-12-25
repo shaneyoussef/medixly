@@ -10,6 +10,8 @@
   <link rel="preload" href="/landing/assets/fonts/Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/landing/assets/hero-tall.webp" as="image" media="(max-width: 700px)">
   <link rel="preload" href="/landing/assets/hero.webp" as="image" media="(min-width: 700.1px)">
+  <link rel="stylesheet" href="/landing/tokens.css">
+  <link rel="stylesheet" href="/landing/system.css">
   <link rel="stylesheet" href="/landing/style.css">
   <script src="/landing/app.js" defer></script>
 </head>
@@ -71,10 +73,10 @@
     </section>
   </div>
 
-  <section class="services" id="services" aria-labelledby="services-heading">
+  <section class="services navy" id="services" aria-labelledby="services-heading">
     <div class="wrap split">
       <div>
-        <h2 id="services-heading">What do you need today?</h2>
+        <h2 class="title" id="services-heading">What do you need today?</h2>
         <p class="lead">Pick a service and tap the bubble. It starts right away in the app.</p>
         <div class="picks">
           <details name="service" open>
@@ -119,7 +121,7 @@
     <div class="wrap">
       <h2 id="why-heading">Why Medixly</h2>
       <div class="cards">
-        <article class="card cream">
+        <article class="card photo">
           <img src="/landing/assets/pharmacist-reply.webp" srcset="/landing/assets/pharmacist-reply-sm.webp 720w, /landing/assets/pharmacist-reply.webp 1440w" sizes="(max-width: 1000px) 92vw, 50vw" width="1440" height="960" loading="lazy" alt="A pharmacist typing a reply at the pharmacy counter">
           <div>
             <h3>A real pharmacy.</h3>
@@ -146,8 +148,8 @@
 
   <section class="promise" id="promise" aria-labelledby="promise-heading">
     <div class="wrap">
-      <h2 id="promise-heading">Our promise</h2>
-      <p>Fast delivery is a good promise. Ours is a caring pharmacist: one you choose yourself, who takes the time to know your medications.</p>
+      <h2 class="tag" id="promise-heading">Our promise</h2>
+      <p class="statement">Fast delivery is a good promise. Ours is a caring pharmacist: one you choose yourself, who takes the time to know your medications.</p>
     </div>
   </section>
 
@@ -157,23 +159,23 @@
       <div>
         <details open>
           <summary>Who replies to my messages?</summary>
-          <p>A licensed pharmacist reads your request and replies in the chat.</p>
+          <p class="answer">A licensed pharmacist reads your request and replies in the chat.</p>
         </details>
         <details>
           <summary>How fast is a reply?</summary>
-          <p>Reply times depend on pharmacist availability. You can close the chat and come back to it.</p>
+          <p class="answer">Reply times depend on pharmacist availability. You can close the chat and come back to it.</p>
         </details>
         <details>
           <summary>Can I move my prescriptions from another pharmacy?</summary>
-          <p>Yes, start a transfer and give us your current pharmacy’s details. Your pharmacist checks which prescriptions are eligible.</p>
+          <p class="answer">Yes, start a transfer and give us your current pharmacy’s details. Your pharmacist checks which prescriptions are eligible.</p>
         </details>
         <details>
           <summary>Do I need an account?</summary>
-          <p>You can start as a guest. Some services, including vaccine bookings, need an account.</p>
+          <p class="answer">You can start as a guest. Some services, including vaccine bookings, need an account.</p>
         </details>
         <details>
           <summary>Where is Medixly available?</summary>
-          <p>Medixly works with pharmacists in Ontario. Service and delivery options depend on where you live and the pharmacy.</p>
+          <p class="answer">Medixly works with pharmacists in Ontario. Service and delivery options depend on where you live and the pharmacy.</p>
         </details>
       </div>
     </div>
@@ -185,7 +187,7 @@
         <h2 id="feedback-heading">We listen</h2>
         <p class="lead">Tell us what we should change about Medixly, big or small.</p>
       </div>
-      <form id="feedback-form" method="post" action="/api/feedback" aria-label="Website feedback">
+      <form class="form" id="feedback-form" method="post" action="/api/feedback" aria-label="Website feedback">
         <label for="suggestion">Your feedback</label>
         <textarea id="suggestion" name="message" rows="4" maxlength="2000" required aria-describedby="feedback-note"></textarea>
         <label for="reply-email">Email, if you’d like a reply</label>
@@ -199,7 +201,7 @@
     </div>
   </section>
 
-  <section class="closing" aria-labelledby="closing-heading">
+  <section class="closing navy" aria-labelledby="closing-heading">
     <div class="wrap">
       <h2 id="closing-heading">Go on,<br>say hello.</h2>
       <p>You can start as a guest.</p>
@@ -209,7 +211,7 @@
   </section>
   </main>
 
-  <footer>
+  <footer class="navy">
     <div class="wrap">
       <div class="foot">
         <a class="wordmark" href="#top" aria-label="Back to the top">Medixly<span>.</span></a>

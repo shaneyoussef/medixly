@@ -31,7 +31,7 @@ export function VideoCallCard({ onDiscard }: { onDiscard: () => void }) {
       onDiscard={open ? undefined : onDiscard}
     >
       {!loaded ? (
-        <p className="text-[13px] text-foreground-muted">Loading…</p>
+        <p className="text-xs text-foreground-muted">Loading…</p>
       ) : current ? (
         <div data-testid="video-requested" data-status={current.status}>
           <StepTitle
@@ -77,7 +77,7 @@ export function VideoCallCard({ onDiscard }: { onDiscard: () => void }) {
           }}
         >
           {finished?.status === "ended" && (
-            <p className="mb-3 text-[13px] text-foreground-muted" data-testid="video-last-call">
+            <p className="mb-3 text-xs text-foreground-muted" data-testid="video-last-call">
               Last call with {finished.pharmacistName ?? "your pharmacist"}
               {durationLabel(finished) ? ` · ${durationLabel(finished)}` : ""}
             </p>
@@ -95,7 +95,7 @@ export function VideoCallCard({ onDiscard }: { onDiscard: () => void }) {
             </ChoiceButton>
           </div>
           {preference === "time" && (
-            <label className="mt-3 block text-[13px] font-semibold">
+            <label className="mt-3 block text-xs font-semibold">
               What time?
               <input
                 data-testid="video-time-text"
@@ -108,7 +108,7 @@ export function VideoCallCard({ onDiscard }: { onDiscard: () => void }) {
             </label>
           )}
           {error && (
-            <p role="alert" className="mt-2 text-[13px] text-danger">
+            <p role="alert" className="mt-2 text-xs text-danger">
               {error}
             </p>
           )}

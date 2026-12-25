@@ -264,7 +264,7 @@ export function ChatShell({
       }
     >
       <div ref={headerRef} className="pointer-events-none absolute inset-x-0 top-0 z-20">
-        <div aria-hidden="true" className="header-glass absolute inset-0" />
+        <div aria-hidden="true" className="header-strip absolute inset-0" />
         <ChatHeader
           onOpenMenu={() => setMenuOpen(true)}
           onOpenInstall={() => setInstallOpen(true)}
@@ -272,7 +272,7 @@ export function ChatShell({
           installSupport={installSupport}
         />
         {unavailableNotice && (
-          <p className="pointer-events-auto relative mx-3 mb-2 rounded-2xl bg-surface-muted px-4 py-2 text-xs text-foreground-muted">
+          <p className="pointer-events-auto relative mx-3 mb-2 rounded-2xl bg-surface px-4 py-2 text-xs text-foreground-muted">
             {strings.pharmacist.unavailableNotice}
           </p>
         )}
@@ -405,7 +405,8 @@ export function ChatShell({
         selectedService={state.selectedService}
         canSend={canSend}
         offline={!online}
-        showCoachmark={coachmarkVisible}
+        // Home screen only: once a form is open the tip would cover its fields.
+        showCoachmark={coachmarkVisible && state.entries.length === 0}
         pharmacist={preferredPharmacist}
         canChoosePharmacist={patientCanChoosePharmacist()}
         onChoosePharmacist={() => setPharmacistOpen(true)}

@@ -1,17 +1,18 @@
 @import "tailwindcss";
+/* The website's own colours, shapes and sizes, shared with these apps. */
+@import "../../public/landing/tokens.css";
 
 /*
- * Medixly — the apps wear the new website's look: a cool paper-white ground,
- * Fraunces headlines (regular weight, tight, with an italic second line),
- * DM Sans for reading, deep navy ink, and the website's gold for the one
- * warm accent: labels, sample replies and the dot in "Medixly.". Cards are
- * soft white sheets with a hairline and a gentle shadow, like the website's
- * chat bubbles and feedback card. The patient's own messages are navy, as
- * in the website's sample chat.
+ * Medixly — the patient app and dashboard, in the website's look: white pages,
+ * mist cards, ink words and buttons, and gold for the one thing
+ * to notice and for the patient's own words. Headlines are Fraunces, set
+ * tight. No shadows on cards; fields have the website's ink outline.
  *
- * Every colour lives here; components use the Tailwind names mapped in
- * @theme below, never raw hex values. Light and dark follow the device; dark
- * is the website's footer: navy ground, cream text, gold accents.
+ * The website's colours come from public/landing/tokens.css; what each one does
+ * in the apps is set here. Components use the Tailwind names mapped in
+ * @theme below, never raw hex values. Dark mode is the website's dark section:
+ * `navy` holds it once, for the device setting and for the parts that are
+ * always ink (the menus and the dashboard's sidebar).
  */
 :root {
   color-scheme: light dark;
@@ -21,156 +22,107 @@
   --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
 
   /* Grounds */
-  --background: #f8f9f9; /* the website's paper */
-  --surface: #ffffff; /* cards and bubbles */
-  --surface-muted: #f0f3f7; /* chips, quiet buttons, hover (the website's "Refill" chip) */
+  --background: var(--white);
+  --panel: var(--mist); /* cards and forms */
+  --surface: var(--white); /* fields and quiet buttons on a card */
+  --surface-muted: var(--haze);
 
   /* Text */
-  --foreground: #101c35; /* the website's ink */
-  --foreground-soft: #233655;
-  --foreground-muted: #49556b; /* 7:1 on the paper */
-  --placeholder: #526077; /* 5.9:1, as on the website's message field */
+  --foreground: var(--ink);
+  --foreground-soft: var(--ink-mist);
+  --foreground-muted: var(--ink-soft); /* 10:1 on white, 8:1 on mist */
+  --placeholder: var(--ink-hint);
 
   /* Lines */
-  --border: #dde3ea;
-  --border-strong: #676a70; /* 3:1 control outline, as on the feedback form */
-  --hairline: #e6ebf0;
+  --border: var(--line);
+  --border-strong: var(--ink-hint); /* outline of a control, over 3:1 */
+  --hairline: var(--line);
+  --field-line: var(--ink);
 
-  /* Filled actions are navy pills with a white label, like the website */
-  --brand: #101c35;
-  --brand-strong: #233655;
-  --brand-soft: #e9eff5; /* the soft blue-grey behind the website's phone */
-  --brand-contrast: #ffffff;
-  --brand-ink: #233655; /* labels, numbers and links that need a little lift */
-  --accent: #233655;
-  --accent-soft: #e9eff5;
-  --highlight: #ffbf32; /* the website's gold */
-  --highlight-ink: #101c35;
+  /* Main buttons: ink here, gold on ink */
+  --brand: var(--ink);
+  --brand-strong: var(--ink-lift);
+  --brand-soft: var(--mist);
+  --brand-contrast: var(--white);
+  --brand-ink: var(--ink); /* links and icons */
+  --accent: var(--ink);
+  --accent-soft: var(--mist);
+  --highlight: var(--gold);
+  --highlight-ink: var(--ink);
 
-  /* Decoration only: the website's soft circles and its warm services band */
-  --collage-red: #e9eff5;
-  --collage-yellow: #ffe6a3;
-  --collage-blue: #dfe8ef;
-  --collage-green: #f2f6fa;
-  --collage-purple: #e9eff5;
-  --collage-pink: #fff1cc;
-  --collage-orange: #ffcf59;
+  /* States stay in the palette; meaning always comes with an icon and words */
+  --danger: var(--ink);
+  --danger-soft: var(--cream);
+  --warning: var(--ink);
+  --warning-soft: var(--cream);
 
-  /* States stay monochrome; meaning always comes with an icon and words */
-  --danger: #101c35;
-  --danger-soft: #f0f3f7;
-  --warning: #101c35;
-  --warning-soft: #fff6db;
+  /* The patient's own message: gold, like the website's bubbles */
+  --bubble: var(--gold);
+  --bubble-text: var(--ink); /* 10:1 */
 
-  /* The patient's own message: navy, as in the website's sample chat */
-  --bubble: #101c35;
-  --bubble-text: #ffffff; /* 16:1 */
-  --bubble-line: #101c35;
-
-  /* Soft sheets: a hairline and a gentle shadow (no hard offset) */
-  --ink-line: rgba(20, 33, 61, 0.1);
-  --cutout-shadow: 0 6px 22px rgba(16, 28, 53, 0.07);
-
-  /* ---------- Surface tokens ----------
-     White frosted sheets, like the website's top bar once you scroll. */
-  --glass-tint: rgba(255, 255, 255, 0.92);
-  --glass-tint-strong: rgba(255, 255, 255, 0.97);
-  --glass-solid: #ffffff;
-  --glass-blur: 14px;
-  --glass-blur-strong: 19px;
-  --glass-saturate: 1.1;
-  --glass-edge: rgba(255, 255, 255, 0.7);
-  --glass-outline: rgba(20, 38, 68, 0.22);
-  --glass-highlight: linear-gradient(transparent, transparent);
-  --glass-elevation-1: 0 2px 8px rgba(18, 35, 75, 0.06);
-  --glass-elevation-2: 0 11px 32px rgba(18, 35, 75, 0.12);
-  --glass-radius-control: 9999px;
-  --glass-radius-panel: 28px;
-  --glass-press-scale: 0.96;
+  /* Floating parts: the message box, menus and sheets */
+  --rim: 0 0 0 1px var(--line);
+  --float: var(--shadow-ask);
   --scrim: rgba(7, 21, 46, 0.45);
   --bar-tint: rgba(255, 255, 255, 0.94);
   --bar-blur: 19px;
-  --bar-divider: rgba(16, 27, 51, 0.09);
-  --chip-fill: rgba(255, 255, 255, 0.6);
-  --chip-outline: rgba(20, 38, 68, 0.22);
-  --chip-shadow: none;
-  /* Every circle and pill: the website's thin translucent outline. */
-  --rim: 0 0 0 1px rgba(20, 38, 68, 0.22);
 
-  --focus: #207ace; /* the website's focus ring */
+  --focus: var(--ring);
 
-  --radius-card: 24px;
+  --radius-card: 28px;
   --header-height: 60px;
 }
 
+/* The website's dark section. */
+@utility navy {
+  color-scheme: dark;
+  color: var(--foreground);
+
+  --background: var(--ink);
+  --panel: var(--ink-panel);
+  --surface: var(--ink);
+  --surface-muted: var(--ink-lift);
+
+  --foreground: var(--white);
+  --foreground-soft: var(--on-navy);
+  --foreground-muted: var(--on-navy);
+  --placeholder: var(--navy-hint);
+
+  --border: var(--line-navy);
+  --border-strong: var(--navy-hint);
+  --hairline: var(--line-navy);
+  --field-line: var(--navy-hint);
+
+  --brand: var(--gold);
+  --brand-strong: var(--gold-lift);
+  --brand-soft: var(--ink-lift);
+  --brand-contrast: var(--ink);
+  --brand-ink: var(--gold);
+  --accent: var(--gold);
+  --accent-soft: var(--ink-lift);
+
+  --danger: var(--white);
+  --danger-soft: var(--ink-lift);
+  --warning: var(--white);
+  --warning-soft: var(--ink-lift);
+
+  --rim: 0 0 0 1px var(--line-navy-strong);
+  --float: 0 0 0 1px var(--line-navy-strong), 0 16px 36px rgba(0, 0, 0, 0.35);
+  --scrim: rgba(0, 0, 0, 0.6);
+  --bar-tint: rgba(16, 28, 53, 0.94);
+
+  --focus: var(--white);
+}
+
 @media (prefers-color-scheme: dark) {
-  /* Navy night, like the website's footer. */
   :root {
-    --background: #0b1428;
-    --surface: #131f3a;
-    --surface-muted: #1b2947;
-
-    --foreground: #faf7ef;
-    --foreground-soft: #ece8dd;
-    --foreground-muted: #b9c1d0;
-    --placeholder: #8e99ad;
-
-    --border: #2a3857;
-    --border-strong: #8e99ad;
-    --hairline: #1f2c4a;
-
-    --brand: #ffbf32; /* on navy the main action turns gold, as on the website */
-    --brand-strong: #ffd16c;
-    --brand-soft: #1b2947;
-    --brand-contrast: #101c35;
-    --brand-ink: #ffd16c;
-    --accent: #ffd16c;
-    --accent-soft: #1b2947;
-    --highlight: #ffbf32;
-    --highlight-ink: #101c35;
-
-    --collage-red: #16233f;
-    --collage-yellow: #3a3220;
-    --collage-blue: #16233f;
-    --collage-green: #131f3a;
-    --collage-purple: #16233f;
-    --collage-pink: #2c2a24;
-    --collage-orange: #4a3a17;
-
-    --danger: #faf7ef;
-    --danger-soft: #1b2947;
-    --warning: #faf7ef;
-    --warning-soft: #2c2a24;
-
-    --bubble: #faf7ef;
-    --bubble-text: #101c35;
-    --bubble-line: #faf7ef;
-
-    --ink-line: rgba(250, 247, 239, 0.12);
-    --cutout-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
-
-    --glass-tint: rgba(19, 31, 58, 0.92);
-    --glass-tint-strong: rgba(19, 31, 58, 0.97);
-    --glass-solid: #131f3a;
-    --glass-edge: rgba(255, 255, 255, 0.06);
-    --glass-outline: rgba(250, 247, 239, 0.2);
-    --glass-highlight: linear-gradient(transparent, transparent);
-    --glass-elevation-1: 0 2px 8px rgba(0, 0, 0, 0.3);
-    --glass-elevation-2: 0 11px 32px rgba(0, 0, 0, 0.45);
-    --scrim: rgba(0, 0, 0, 0.6);
-    --bar-tint: rgba(11, 20, 40, 0.92);
-    --bar-divider: rgba(250, 247, 239, 0.1);
-    --chip-fill: rgba(19, 31, 58, 0.7);
-    --chip-outline: rgba(250, 247, 239, 0.2);
-    --chip-shadow: none;
-    --rim: 0 0 0 1px rgba(250, 247, 239, 0.2);
-
-    --focus: #6fb4f0;
+    @apply navy;
   }
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-panel: var(--panel);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--foreground);
@@ -187,16 +139,191 @@
   --color-brand-ink: var(--brand-ink);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-hang-up: var(--hang-up);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
-  --color-bubble: var(--bubble);
-  --color-bubble-text: var(--bubble-text);
   --color-highlight: var(--highlight);
   --color-highlight-ink: var(--highlight-ink);
+  /* The website's own colours, the same in light and dark. Put ink text on
+     sky, mist, gold and cream. */
+  --color-ink: var(--ink);
+  --color-sky: var(--sky);
+  --color-mist: var(--mist);
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --color-gold-lift: var(--gold-lift);
+  --color-gold-pale: var(--gold-pale);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
+
+  /* Type. 14px is the smallest, for labels and fine print. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.45;
+  --text-subhead: 1.5rem;
+  --text-subhead--line-height: 1.15;
+  --text-heading: 1.875rem;
+  --text-heading--line-height: 1.08;
+  --text-title: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem);
+  --text-title--line-height: 1.02;
+}
+
+@layer components {
+  /* A card or form: a flat mist sheet, as on the website. */
+  .card {
+    background: var(--panel);
+    border-radius: var(--radius-card);
+  }
+
+  /* A list that people scan: rows with hairlines on the page itself. */
+  .rows {
+    border-block: 1px solid var(--border);
+  }
+
+  /* Something to read before going on, always with words. */
+  .note {
+    background: var(--warning-soft);
+    color: var(--warning);
+    border-radius: 20px;
+  }
+
+  /* Text fields and lists to choose from. */
+  .field {
+    min-height: 52px;
+    padding: 10px 16px;
+    border: 2px solid var(--field-line);
+    border-radius: var(--round-field);
+    background-color: var(--surface);
+    color: var(--foreground);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  /* Buttons. One main button on each step. */
+  .btn,
+  .btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 26px;
+    border-radius: 9999px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: center;
+    transition:
+      transform 0.2s var(--ease),
+      background-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn {
+    background: var(--brand);
+    color: var(--brand-contrast);
+  }
+
+  .btn-quiet {
+    background: var(--surface);
+    color: var(--foreground);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+
+  .btn-small {
+    min-height: 44px;
+    padding: 8px 20px;
+    font-size: 1rem;
+  }
+
+  :is(.btn, .btn-quiet):active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  :is(.btn, .btn-quiet):disabled {
+    background: transparent;
+    color: var(--foreground-muted);
+    box-shadow: inset 0 0 0 1px var(--border);
+    cursor: default;
+  }
+
+  /* A chosen answer stays filled after its step is done. */
+  .btn:is([aria-pressed="true"], [aria-checked="true"]):disabled {
+    background: var(--brand);
+    color: var(--brand-contrast);
+  }
+
+  /* One of a list of choices, with a line of detail. */
+  .option {
+    padding: 12px 18px;
+    border-radius: var(--round-field);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+    text-align: left;
+  }
+
+  @media (hover: hover) {
+    .option:hover,
+    .btn-quiet:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 2px var(--foreground);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--brand-strong);
+    }
+
+  }
+
+  /* Headlines: Fraunces, set tight. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    word-spacing: 0.06em;
+    text-wrap: balance;
+  }
+
+  /* A small label: the website's ink pill, gold on ink. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: var(--brand);
+    color: var(--brand-contrast);
+    font-weight: 700;
+    font-size: 0.875rem;
+    line-height: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  /* A message bubble. The patient's words are gold with the corner at the
+     sender's side; the pharmacy's are mist, mirrored. */
+  .bubble-patient {
+    background: var(--bubble);
+    color: var(--bubble-text);
+    border-radius: var(--round-bubble);
+  }
+
+  .bubble-pharmacy {
+    background: var(--panel);
+    color: var(--foreground);
+    border-radius: 28px 28px 28px 6px;
+  }
+}
+
+/* Tick boxes and dials take the ink, or gold on ink. */
+input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--brand);
 }
 
 html,
@@ -220,8 +347,8 @@ body {
 }
 
 ::selection {
-  color: var(--foreground);
-  background: #ffe6a6;
+  color: var(--ink);
+  background: var(--gold-pale);
 }
 
 /* The conversation fills the visible screen. The page itself must not scroll
@@ -238,49 +365,17 @@ html:has(.chat-shell) body {
   outline-offset: 3px;
 }
 
-/* ---------- Floating surfaces ----------
-   The class names are kept from the earlier "Glass" design; today they draw
-   paper with an ink outline (see the surface tokens above).
-   .glass-clear — floating controls (header circles, composer, close buttons)
-   .glass       — panels that hold text (service selector, menus, popovers)
-   Start opaque so browsers without backdrop-filter still get a readable
-   surface; a light frost only applies where blur is supported. */
-.glass,
-.glass-clear {
-  background: var(--glass-highlight), var(--glass-solid);
-  box-shadow: var(--rim), var(--glass-elevation-1);
+/* ---------- Floating parts ----------
+   .floating — the message box, menus, sheets and pop-ups
+   .chip     — round buttons on the top strip */
+.floating {
+  background: var(--surface);
+  box-shadow: var(--float);
 }
 
-.glass {
-  box-shadow: var(--rim), var(--glass-elevation-2);
-}
-
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-clear {
-    background: var(--glass-highlight), var(--glass-tint);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  }
-
-  .glass {
-    background: var(--glass-highlight), var(--glass-tint-strong);
-    -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
-  }
-}
-
-/* Glass controls press in and brighten briefly. Only transform and filter
-   animate — never the blur itself, which is expensive to repaint. */
-:is(button, a):is(.glass, .glass-clear, .glass-chip) {
-  transition:
-    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 180ms ease-out;
-  -webkit-tap-highlight-color: transparent;
-}
-
-:is(button, a):is(.glass, .glass-clear, .glass-chip):active:not(:disabled) {
-  transform: scale(var(--glass-press-scale));
-  filter: brightness(1.04);
+.chip {
+  background: var(--surface);
+  box-shadow: var(--rim);
 }
 
 /* Filled buttons press the same way. */
@@ -295,21 +390,8 @@ html:has(.chat-shell) body {
 
 /* The message field shows focus with its caret, like a native text view;
    the pill around it gets the focus ring instead. */
-/* The composer holds the text being typed, so its glass is denser: the
-   placeholder and draft stay readable even where blur is unavailable. */
-.composer-pill {
-  --glass-tint: rgba(255, 255, 255, 0.97);
-}
-
-/* The website's message field: gold ring while typing. */
 .composer-pill:focus-within {
-  box-shadow: 0 0 0 1px var(--foreground), 0 0 0 4px rgba(255, 191, 50, 0.31), var(--glass-elevation-1);
-}
-
-@media (prefers-color-scheme: dark) {
-  .composer-pill {
-    --glass-tint: rgba(19, 31, 58, 0.97);
-  }
+  box-shadow: 0 0 0 1px var(--foreground), 0 0 0 5px var(--ring-gold);
 }
 
 .composer-input:focus-visible {
@@ -349,67 +431,27 @@ html:has(.chat-shell) body {
    conversation scrolls underneath. They are plain gradients, not blur. */
 /* The header strip: the conversation scrolls underneath and is frosted, like
    an iOS navigation bar. A hairline appears once content is under it. */
-.header-glass {
+.header-strip {
   background: var(--background);
-  border-bottom: 0.5px solid transparent;
+  border-bottom: 1px solid transparent;
   transition: border-color 200ms ease-out;
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .header-glass {
+  .header-strip {
     background: var(--bar-tint);
-    -webkit-backdrop-filter: blur(var(--bar-blur)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--bar-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--bar-blur));
+    backdrop-filter: blur(var(--bar-blur));
   }
 }
 
 .staff-bar,
-.chat-shell[data-scrolled="true"] .header-glass {
-  border-bottom-color: var(--bar-divider);
+.chat-shell[data-scrolled="true"] .header-strip {
+  border-bottom-color: var(--border);
 }
 
-/* The dashboard's sidebar floats as a glass panel on wide screens; on a
-   phone it is a row of chips instead. */
-@media (min-width: 64rem) {
-  .staff-nav {
-    padding: 0.5rem;
-    border-radius: var(--glass-radius-panel);
-    background: var(--glass-highlight), var(--glass-solid);
-    border: 0.5px solid var(--glass-outline);
-    box-shadow:
-      inset 0 1px 0 var(--glass-edge),
-      var(--glass-elevation-1);
-  }
-
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .staff-nav {
-      background: var(--glass-highlight), var(--glass-tint-strong);
-      -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
-      backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
-    }
-  }
-}
-
-@media (min-width: 64rem) and (prefers-reduced-transparency: reduce), (min-width: 64rem) and (prefers-contrast: more) {
-  .staff-nav {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: var(--glass-solid);
-    box-shadow: none;
-    border: 1px solid var(--border-strong);
-  }
-}
-
-/* Clear glass chips for controls on the header strip: the strip already
-   frosts the page, so the chips add an outline and sheen, not more blur. */
-.glass-chip {
-  background: var(--chip-fill);
-  box-shadow: var(--rim);
-}
-
-/* Any circle or pill: the ink outline. */
-.glass-rim {
-  box-shadow: var(--rim);
+.chat-shell {
+  background: var(--background);
 }
 
 .composer-scrim {
@@ -421,153 +463,55 @@ html:has(.chat-shell) body {
   );
 }
 
-/* People who turn on Reduce Transparency or Increase Contrast get solid surfaces. */
+/* People who turn on Reduce Transparency or Increase Contrast get solid
+   surfaces with a clear outline. */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .header-glass {
+  .header-strip {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: var(--background);
     border-bottom-color: var(--border-strong);
   }
+}
 
-  .glass-chip {
-    background: var(--glass-solid);
-    box-shadow: none;
-    border: 1px solid var(--border-strong);
-  }
-
-  .glass,
-  .glass-clear {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: var(--glass-solid);
-    box-shadow: none;
-    border: 1px solid var(--border-strong);
+@media (prefers-contrast: more) {
+  .floating,
+  .chip,
+  .card {
+    box-shadow: 0 0 0 1px var(--border-strong);
   }
 }
 
 @media (forced-colors: active) {
-  .header-glass {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+  .header-strip {
     border-bottom: 1px solid CanvasText;
   }
 
-  .glass-chip,
-  .glass,
-  .glass-clear {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    box-shadow: none;
+  .floating,
+  .chip,
+  .card,
+  .btn,
+  .btn-quiet {
     border: 1px solid ButtonText;
   }
 }
 
-.glass-sheet-enter {
-  animation: glass-sheet-enter 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.sheet-enter {
+  animation: sheet-enter 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.glass-scrim-enter {
-  animation: glass-scrim-enter 200ms ease-out both;
+.scrim-enter {
+  animation: scrim-enter 200ms ease-out both;
 }
 
-@keyframes glass-sheet-enter {
+@keyframes sheet-enter {
   from { opacity: 0; transform: translateY(14px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
 
-@keyframes glass-scrim-enter {
+@keyframes scrim-enter {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-/* ---------- Solid surfaces ----------
-   Chat messages, prescription details and forms never sit on glass. */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--ink-line);
-  box-shadow: var(--cutout-shadow);
-}
-
-.card :is(input, textarea, select) {
-  background: var(--background);
-  border-color: var(--border);
-}
-
-.user-bubble {
-  background: var(--bubble);
-  color: var(--bubble-text);
-  box-shadow: 0 2px 6px rgba(37, 62, 90, 0.04);
-}
-
-/* The website's headlines: Fraunces, regular weight, set tight. An <em>
-   inside turns italic, like "Still on hold / for a refill?". */
-.display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-}
-
-.display em {
-  font-style: italic;
-  letter-spacing: -0.04em;
-}
-
-/* A small label, like the website's "(07) Feedback": a gold pill. */
-.eyebrow {
-  display: inline-block;
-  width: fit-content;
-  max-width: 100%;
-  padding: 3px 11px;
-  border-radius: 9999px;
-  background: var(--highlight);
-  color: var(--highlight-ink);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 13px;
-  line-height: 20px;
-  letter-spacing: -0.01em;
-}
-
-/* The website's gold brush stroke under a word ("refill?"). */
-.marker {
-  background: linear-gradient(transparent 82%, var(--highlight) 82%, var(--highlight) 96%, transparent 96%);
-  padding-inline: 0.04em;
-}
-
-/* ---------- Collage decoration ----------
-   Coloured paper circles and a dotted patch behind big screens (home, menu).
-   Purely decorative: hidden from screen readers and never under body text. */
-.collage {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -1; /* always behind the content around it */
-}
-
-.collage > span {
-  position: absolute;
-  border-radius: 9999px;
-}
-
-/* On wide screens the circles may spill past the centred column. */
-@media (min-width: 48rem) {
-  .collage {
-    overflow: visible;
-  }
-}
-
-/* The website draws no dot patches; the soft circles carry the decoration. */
-.collage .dots {
-  display: none;
-}
-
-@media (prefers-contrast: more), (forced-colors: active) {
-  .collage {
-    display: none;
-  }
 }
 
 /* A card field stays readable above the composer when the keyboard opens. */
@@ -586,8 +530,7 @@ html:has(.chat-shell) body {
     scroll-behavior: auto !important;
   }
 
-  :is(button, a):is(.glass, .glass-clear, .glass-chip):active:not(:disabled),
-  .press:active:not(:disabled) {
+  :is(.press, .btn, .btn-quiet):active:not(:disabled) {
     transform: none;
   }
 }

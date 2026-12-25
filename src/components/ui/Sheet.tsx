@@ -19,14 +19,17 @@ export function Sheet({
   side = "bottom",
   children,
   describedBy,
+  quietTitle = false,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
-  /** "full" covers the whole screen, like the website's menu. */
+  /** "full" covers the whole screen in ink, like the website's dark sections. */
   side?: "bottom" | "left" | "full";
   children: ReactNode;
   describedBy?: string;
+  /** A small title, for a list whose own words are the big ones. */
+  quietTitle?: boolean;
 }) {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
@@ -76,7 +79,7 @@ export function Sheet({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={describedBy}
-        className="glass-sheet-enter fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background"
+        className="navy sheet-enter fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background"
       >
         <div className="flex items-center justify-between px-6 pt-[max(1rem,env(safe-area-inset-top))]">
           <span aria-hidden="true">
@@ -86,13 +89,13 @@ export function Sheet({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="glass-chip inline-flex size-11 items-center justify-center rounded-full text-foreground"
+            className="chip inline-flex size-11 items-center justify-center rounded-full text-foreground"
           >
             <Icon name="close" className="size-4" />
           </button>
         </div>
-        <div className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6 pt-10 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-          <h2 id={titleId} className="eyebrow">
+        <div className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6 pt-8 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <h2 id={titleId} className={quietTitle ? "text-sm font-bold" : "display text-title"}>
             {title}
           </h2>
           {children}
@@ -103,14 +106,14 @@ export function Sheet({
 
   const panelPosition =
     side === "bottom"
-      ? "inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] mx-auto max-h-[85dvh] max-w-2xl rounded-[var(--glass-radius-panel)]"
-      : "top-[max(0.5rem,env(safe-area-inset-top))] bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-2 w-[min(20rem,85vw)] rounded-[var(--glass-radius-panel)]";
+      ? "inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] mx-auto max-h-[85dvh] max-w-2xl rounded-[var(--round-card)]"
+      : "top-[max(0.5rem,env(safe-area-inset-top))] bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-2 w-[min(20rem,85vw)] rounded-[var(--round-card)]";
 
   return (
     <div className="fixed inset-0 z-50">
       <button
         type="button"
-        className="glass-scrim-enter absolute inset-0 bg-[var(--scrim)]"
+        className="scrim-enter absolute inset-0 bg-[var(--scrim)]"
         aria-label="Close"
         tabIndex={-1}
         onClick={onClose}
@@ -121,17 +124,17 @@ export function Sheet({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={describedBy}
-        className={`glass glass-sheet-enter absolute overflow-y-auto ${panelPosition}`}
+        className={`floating sheet-enter absolute overflow-y-auto ${panelPosition}`}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 pt-4 pb-2">
-          <h2 id={titleId} className="text-[22px] font-bold tracking-[-0.02em]">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-surface px-5 pt-5 pb-2">
+          <h2 id={titleId} className="display text-heading">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="glass-clear inline-flex size-9 items-center justify-center rounded-full text-foreground"
+            className="chip inline-flex size-11 items-center justify-center rounded-full text-foreground"
           >
             <Icon name="close" className="size-3.5" />
           </button>

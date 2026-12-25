@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { saveRetentionPolicyAction, type RetentionActionState } from "@/lib/staff/retention";
 import type { RetentionPolicy } from "@/lib/staff/retentionData";
 
-const field = "w-28 rounded-xl border border-line bg-background px-3 py-2 text-sm tabular-nums";
+const field = "w-28 field text-sm tabular-nums";
 
 /** The pharmacy's written retention periods, applied by the nightly clean-up. */
 export function RetentionSettings({ policy, canEdit }: { policy: RetentionPolicy; canEdit: boolean }) {
@@ -60,7 +60,7 @@ export function RetentionSettings({ policy, canEdit }: { policy: RetentionPolicy
         <button
           type="submit"
           disabled={pending}
-          className="press w-fit rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-contrast disabled:opacity-60"
+          className="btn btn-small w-fit"
         >
           Save retention periods
         </button>

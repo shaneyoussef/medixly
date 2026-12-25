@@ -29,15 +29,15 @@ export function RequestRow({
       <Link
         href={`/staff/inbox/${request.id}`}
         data-testid={`request-${request.reference}`}
-        className="flex items-start gap-3 border-b border-line px-4 py-3 transition-colors hover:bg-brand-soft/50"
+        className="flex items-start gap-4 border-b border-line px-2 py-4 transition-colors hover:bg-surface-muted"
       >
-        <span className="glass-rim mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-muted text-brand-ink">
-          <Icon name={service.icon} className="size-4" />
+        <span className="mt-0.5 inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-panel text-brand-ink">
+          <Icon name={service.icon} className="size-5" />
         </span>
 
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-medium">{request.patientName}</span>
+            <span className="text-base font-bold">{request.patientName}</span>
             <span className="font-mono text-xs text-foreground-muted tabular-nums">
               {request.reference}
             </span>
@@ -45,7 +45,7 @@ export function RequestRow({
             {late && (
               <span
                 data-testid="overdue-flag"
-                className="inline-flex items-center gap-1 rounded-full bg-danger-soft px-2 py-0.5 text-[11px] font-semibold text-danger"
+                className="inline-flex items-center gap-1 rounded-full bg-highlight px-2.5 py-0.5 text-xs font-semibold text-highlight-ink"
               >
                 <Icon name="alert" className="size-3" />
                 Late

@@ -60,7 +60,7 @@ export function MfaChallenge({ factorId }: { factorId: string }) {
         required
         autoFocus
         data-testid="mfa-challenge-code"
-        className="w-full card rounded-[22px] px-3.5 py-3 text-base outline-none focus:border-brand"
+        className="w-full field px-3.5 py-3 text-base"
       />
 
       {error && (
@@ -74,7 +74,7 @@ export function MfaChallenge({ factorId }: { factorId: string }) {
         type="submit"
         disabled={busy}
         data-testid="mfa-challenge-submit"
-        className="mt-3 w-full rounded-full bg-brand px-4 py-3.5 font-semibold text-brand-contrast hover:bg-brand-strong disabled:opacity-60"
+        className="btn btn-small mt-3 w-full"
       >
         {busy ? "Checking…" : "Open the dashboard"}
       </button>

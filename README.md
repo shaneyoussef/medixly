@@ -177,6 +177,6 @@ database as described in [`supabase/README.md`](supabase/README.md).
 | Document | Read it to learn |
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the system is built, how data flows, and the security model |
-| [`docs/DESIGN.md`](docs/DESIGN.md) | The visual design system and how to use it in code |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | The visual design system and how to use it in code. To see it, open [`design-system/index.html`](design-system/index.html) in a browser |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Product and clinical decisions the owner has made, and open questions |
 | [`docs/STATUS.md`](docs/STATUS.md) | Where the build is now, and the history of how it got here |

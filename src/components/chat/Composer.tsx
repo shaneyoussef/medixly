@@ -18,7 +18,7 @@ export function ServiceChip({
   return (
     <span
       data-testid="service-chip"
-      className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-foreground"
+      className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-surface-muted px-3 py-1 text-xs font-semibold text-foreground"
     >
       <Icon name={service.icon} className="size-3.5 shrink-0" />
       <span className="truncate">{service.label}</span>
@@ -100,7 +100,7 @@ export function Composer({
         <p
           role="status"
           data-testid="offline-banner"
-          className="relative mx-auto mb-2 flex max-w-2xl items-center gap-2 rounded-2xl bg-warning-soft px-4 py-2 text-xs text-warning"
+          className="relative mx-auto mb-2 flex max-w-2xl items-center gap-2 note px-4 py-2 text-xs"
         >
           <Icon name="alert" className="size-4 shrink-0" />
           <span>
@@ -112,7 +112,7 @@ export function Composer({
 
       <p role="status" data-testid="voice-notice" className="relative mx-auto max-w-2xl empty:hidden">
         {voiceNotice && (
-          <span className="glass mb-2 flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm">
+          <span className="floating mb-2 flex items-center gap-2 rounded-[20px] px-4 py-2.5 text-sm">
             <Icon name="wave" className="size-4 shrink-0 text-brand-ink" />
             {strings.composer.voiceNotBuilt}
           </span>
@@ -129,7 +129,7 @@ export function Composer({
         {showCoachmark && <Coachmark onDismiss={onDismissCoachmark} />}
 
         <div
-          className="composer-pill glass-clear flex min-w-0 flex-col rounded-[32px]"
+          className="composer-pill floating flex min-w-0 flex-col rounded-[var(--round-ask)]"
           data-expanded={expanded}
           data-testid="composer"
         >
@@ -175,7 +175,7 @@ export function Composer({
               aria-label={
                 selectedService ? strings.composer.placeholderWithService : strings.composer.placeholder
               }
-              className="composer-input max-h-[120px] min-h-12 min-w-0 resize-none border-0 bg-transparent px-1 py-3 text-[17px] leading-6 outline-none [grid-area:input]"
+              className="composer-input max-h-[120px] min-h-12 min-w-0 resize-none border-0 bg-transparent px-1 py-3 text-base outline-none [grid-area:input]"
             />
 
             {expanded && pharmacist && (
@@ -194,7 +194,7 @@ export function Composer({
                 disabled={!canSend}
                 onPointerDown={keepFocus}
                 aria-label={strings.composer.send}
-                className="press glass-rim inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand text-brand-contrast transition-colors [grid-area:action] disabled:bg-foreground/10 disabled:text-placeholder"
+                className="press inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand text-brand-contrast transition-colors [grid-area:action] disabled:bg-foreground/10 disabled:text-placeholder"
               >
                 <Icon name="arrowUp" className="size-5" />
               </button>
@@ -204,7 +204,7 @@ export function Composer({
                 data-testid="composer-voice"
                 onClick={() => setVoiceNotice(true)}
                 aria-label={strings.composer.voice}
-                className="press glass-rim inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand text-brand-contrast [grid-area:action]"
+                className="press inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand text-brand-contrast [grid-area:action]"
               >
                 <Icon name="wave" className="size-6" />
               </button>
@@ -236,7 +236,7 @@ function PharmacistLabel({
     </>
   );
   const className =
-    "flex min-w-0 items-center justify-end gap-1.5 self-center px-2 text-[15px] [grid-area:who]";
+    "flex min-w-0 items-center justify-end gap-1.5 self-center px-2 text-sm [grid-area:who]";
 
   if (!canChoose) {
     return (

@@ -22,7 +22,7 @@ export function NotBuiltCard({
     <ServiceCardFrame serviceId={serviceId} phase="input" active devPreview onDiscard={onDiscard}>
       <p className="text-foreground-muted">{strings.card.notBuiltBody}</p>
       {openingNote.length > 0 && (
-        <p className="mt-3 rounded-2xl bg-surface-muted px-3 py-2 text-foreground">
+        <p className="mt-3 rounded-2xl bg-surface px-3 py-2 text-foreground">
           <span className="block text-xs font-medium text-foreground-muted">Your note</span>
           {openingNote}
         </p>

@@ -62,8 +62,8 @@ export function SealedDetails({
   if (!sealed) return null;
 
   return (
-    <section className="card rounded-[22px] px-4 py-4" data-testid="sealed-details" aria-live="polite">
-      <h2 className="flex items-center gap-1.5 text-sm font-semibold">
+    <section className="card px-6 py-6" data-testid="sealed-details" aria-live="polite">
+      <h2 className="flex items-center gap-1.5 display text-subhead">
         <Icon name="lock" className="size-3.5 text-brand-ink" />
         Request details
       </h2>
@@ -87,7 +87,7 @@ export function SealedDetails({
         <div className="mt-3 flex flex-col gap-4">
           {opened.details.sections.map((section) => (
             <div key={section.title}>
-              <h3 className="text-[12px] font-semibold uppercase tracking-wide text-foreground-muted">
+              <h3 className="text-xs font-semibold text-foreground-muted">
                 {section.title}
               </h3>
               <dl className="mt-1.5 divide-y divide-hairline">

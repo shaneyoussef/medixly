@@ -44,8 +44,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f9f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1428" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#101c35" },
   ],
   // Shrinks the layout instead of overlaying it, so Send stays reachable
   // while the on-screen keyboard is open.

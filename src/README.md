@@ -29,7 +29,7 @@ that a test would want to check; that rule belongs in `lib/`.
 | `staff/(access)/` | `/staff/verify`, `/staff/security` | Second-factor gates in front of the dashboard |
 | `staff/(dashboard)/` | `/staff`, `/staff/inbox`, … | The pharmacist dashboard |
 | `api/` | `/api/*` | Server endpoints: `feedback`, `shop/products`, `video/ice`, `vaccine-calendar/[token]` |
-| `globals.css` | — | The design system. See [`../docs/DESIGN.md`](../docs/DESIGN.md) |
+| `globals.css` | — | The apps' part of the design system. See [`../docs/DESIGN.md`](../docs/DESIGN.md) |
 | `layout.tsx` | — | Root HTML: fonts, metadata, viewport |
 | `manifest.ts` | `/manifest.webmanifest` | Makes the app installable (PWA) |
 

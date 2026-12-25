@@ -15,16 +15,16 @@ export default async function AccountPage() {
   const configured = isSupabaseConfigured();
 
   return (
-    <main className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col gap-4 px-4 py-6">
+    <main className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col gap-6 px-5 py-6">
       <Link href="/chat" className="w-fit" aria-label="Back to Medixly">
         <Logo />
       </Link>
 
-      <div className="rounded-2xl border border-line bg-surface px-4 py-5">
-        <h1 className="display text-[32px] leading-[34px]">{strings.menu.account}</h1>
+      <div className="card px-5 py-6">
+        <h1 className="display text-title">{strings.menu.account}</h1>
 
         {!configured && (
-          <p className="mt-3 rounded-2xl bg-warning-soft px-3 py-2 text-xs text-warning">
+          <p className="mt-3 note px-3 py-2 text-xs">
             {strings.auth.notConnected}
           </p>
         )}
@@ -50,7 +50,7 @@ export default async function AccountPage() {
               <button
                 type="submit"
                 data-testid="sign-out"
-                className="w-full rounded-full border border-line px-4 py-3.5 font-semibold hover:bg-surface-muted"
+                className="btn-quiet w-full"
               >
                 {strings.auth.signOutAction}
               </button>
@@ -61,13 +61,13 @@ export default async function AccountPage() {
         {viewer?.isGuest && (
           <>
             <p className="mt-3 text-sm text-foreground-muted">{strings.auth.guestSession}</p>
-            <div className="mt-4 rounded-2xl border border-line px-3 py-3">
+            <div className="mt-4 rounded-2xl bg-surface px-4 py-4">
               <p className="text-sm font-medium">{strings.upgrade.cardTitle}</p>
               <p className="mt-1 text-sm text-foreground-muted">{strings.upgrade.cardBody}</p>
               <Link
                 href="/account/upgrade"
                 data-testid="start-upgrade"
-                className="mt-3 block w-full rounded-full bg-brand px-4 py-3.5 text-center font-semibold text-brand-contrast hover:bg-brand-strong"
+                className="btn mt-3 w-full"
               >
                 {strings.upgrade.cardAction}
               </Link>
@@ -79,7 +79,7 @@ export default async function AccountPage() {
           <div className="mt-4 flex flex-col gap-2">
             <Link
               href="/sign-in"
-              className="w-full rounded-full bg-brand px-4 py-3.5 text-center font-semibold text-brand-contrast hover:bg-brand-strong"
+              className="btn w-full"
             >
               {strings.auth.signInTitle}
             </Link>
@@ -88,7 +88,7 @@ export default async function AccountPage() {
         )}
       </div>
 
-      <Link href="/chat" className="text-sm font-medium text-brand-ink underline">
+      <Link href="/chat" className="text-sm underline underline-offset-4">
         Back to the conversation
       </Link>
     </main>

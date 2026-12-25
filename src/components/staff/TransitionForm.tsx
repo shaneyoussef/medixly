@@ -83,28 +83,28 @@ export function TransitionForm({
         <p
           role="alert"
           data-testid="transition-error"
-          className="flex items-start gap-2 rounded-xl bg-danger-soft px-3 py-2 text-sm text-danger"
+          className="flex items-start gap-2 note px-3 py-2 text-sm"
         >
           <Icon name="alert" className="mt-0.5 size-4 shrink-0" />
           {noteError ?? state?.error}
         </p>
       )}
       {state?.notice && (
-        <p role="status" className="rounded-xl bg-accent-soft px-3 py-2 text-sm text-accent">
+        <p role="status" className="rounded-2xl bg-surface px-3 py-2 text-sm text-accent">
           {state.notice}
         </p>
       )}
 
       {needsNote && (
         <label className="block text-sm">
-          <span className="mb-1 block font-medium">Note for the patient</span>
+          <span className="mb-2 block font-bold">Note for the patient</span>
           <textarea
             name="note"
             rows={2}
             maxLength={2000}
             data-testid="transition-note"
             placeholder="Needed when you ask for more, or say it cannot be done."
-            className="w-full resize-y card rounded-[22px] px-3 py-2 text-sm outline-none focus:border-brand"
+            className="w-full resize-y field"
           />
           <span className="mt-1 block text-xs text-foreground-muted">
             Sent to the patient&rsquo;s chat word for word, end-to-end encrypted.
@@ -121,10 +121,10 @@ export function TransitionForm({
             value={option.to}
             disabled={sending}
             data-testid={`transition-${option.to}`}
-            className={`rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+            className={`btn-small ${
               index === 0
-                ? "bg-brand text-brand-contrast hover:bg-brand-strong"
-                : "border border-line bg-surface hover:bg-surface-muted"
+                ? "btn"
+                : "btn-quiet"
             }`}
           >
             {option.label}

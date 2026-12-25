@@ -53,7 +53,7 @@ function DeliveryHint({ entry, onRetry }: { entry: PatientMessageEntry; onRetry:
     return (
       <span
         data-testid="encrypted-badge"
-        className="mt-0.5 flex items-center justify-end gap-1 text-[11px] text-foreground-muted"
+        className="mt-0.5 flex items-center justify-end gap-1 text-xs text-foreground-muted"
       >
         <Icon name="lock" className="size-3" />
         {strings.encryption.badge}
@@ -65,15 +65,15 @@ function DeliveryHint({ entry, onRetry }: { entry: PatientMessageEntry; onRetry:
   }
   if (entry.delivery === "sending") {
     return (
-      <span className="mt-0.5 block text-right text-[11px] text-foreground-muted">
+      <span className="mt-0.5 block text-right text-xs text-foreground-muted">
         {strings.states.sending}…
       </span>
     );
   }
   return (
-    <span className="mt-0.5 flex items-center justify-end gap-2 text-[11px] text-danger">
+    <span className="mt-0.5 flex items-center justify-end gap-2 text-xs text-danger">
       {entry.failureHint ?? strings.states.sendFailed}
-      <button type="button" onClick={onRetry} className="font-semibold underline">
+      <button type="button" onClick={onRetry} className="min-h-11 shrink-0 px-1 font-semibold underline">
         {strings.states.retry}
       </button>
     </span>
@@ -272,7 +272,7 @@ export function Timeline({
             case "patient_message":
               return (
                 <div key={entry.id} className="flex flex-col items-end">
-                  <div className="user-bubble max-w-[80%] rounded-[20px] px-4 py-2.5">
+                  <div className="bubble-patient max-w-[85%] px-4 py-3">
                     <p
                       data-testid="secure-message"
                       className={`whitespace-pre-wrap break-words text-base leading-6 ${entry.unreadable ? "italic" : ""}`}
@@ -287,8 +287,8 @@ export function Timeline({
             case "pharmacy_message":
               return (
                 <div key={entry.id} className="flex flex-col items-start">
-                  <div className="max-w-[85%] px-1 py-0.5">
-                    <p className="text-xs font-medium text-foreground-muted">{entry.authorName}</p>
+                  <div className="bubble-pharmacy max-w-[85%] px-4 py-3">
+                    <p className="text-xs font-bold">{entry.authorName}</p>
                     <p
                       data-testid="secure-message"
                       className={`whitespace-pre-wrap break-words text-base leading-6 ${entry.unreadable ? "italic" : ""}`}
@@ -299,13 +299,13 @@ export function Timeline({
                   {!entry.unreadable && (
                     <span
                       data-testid="encrypted-badge"
-                      className="mt-0.5 flex items-center gap-1 text-[11px] text-foreground-muted"
+                      className="mt-0.5 flex items-center gap-1 text-xs text-foreground-muted"
                     >
                       <Icon name="lock" className="size-3" />
                       {strings.encryption.badge}
                     </span>
                   )}
-                  <span className="mt-0.5 text-[11px] text-foreground-muted">{timeLabel(entry.at)}</span>
+                  <span className="mt-0.5 text-xs text-foreground-muted">{timeLabel(entry.at)}</span>
                 </div>
               );
 
@@ -320,7 +320,7 @@ export function Timeline({
               return (
                 <CardSubmissionContext.Provider key={entry.id} value={entry.submission}>
                 <div className="flex flex-col gap-1">
-                  <p className="text-center text-[11px] text-foreground-muted">
+                  <p className="text-center text-xs text-foreground-muted">
                     {getService(entry.serviceId).label} {strings.card.openedTitle} · {timeLabel(entry.at)}
                   </p>
                   {entry.serviceId === "REFILL" && entry.refill ? (
@@ -434,21 +434,13 @@ export function Timeline({
     >
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-3">
         {entries.length === 0 && (
-          <section data-testid="chat-welcome" className="relative isolate px-3 pt-6 pb-2">
-            {/* The website's soft circles, decoration only. */}
-            <div aria-hidden="true" className="collage -mx-3 -mb-[28rem]">
-              <span className="-right-20 top-[19rem] size-56 bg-[var(--collage-red)]" />
-              <span className="right-32 top-[17rem] size-16 bg-[var(--collage-yellow)]" />
-              <span className="-left-16 top-[27rem] size-40 bg-[var(--collage-blue)]" />
-              <span className="dots left-36 top-[25rem] h-20 w-28" />
-            </div>
-            <p className="eyebrow">{strings.timeline.emptyEyebrow}</p>
-            <h1 className="display mt-3 max-w-[19rem] text-[46px] leading-[46px]">
+          <section data-testid="chat-welcome" className="px-2 pt-6 pb-2">
+            <h1 className="display text-title">
               {strings.timeline.emptyTitle}
               <br />
-              <em>{strings.timeline.emptyTitleEm}</em>
+              {strings.timeline.emptyTitleEnd}
             </h1>
-            <p className="mt-4 max-w-[20rem] text-[17px] leading-6 text-foreground-muted">{strings.timeline.emptyBody}</p>
+            <p className="mt-4 max-w-[21rem] text-base text-foreground-soft">{strings.timeline.emptyBody}</p>
           </section>
         )}
         {entries.map((entry, index) => {
@@ -460,7 +452,7 @@ export function Timeline({
             <Fragment key={`day-${entry.id}`}>
               <p
                 data-testid="day-divider"
-                className="mx-auto mt-2 w-fit text-[12px] font-semibold text-foreground-muted"
+                className="mx-auto mt-2 w-fit text-xs font-semibold text-foreground-muted"
               >
                 <time dateTime={new Date(entry.at).toISOString()}>{dayLabel(entry.at)}</time>
               </p>

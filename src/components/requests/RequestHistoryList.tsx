@@ -28,7 +28,7 @@ export function RequestHistoryList({
     <div className="flex flex-col gap-3" data-testid="request-history">
       {groups.map((group) => (
         <section key={group.label}>
-          <h3 className="px-1 pb-1 text-[12px] font-semibold uppercase tracking-wide text-foreground-muted">
+          <h3 className="px-1 pb-1 text-xs font-semibold text-foreground-muted">
             {group.label}
           </h3>
           <ul className="flex flex-col gap-0.5">
@@ -42,12 +42,12 @@ export function RequestHistoryList({
                     onClick={onNavigate}
                     className="flex items-center gap-3 rounded-2xl px-2 py-2 hover:bg-foreground/5"
                   >
-                    <span className="glass-rim inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-ink">
-                      <Icon name={service.icon} className="size-4" />
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-brand-ink">
+                      <Icon name={service.icon} className="size-5" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px] font-medium">{service.label}</span>
-                      <span className="block truncate text-[12px] text-foreground-muted">
+                      <span className="block truncate text-sm font-bold">{service.label}</span>
+                      <span className="block truncate text-xs text-foreground-muted">
                         {PATIENT_STATUS_LABEL[request.status]} · {request.reference}
                         {!compact && <> · {timeOf(request.submittedAt)}</>}
                       </span>

@@ -46,7 +46,7 @@ export function DeliveryDetailsCard({
       showDraftWarning
     >
       <div>
-        <h4 className="font-medium">{strings.refill.deliveryTitle}</h4>
+        <h4 className="display text-heading">{strings.refill.deliveryTitle}</h4>
         <p className="mt-1 text-foreground-muted">
           {showForm && !ready ? strings.refill.deliveryPrompt : strings.refill.deliveryBody}
         </p>
@@ -139,7 +139,7 @@ export function DeliveryDetailsCard({
 
 function Detail({ term, value }: { term: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-surface-muted px-3 py-2">
+    <div className="rounded-2xl bg-surface px-3 py-2">
       <dt className="text-xs font-medium text-foreground-muted">{term}</dt>
       <dd className="whitespace-pre-wrap">{value}</dd>
     </div>
