@@ -29,8 +29,8 @@ export function RecordsHoldPanel({
   const state = hold ? released : placed;
 
   return (
-    <section className="card rounded-[22px] px-4 py-4" data-testid="records-hold">
-      <h2 className="flex items-center gap-1.5 text-sm font-semibold">
+    <section className="card px-6 py-6" data-testid="records-hold">
+      <h2 className="flex items-center gap-1.5 display text-subhead">
         <Icon name="lock" className="size-3.5" />
         Records hold
       </h2>
@@ -48,7 +48,7 @@ export function RecordsHoldPanel({
           <button
             type="submit"
             disabled={releasing}
-            className="press w-fit rounded-full border border-line px-3.5 py-1.5 text-sm font-semibold hover:bg-foreground/5"
+            className="btn-quiet btn-small w-fit"
           >
             Release hold
           </button>
@@ -67,12 +67,12 @@ export function RecordsHoldPanel({
             minLength={3}
             maxLength={500}
             placeholder="Reason, e.g. Access request received"
-            className="rounded-xl border border-line bg-background px-3 py-2 text-sm"
+            className="field text-sm"
           />
           <button
             type="submit"
             disabled={placing}
-            className="press w-fit rounded-full border border-line px-3.5 py-1.5 text-sm font-semibold hover:bg-foreground/5"
+            className="btn-quiet btn-small w-fit"
           >
             Place hold
           </button>

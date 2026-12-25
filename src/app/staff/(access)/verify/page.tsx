@@ -17,9 +17,9 @@ export default async function StaffVerifyPage() {
 
   return (
     <>
-      <div className="card rounded-[22px] px-4 py-5">
-        <h1 className="display text-[32px] leading-[34px]">One more step</h1>
-        <p className="mt-1 text-sm text-foreground-muted">
+      <div className="card px-4 py-5">
+        <h1 className="display text-title">One more step</h1>
+        <p className="mt-3 text-sm text-foreground-muted">
           Open your authenticator app and enter the code it is showing for Medixly.
         </p>
         <div className="mt-5">

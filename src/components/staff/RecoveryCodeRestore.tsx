@@ -54,7 +54,7 @@ export function RecoveryCodeRestore({
         autoComplete="off"
         autoCapitalize="characters"
         spellCheck={false}
-        className="rounded-xl border border-line bg-background px-3 py-2.5 font-mono tracking-wider"
+        className="field font-mono tracking-wider"
       />
       {state === "wrong" && (
         <p role="alert" className="text-sm text-danger">
@@ -70,7 +70,7 @@ export function RecoveryCodeRestore({
         <button
           type="submit"
           disabled={!isCompleteRecoveryCode(code) || state === "working"}
-          className="press rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-brand-contrast disabled:opacity-50"
+          className="btn btn-small"
         >
           {state === "working" ? "Restoring…" : "Restore"}
         </button>

@@ -11,6 +11,9 @@
   --ink-hint:#5b667a;      /* the hint inside an empty box */
   --white:#fff;
   --on-navy:#d3dbe9;       /* smaller text on ink */
+  --ink-panel:#1d2b4c;     /* a card on ink, in the apps' dark look */
+  --navy-hint:#98a4ba;     /* hints and field outlines on ink */
+  --hang-up: #c8322b; /* ends a video call, and nothing else */
 
   /* Blues: calm, large areas */
   --sky:#a9cff7;           /* the opening only; its pictures are made for it */

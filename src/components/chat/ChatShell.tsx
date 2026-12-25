@@ -250,6 +250,7 @@ export function ChatShell({
     <div
       data-testid="chat-shell"
       data-encryption={secure.status}
+      data-home={state.entries.length === 0}
       className="chat-shell fixed inset-x-0 top-0 flex h-[100dvh] flex-col overflow-hidden"
       style={
         keyboard.height == null
@@ -263,8 +264,15 @@ export function ChatShell({
             }
       }
     >
+      {state.entries.length === 0 && (
+        // The website's own pictures: one made for sky, one for ink.
+        <picture className="home-picture">
+          <source media="(prefers-color-scheme: dark)" srcSet="/landing/assets/say-hello.webp" width={1176} height={1120} />
+          <img src="/app/home.webp" alt="" width={936} height={1560} />
+        </picture>
+      )}
       <div ref={headerRef} className="pointer-events-none absolute inset-x-0 top-0 z-20">
-        <div aria-hidden="true" className="header-glass absolute inset-0" />
+        <div aria-hidden="true" className="header-strip absolute inset-0" />
         <ChatHeader
           onOpenMenu={() => setMenuOpen(true)}
           onOpenInstall={() => setInstallOpen(true)}
@@ -272,7 +280,7 @@ export function ChatShell({
           installSupport={installSupport}
         />
         {unavailableNotice && (
-          <p className="pointer-events-auto relative mx-3 mb-2 rounded-2xl bg-surface-muted px-4 py-2 text-xs text-foreground-muted">
+          <p className="pointer-events-auto relative mx-3 mb-2 rounded-2xl bg-surface px-4 py-2 text-xs text-foreground-muted">
             {strings.pharmacist.unavailableNotice}
           </p>
         )}
@@ -405,7 +413,8 @@ export function ChatShell({
         selectedService={state.selectedService}
         canSend={canSend}
         offline={!online}
-        showCoachmark={coachmarkVisible}
+        // Home screen only: once a form is open the tip would cover its fields.
+        showCoachmark={coachmarkVisible && state.entries.length === 0}
         pharmacist={preferredPharmacist}
         canChoosePharmacist={patientCanChoosePharmacist()}
         onChoosePharmacist={() => setPharmacistOpen(true)}

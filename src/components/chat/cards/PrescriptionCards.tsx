@@ -134,7 +134,7 @@ export function PrescriptionCards({
             {photoLocked ? (
               <div className="mt-3">
                 {prescription.photo && (
-                  <p className="rounded-2xl bg-surface-muted px-3 py-2 text-sm" data-testid="prescription-file-name">
+                  <p className="rounded-2xl bg-surface px-3 py-2 text-sm" data-testid="prescription-file-name">
                     {prescription.photo.name}
                   </p>
                 )}
@@ -203,7 +203,7 @@ export function PrescriptionCards({
         <div
           data-testid="prescription-pickup-message"
           data-fill-card="true"
-          className="max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-surface px-3.5 py-2.5"
+          className="max-w-[85%] bubble-pharmacy px-4 py-3"
         >
           <p className="text-xs font-medium text-foreground-muted">Pharmacy</p>
           <p className="mt-0.5 text-sm">{strings.prescription.pickupMessage}</p>

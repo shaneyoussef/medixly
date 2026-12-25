@@ -48,10 +48,10 @@ export function ShopCards({
 
   return (
     <ServiceCardFrame serviceId="SHOP" phase="input" active onDiscard={onDiscard}>
-      <h4 className="text-sm font-semibold">{strings.shop.title}</h4>
+      <h4 className="display text-heading">{strings.shop.title}</h4>
       <p className="mt-1 text-foreground-muted">{strings.shop.body}</p>
       {openingNote.length > 0 && (
-        <p className="mt-3 rounded-2xl bg-surface-muted px-3 py-2">
+        <p className="mt-3 rounded-2xl bg-surface px-3 py-2">
           <span className="block text-xs font-medium text-foreground-muted">{strings.shop.yourNote}</span>
           {openingNote}
         </p>
@@ -128,7 +128,7 @@ function ProductCard({ product }: { product: ShopProduct }) {
   const price = formatShopPrice(product.price, product.currency);
 
   return (
-    <li data-testid="otc-product" className="flex gap-3 rounded-2xl border border-line p-3">
+    <li data-testid="otc-product" className="flex gap-3 rounded-2xl bg-surface p-3">
       {image && (
         // eslint-disable-next-line @next/next/no-img-element -- address is limited to Shopify's image host
         <img src={image} alt={product.imageAlt} className="size-16 shrink-0 rounded-lg object-cover" />

@@ -32,7 +32,7 @@ export function DiscardDialog({
         <button
           type="button"
           onClick={onCancel}
-          className="w-full rounded-full border border-line px-4 py-3.5 font-semibold"
+          className="btn-quiet w-full"
         >
           {strings.card.discardCancel}
         </button>

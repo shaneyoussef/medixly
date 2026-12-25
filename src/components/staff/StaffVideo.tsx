@@ -6,9 +6,9 @@ import { openVideoTransport, VideoError } from "@/lib/video/transport";
 import { durationLabel, isOpenCall, preferenceLabel, type VideoCall } from "@/lib/video/types";
 
 const primary =
-  "press inline-flex h-9 items-center justify-center rounded-full bg-brand px-4 text-sm font-semibold text-brand-contrast disabled:opacity-60";
+  "btn btn-small";
 const secondary =
-  "press inline-flex h-9 items-center justify-center rounded-full border border-line px-4 text-sm font-semibold hover:border-line-strong disabled:opacity-60";
+  "btn-quiet btn-small";
 
 /** Requests waiting for a video call, and the call itself. */
 export function StaffVideo() {
@@ -36,13 +36,13 @@ export function StaffVideo() {
   return (
     <div className="flex flex-col gap-4" data-testid="staff-video">
       <div>
-        <h1 className="display text-[32px] leading-[34px]">Video</h1>
-        <p className="mt-1 text-sm text-foreground-muted">
+        <h1 className="display text-title">Video</h1>
+        <p className="mt-3 text-sm text-foreground-muted">
           Patients ask for a call from the chat. Start it when you are ready; it rings in their chat. Nothing is recorded.
         </p>
       </div>
       {transport.demo && (
-        <p className="card rounded-[18px] px-4 py-3 text-sm text-foreground-muted" data-testid="video-demo">
+        <p className="card px-6 py-6 text-sm text-foreground-muted" data-testid="video-demo">
           Demo: calls work between a patient tab and this tab in the same browser.
         </p>
       )}
@@ -52,8 +52,8 @@ export function StaffVideo() {
         </p>
       )}
 
-      <section className="card rounded-[22px] px-4 py-4">
-        <h2 className="text-sm font-semibold">Waiting</h2>
+      <section className="card px-6 py-6">
+        <h2 className="display text-subhead">Waiting</h2>
         {calls === null ? (
           <p className="mt-2 text-sm text-foreground-muted">Loading…</p>
         ) : waiting.length === 0 ? (
@@ -106,8 +106,8 @@ export function StaffVideo() {
       </section>
 
       {done.length > 0 && (
-        <section className="card rounded-[22px] px-4 py-4">
-          <h2 className="text-sm font-semibold">Last 24 hours</h2>
+        <section className="card px-6 py-6">
+          <h2 className="display text-subhead">Last 24 hours</h2>
           <ul className="mt-2 flex flex-col divide-y divide-line">
             {done.map((call) => (
               <li key={call.id} className="py-2 text-sm">

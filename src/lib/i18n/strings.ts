@@ -20,7 +20,7 @@ export const strings = {
     label: "Conversation with your pharmacy",
     emptyEyebrow: "Your pharmacy",
     emptyTitle: "Your pharmacist,",
-    emptyTitleEm: "a message away.",
+    emptyTitleEnd: "a message away.",
     emptyBody: "Your pharmacy care. One conversation away. Tap + to choose a service such as a refill.",
     today: "Today",
     loading: "Loading your conversation",

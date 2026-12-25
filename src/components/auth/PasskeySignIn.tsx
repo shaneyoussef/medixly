@@ -51,7 +51,7 @@ export function PasskeySignIn({ next }: { next: string }) {
         onClick={() => void signIn()}
         disabled={busy}
         data-testid="passkey-sign-in"
-        className="w-full rounded-full border border-line px-4 py-3.5 font-semibold hover:bg-surface-muted disabled:opacity-60"
+        className="btn-quiet w-full"
       >
         {busy ? strings.auth.working : strings.auth.passkeyAction}
       </button>

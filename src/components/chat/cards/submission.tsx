@@ -29,7 +29,7 @@ export function SubmissionStatus({
       <p
         role="status"
         data-testid="submission-sent"
-        className="flex items-center justify-end gap-1.5 px-1 text-[12px] text-foreground-muted"
+        className="flex items-center justify-end gap-1.5 px-1 text-xs text-foreground-muted"
       >
         <Icon name="lock" className="size-3.5" />
         {strings.card.sent} · {strings.card.reference}{" "}
@@ -44,7 +44,7 @@ export function SubmissionStatus({
       <p
         role="status"
         data-testid="submission-failed"
-        className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 px-1 text-right text-[12px] text-foreground-soft"
+        className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 px-1 text-right text-xs text-foreground-soft"
       >
         <Icon name="alert" className="size-3.5 shrink-0" />
         <span>{strings.card.notSent[submission.reason]}</span>
@@ -63,7 +63,7 @@ export function SubmissionStatus({
   }
 
   return (
-    <p role="status" data-testid="submission-sending" className="px-1 text-right text-[12px] text-foreground-muted">
+    <p role="status" data-testid="submission-sending" className="px-1 text-right text-xs text-foreground-muted">
       {strings.card.sending}
     </p>
   );

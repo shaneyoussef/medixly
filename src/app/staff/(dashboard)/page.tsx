@@ -21,20 +21,14 @@ function Tile({
     <Link
       href={href}
       data-testid={`tile-${label.toLowerCase().replace(/\s+/g, "-")}`}
-      className={`rounded-2xl border px-4 py-3 transition-colors ${
+      className={`rounded-[var(--radius-card)] px-5 py-5 transition-colors ${
         tone === "alert" && value > 0
-          ? "border-danger/40 bg-danger-soft hover:bg-danger-soft/70"
-          : "border-line bg-surface hover:bg-surface-muted"
+          ? "bg-gold text-ink hover:bg-gold-lift"
+          : "bg-panel hover:bg-surface-muted"
       }`}
     >
-      <span
-        className={`block text-2xl font-semibold tabular-nums ${
-          tone === "alert" && value > 0 ? "text-danger" : "text-foreground"
-        }`}
-      >
-        {value}
-      </span>
-      <span className="block text-sm text-foreground-muted">{label}</span>
+      <span className="display block text-[3.25rem] leading-none tabular-nums">{value}</span>
+      <span className="mt-2 block text-sm font-bold">{label}</span>
     </Link>
   );
 }
@@ -44,8 +38,8 @@ export default async function StaffOverviewPage() {
 
   if (!isClinicalRole(member.role)) {
     return (
-      <div className="card rounded-[22px] px-4 py-5">
-        <h1 className="display text-[26px] leading-[28px]">Settings access only</h1>
+      <div className="card px-6 py-6">
+        <h1 className="display text-heading">Settings access only</h1>
         <p className="mt-2 text-sm text-foreground-muted">
           Your account manages configuration. It cannot open patient records or requests.
         </p>
@@ -76,8 +70,8 @@ export default async function StaffOverviewPage() {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h1 className="display text-[32px] leading-[34px]">Today at the pharmacy</h1>
-        <p className="mt-1 text-sm text-foreground-muted">
+        <h1 className="display text-title">Today at the pharmacy</h1>
+        <p className="mt-3 text-sm text-foreground-muted">
           {counts.open === 0
             ? "Nothing is waiting. The queue is clear."
             : `${counts.open} request${counts.open === 1 ? "" : "s"} still open.`}
@@ -112,10 +106,10 @@ export default async function StaffOverviewPage() {
         />
       </div>
 
-      <section className="card rounded-[22px]">
-        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <h2 className="text-sm font-semibold">Deal with these first</h2>
-          <Link href="/staff/inbox" className="text-sm font-medium text-brand-ink underline">
+      <section className="mt-4">
+        <div className="flex items-end justify-between gap-3 border-b border-line pb-4">
+          <h2 className="display text-heading">Deal with these first</h2>
+          <Link href="/staff/inbox" className="text-sm underline underline-offset-4">
             All requests
           </Link>
         </div>

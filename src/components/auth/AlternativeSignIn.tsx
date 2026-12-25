@@ -25,7 +25,7 @@ export function AlternativeSignIn({ next, showGuest = true }: { next: string; sh
 
   return (
     <div className="mt-5">
-      <div className="mb-5 flex items-center gap-3 text-[13px] text-foreground-muted">
+      <div className="mb-5 flex items-center gap-3 text-xs text-foreground-muted">
         <span className="h-px flex-1 bg-hairline" />
         {strings.auth.orDivider}
         <span className="h-px flex-1 bg-hairline" />

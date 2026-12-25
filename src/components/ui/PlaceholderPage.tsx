@@ -15,18 +15,18 @@ export function PlaceholderPage({
   builtIn: string;
 }) {
   return (
-    <main className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col gap-4 px-4 py-6">
+    <main className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col gap-6 px-5 py-6">
       <Link href="/chat" className="inline-flex w-fit items-center gap-2" aria-label="Back to Medixly">
         <Logo />
       </Link>
-      <div className="rounded-2xl border border-line bg-surface px-4 py-5">
-        <h1 className="display text-[26px] leading-[28px]">{title}</h1>
+      <div className="card px-5 py-6">
+        <h1 className="display text-title">{title}</h1>
         <p className="mt-2 text-sm text-foreground-muted">{body}</p>
-        <p className="mt-3 rounded-2xl bg-warning-soft px-3 py-2 text-xs text-warning">
+        <p className="mt-3 note px-3 py-2 text-xs">
           Development preview. This screen is built in {builtIn}. No information is stored yet.
         </p>
       </div>
-      <Link href="/chat" className="text-sm font-medium text-brand-ink underline">
+      <Link href="/chat" className="text-sm underline underline-offset-4">
         Back to the conversation
       </Link>
     </main>

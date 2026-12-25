@@ -57,7 +57,7 @@ export function RecoveryCodeSettings({ staffUserId }: { staffUserId: string | nu
           <button
             type="button"
             onClick={() => setReplacing(true)}
-            className="press w-fit rounded-full border border-line px-3.5 py-1.5 font-semibold hover:bg-foreground/5"
+            className="btn-quiet btn-small w-fit"
           >
             Make a new recovery code
           </button>

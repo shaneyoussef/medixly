@@ -197,7 +197,7 @@ export function TransferCards({
         <div
           data-testid="transfer-pickup-message"
           data-fill-card="true"
-          className="max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-surface px-3.5 py-2.5"
+          className="max-w-[85%] bubble-pharmacy px-4 py-3"
         >
           <p className="text-xs font-medium text-foreground-muted">Pharmacy</p>
           <p className="mt-0.5 text-sm">{strings.transfer.pickupMessage}</p>
@@ -385,17 +385,17 @@ function PharmacySummary({
   return (
     <div className="mt-3">
       <dl className="flex flex-col gap-2" data-testid="transfer-pharmacy-summary">
-        <div className="rounded-2xl bg-surface-muted px-3 py-2">
+        <div className="rounded-2xl bg-surface px-3 py-2">
           <dt className="text-xs font-medium text-foreground-muted">{strings.transfer.pharmacyName}</dt>
           <dd>{transfer.pharmacy.name}</dd>
         </div>
         {transfer.pharmacyMode === "details" && (
           <>
-            <div className="rounded-2xl bg-surface-muted px-3 py-2">
+            <div className="rounded-2xl bg-surface px-3 py-2">
               <dt className="text-xs font-medium text-foreground-muted">{strings.transfer.pharmacyPhone}</dt>
               <dd>{transfer.pharmacy.phone}</dd>
             </div>
-            <div className="rounded-2xl bg-surface-muted px-3 py-2">
+            <div className="rounded-2xl bg-surface px-3 py-2">
               <dt className="text-xs font-medium text-foreground-muted">{strings.transfer.pharmacyAddress}</dt>
               <dd className="whitespace-pre-wrap">{transfer.pharmacy.address}</dd>
             </div>

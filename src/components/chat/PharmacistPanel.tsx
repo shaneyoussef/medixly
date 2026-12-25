@@ -23,7 +23,7 @@ const AVAILABILITY_DOT: Record<PharmacistAvailability, string> = {
 
 export function PharmacistAvatar({ pharmacist }: { pharmacist: SyntheticPharmacist }) {
   return (
-    <span className="glass-rim relative inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand-ink">
+    <span className="relative inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand-ink">
       {pharmacist.initials}
       <span
         className={`absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-surface ${AVAILABILITY_DOT[pharmacist.availability]}`}

@@ -33,16 +33,16 @@ export default async function PrivacyPage() {
   const { chatDays, requestDays } = await loadPeriods();
 
   return (
-    <main className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col gap-4 px-4 py-6">
+    <main className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col gap-6 px-5 py-6">
       <Link href="/chat" className="inline-flex w-fit items-center gap-2" aria-label="Back to Medixly">
         <Logo />
       </Link>
 
-      <div className="card flex flex-col gap-4 rounded-[22px] px-5 py-5 text-[15px] leading-6">
-        <h1 className="display text-[32px] leading-[34px]">Your privacy</h1>
+      <div className="flex flex-col gap-8 text-base">
+        <h1 className="display text-title">Your privacy</h1>
 
         <section>
-          <h2 className="font-semibold">Who can read your messages</h2>
+          <h2 className="display mb-2 text-subhead">Who can read your messages</h2>
           <p className="text-foreground-soft">
             Your messages and the details you send in a request are encrypted on your device before
             they leave it. Only your pharmacy can open them. Medixly stores them encrypted and cannot
@@ -51,7 +51,7 @@ export default async function PrivacyPage() {
         </section>
 
         <section data-testid="privacy-retention">
-          <h2 className="font-semibold">How long we keep them</h2>
+          <h2 className="display mb-2 text-subhead">How long we keep them</h2>
           <ul className="mt-1 list-disc pl-5 text-foreground-soft">
             <li>Chat messages are deleted automatically {period(chatDays)} after they are sent.</li>
             <li>
@@ -68,7 +68,7 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-semibold">Clearing your chat</h2>
+          <h2 className="display mb-2 text-subhead">Clearing your chat</h2>
           <p className="text-foreground-soft">
             <strong className="font-semibold">Menu → Clear chat</strong> removes earlier messages from
             your screen. It does not delete the pharmacy&rsquo;s copy, which is part of its records
@@ -77,7 +77,7 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-semibold">Your rights</h2>
+          <h2 className="display mb-2 text-subhead">Your rights</h2>
           <p className="text-foreground-soft">
             You can ask {SYNTHETIC_PHARMACY.name} to see the personal health information it holds
             about you, to correct it, or to explain how it is used. Call{" "}
@@ -89,7 +89,7 @@ export default async function PrivacyPage() {
         </section>
       </div>
 
-      <Link href="/chat" className="text-sm font-medium text-brand-ink underline">
+      <Link href="/chat" className="text-sm underline underline-offset-4">
         Back to the conversation
       </Link>
     </main>

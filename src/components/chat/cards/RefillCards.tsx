@@ -53,7 +53,7 @@ export function RefillCards({
         >
           <StepTitle title={strings.refill.medicationsTitle} body={strings.refill.medicationsBody} />
           {entry.openingNote.length > 0 && (
-            <p className="mt-4 rounded-2xl bg-background px-4 py-3">
+            <p className="mt-4 rounded-2xl bg-surface px-4 py-3">
               <span className="block text-xs font-medium text-foreground-muted">{strings.refill.yourNote}</span>
               {entry.openingNote}
             </p>
@@ -129,7 +129,7 @@ export function RefillCards({
         <div
           data-testid="refill-pickup-message"
           data-fill-card={pickupShown ? "true" : undefined}
-          className="max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-surface px-3.5 py-2.5"
+          className="max-w-[85%] bubble-pharmacy px-4 py-3"
         >
           <p className="text-xs font-medium text-foreground-muted">Pharmacy</p>
           <p className="mt-0.5 text-sm">{strings.refill.pickupMessage}</p>

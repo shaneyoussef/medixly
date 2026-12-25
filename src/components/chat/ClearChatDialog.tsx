@@ -48,7 +48,7 @@ export function ClearChatDialog({ open, onClose }: { open: boolean; onClose: () 
         >
           {strings.menu.clearChatConfirm}
         </button>
-        <button type="button" onClick={onClose} className="w-full rounded-full border border-line px-4 py-3.5 font-semibold">
+        <button type="button" onClick={onClose} className="btn-quiet w-full">
           {strings.menu.clearChatCancel}
         </button>
       </div>

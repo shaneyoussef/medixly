@@ -39,7 +39,7 @@ export function Field({
 
   return (
     <div className="mb-4">
-      <label htmlFor={id} className="mb-1.5 block text-[13px] font-semibold text-foreground-soft">
+      <label htmlFor={id} className="mb-2 block text-base font-bold">
         {label}
       </label>
 
@@ -56,9 +56,7 @@ export function Field({
         aria-invalid={hasError || undefined}
         aria-describedby={describedBy || undefined}
         data-testid={`field-${name}`}
-        className={`h-11 w-full rounded-[13px] border bg-surface px-3.5 text-base outline-none hover:border-line-strong focus:border-brand ${
-          hasError ? "border-danger" : "border-line"
-        }`}
+        className={"field w-full"}
       />
 
       {hint && (

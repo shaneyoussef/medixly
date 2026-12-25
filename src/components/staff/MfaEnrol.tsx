@@ -100,7 +100,7 @@ export function MfaEnrol() {
 
   if (phase === "unavailable") {
     return (
-      <div className="rounded-2xl bg-warning-soft px-4 py-3 text-sm text-warning">
+      <div className="note px-4 py-3 text-sm">
         {error ?? "Two-step login needs the account service, which is not connected in this build."}
       </div>
     );
@@ -135,7 +135,7 @@ export function MfaEnrol() {
             <details className="mt-2">
               <summary className="cursor-pointer text-sm text-brand-ink">Cannot scan it?</summary>
               <p className="mt-1 text-xs text-foreground-muted">Type this into the app instead:</p>
-              <code className="mt-1 block break-all rounded-xl bg-surface-muted px-3 py-2 font-mono text-xs">
+              <code className="mt-1 block break-all rounded-2xl bg-surface px-3 py-2 font-mono text-xs">
                 {secret}
               </code>
             </details>
@@ -162,7 +162,7 @@ export function MfaEnrol() {
           maxLength={6}
           required
           data-testid="mfa-code"
-          className="w-full card rounded-[22px] px-3.5 py-3 text-base outline-none focus:border-brand"
+          className="w-full field px-3.5 py-3 text-base"
         />
 
         {error && (
@@ -176,7 +176,7 @@ export function MfaEnrol() {
           type="submit"
           disabled={phase === "verifying"}
           data-testid="mfa-confirm"
-          className="mt-3 w-full rounded-full bg-brand px-4 py-3.5 font-semibold text-brand-contrast hover:bg-brand-strong disabled:opacity-60"
+          className="btn btn-small mt-3 w-full"
         >
           {phase === "verifying" ? "Checking…" : "Turn on two-step login"}
         </button>
