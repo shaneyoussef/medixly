@@ -435,8 +435,7 @@ export function Timeline({
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-3">
         {entries.length === 0 && (
           <section data-testid="chat-welcome" className="px-2 pt-6 pb-2">
-            <p className="eyebrow">{strings.timeline.emptyEyebrow}</p>
-            <h1 className="display mt-4 text-opening font-bold">
+            <h1 className="display text-title">
               {strings.timeline.emptyTitle}
               <br />
               {strings.timeline.emptyTitleEnd}

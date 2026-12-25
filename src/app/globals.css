@@ -4,7 +4,7 @@
 
 /*
  * Medixly — the patient app and dashboard, in the website's look: white pages,
- * mist cards, a sky opening, ink words and buttons, and gold for the one thing
+ * mist cards, ink words and buttons, and gold for the one thing
  * to notice and for the patient's own words. Headlines are Fraunces, set
  * tight. No shadows on cards; fields have the website's ink outline.
  *
@@ -23,7 +23,6 @@
 
   /* Grounds */
   --background: var(--white);
-  --opening: var(--sky); /* the home screen, before the first message */
   --panel: var(--mist); /* cards and forms */
   --surface: var(--white); /* fields and quiet buttons on a card */
   --surface-muted: var(--haze);
@@ -80,7 +79,6 @@
   color: var(--foreground);
 
   --background: var(--ink);
-  --opening: var(--ink);
   --panel: var(--ink-panel);
   --surface: var(--ink);
   --surface-muted: var(--ink-lift);
@@ -173,8 +171,6 @@
   --text-heading--line-height: 1.08;
   --text-title: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem);
   --text-title--line-height: 1.02;
-  --text-opening: clamp(2.625rem, 11.2vw, 4.25rem);
-  --text-opening--line-height: 0.98;
 }
 
 @layer components {
@@ -454,47 +450,8 @@ html:has(.chat-shell) body {
   border-bottom-color: var(--border);
 }
 
-/* Home: the website's opening, before the first message. */
 .chat-shell {
   background: var(--background);
-}
-
-.chat-shell[data-home="true"] {
-  --background: var(--opening);
-}
-
-/* The phone and its cord, running down behind the message box. */
-.home-picture img {
-  position: absolute;
-  top: 19.5rem;
-  left: 50%;
-  width: min(100%, 27rem);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-@media (min-width: 64rem) {
-  .home-picture img {
-    /* Starts where the headline column ends, up to the window's edge. */
-    top: 5rem;
-    left: auto;
-    right: 0;
-    width: min(34rem, calc(50vw - 15rem));
-    transform: none;
-    /* The picture's soft shadow fades out instead of stopping at its edge. */
-    mask-image: linear-gradient(to right, transparent, #000 14%), linear-gradient(to top, transparent, #000 16%);
-    mask-composite: intersect;
-  }
-}
-
-.chat-shell[data-home="true"] .header-strip {
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.chat-shell[data-home="true"][data-scrolled="true"] .header-strip {
-  background: var(--opening);
 }
 
 .composer-scrim {

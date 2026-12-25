@@ -87,7 +87,7 @@ their words must line up with the picture behind them.
 
 # The patient app and dashboard
 
-The apps wear the website's look: the sky opening, mist cards on white, ink
+The apps wear the website's look: mist cards on white, ink
 buttons, gold for the one thing to notice, and Fraunces titles. Components use
 the names mapped in `src/app/globals.css` (`bg-background`, `bg-panel`,
 `text-foreground-soft`, `border-line`…), **never raw colours**. Those names
@@ -98,8 +98,7 @@ not change, so always put ink text on the light ones.
 
 | Name | Light | Dark | Used for |
 |---|---|---|---|
-| `opening` | Sky | Ink | The home screen, before the first message |
-| `background` | White | Ink | Every other screen |
+| `background` | White | Ink | Every screen, the home screen included |
 | `panel` | Mist | Ink panel | Cards, the pharmacy's messages, sign-in |
 | `surface` | White | Ink | Fields and choices on a card |
 | `brand` | Ink | Gold | The main button, the chosen answer |
@@ -114,8 +113,7 @@ full-screen menu or the dashboard's sidebar.
 
 | Class | Used for |
 |---|---|
-| `display text-opening font-bold` | The home screen's headline, and nothing else |
-| `display text-title` | A page's title |
+| `display text-title` | A page's title, and the home screen's |
 | `display text-heading` | The question on a service card, a dashboard section |
 | `display text-subhead` | The title of a smaller card |
 | `text-base`, `text-sm`, `text-xs` | Reading (17px), details (16px), notes (14px, the smallest) |
@@ -147,5 +145,5 @@ files are bundled in `src/app/fonts/` (SIL Open Font Licence, next to them).
 - Buttons and fields are at least 44px tall. Every control is a real
   `<button>` or `<a>`.
 - Motion stops for people who ask for less of it.
-- Pictures belong to the home screen only: `public/app/home.webp` on sky, the
-  website's `say-hello.webp` on ink.
+- No pictures in the apps (owner's choice, 2026-12-25). They belong to the
+  website.
